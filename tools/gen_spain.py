@@ -13,6 +13,8 @@ from site_i18n import alternates, language_switch
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "/es/recomendaciones/"
+# Bump when the radio pages or shared navigation change; every build rewrites the sitemap dates.
+SITEMAP_LASTMOD = "2026-10-28"
 AMAZON_STATEMENT = "En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables."
 
 
@@ -95,6 +97,15 @@ def product_link(product, original, article_slug, position, label="Ver en Amazon
     css = 'affiliate-inline' if inline else 'affiliate-cta'
     return (f'<a class="{css}" href="{esc(href)}" target="_blank" rel="sponsored nofollow noopener noreferrer"{data}>'
             f'{esc(label)} <span aria-hidden="true">↗</span><span class="sr-only"> (enlace comercial, nueva pestaña)</span></a>')
+
+
+def source_link(url, label, settings):
+    # A catalog reference on Amazon.es is still a click to Amazon: it must carry the tag.
+    tag = settings.get("trackingId")
+    if tag and urlsplit(url).hostname == settings["marketplace"]:
+        return (f'<a href="{esc(url.split("?")[0])}?tag={esc(tag)}" target="_blank" '
+                f'rel="sponsored nofollow noopener noreferrer">{label}</a>')
+    return f'<a href="{esc(url)}" target="_blank" rel="noopener">{label}</a>'
 
 
 def validate(editorial, catalog):
@@ -211,7 +222,7 @@ def render_article(a, products, originals, categories, articles, settings):
         content += (f'<article class="product-recommendation" id="product-{pid}"><div class="product-image"><img src="{image}" width="480" height="360" loading="lazy" data-product-image alt="Ilustración de equipo de audio en los colores de PulsarFM"></div><div class="product-copy">'
                     f'<p class="product-merchant">Amazon.es · Publicidad</p><p class="product-badge">{esc(a.get("badges", {}).get(pid, p["profile"]))}</p><h3>{esc(p.get("localizedName", p["name"]))}</h3><p>{esc(p["description"])}</p><h4>A favor</h4><ul class="product-facts">' + ''.join('<li>' + esc(item) + '</li>' for item in p["pros"]) + '</ul><h4>Limitaciones</h4><ul class="product-facts">' + ''.join('<li>' + esc(item) + '</li>' for item in p["cons"]) + '</ul>'
                     '<p class="product-source">' + ' · '.join(
-                        f'<a href="{esc(url)}" target="_blank" rel="noopener">{label}</a>'
+                        source_link(url, label, settings)
                         for url, label in zip(p.get("sourceUrls") or [p["sourceUrl"]], ["Ficha del catálogo" if p.get("sourceKind") == "catalog" else "Documentación del fabricante", "Más documentación"])) +
                     f' · {"Referencia registrada" if p.get("sourceKind") == "catalog" else "Consultada"} el {date.fromisoformat(p["specsCheckedAt"]).strftime("%d/%m/%Y")}</p>' + (f'<p class="article-meta">{esc(p["sourceNote"])}</p>' if p.get("sourceNote") else "") + product_link(p, originals[pid], a["slug"], f"recommendation-{i}") + '</div></article>')
     content += '</section><section class="guide-faq"><h2>Preguntas frecuentes</h2>' + ''.join(f'<div class="faq-item"><h3>{esc(item["q"])}</h3><p>{esc(item["a"])}</p></div>' for item in a["faq"]) + '</section>'
@@ -271,7 +282,7 @@ def render_home():
     for original, label in t.get("stationLabels", {}).items():
         body = body.replace('<h3>' + esc(original) + '</h3>', '<h3>' + esc(label) + '</h3>')
     head = head.replace('<html lang="pt">', '<html lang="es-ES">').replace('<html lang="pt-PT">', '<html lang="es-ES">')
-    head = head.replace("radio-locales.js?v=20261012-navigation2", "radio-locales.js?v=20261012-es-linguistica").replace("radio-i18n.js?v=20261012-navigation2", "radio-i18n.js?v=20261012-es-linguistica")
+    head = head.replace("radio-locales.js?v=20261028-guides", "radio-locales.js?v=20261028-guides-es").replace("radio-i18n.js?v=20261012-navigation2", "radio-i18n.js?v=20261012-es-linguistica")
     head = head.replace('<head>', '<head>\n  <link id="radio-es-copy-fit" rel="stylesheet" href="/assets/radio-es.css?v=20261012-es-linguistica">\n  <!-- Generated from index.html and data/radio.es.json by tools/gen_spain.py. -->')
     head = re.sub(r'<title>.*?</title>', '<title>' + esc(t["pageTitle"]) + '</title>', head)
     head = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m[1] + esc(t["metaDesc"]), head)
@@ -311,7 +322,8 @@ def render_home():
     seo = ''
     for card in t["seo"]:
         links = '<div class="genre-links">' + ''.join(f'<a href="{genre_routes[l["genre"]]}" class="genre-filter-link" data-genre="{l["genre"]}">{esc(l["label"])}</a>' for l in card.get("links", [])) + '</div>' if card.get("links") else ''
-        seo += f'<article class="seo-card"><h2>{esc(card["h2"])}</h2><p>{card["p"]}</p>{links}</article>'
+        guides = '<div class="genre-links">' + ''.join(f'<a href="{esc(g["href"])}" class="guide-link" target="_blank" rel="noopener">{esc(g["label"])}</a>' for g in card["guides"]) + '</div>' if card.get("guides") else ''
+        seo += f'<article class="seo-card"><h2>{esc(card["h2"])}</h2><p>{card["p"]}</p>{links}{guides}</article>'
     body = re.sub(r'<div class="seo-blocks" id="seo-blocks">.*?(?=\s*<footer class="site-footer">)', '<div class="seo-blocks" id="seo-blocks">' + seo + '</div>\n', body, flags=re.S)
     body = re.sub(r'(<div class="trip-modal">).*?(</div>)', lambda m: m[1] + '<h2>' + esc(c["tripTitle"]) + '</h2><p>' + esc(c["tripIntro"]) + '</p><ol>' + ''.join('<li>' + s + '</li>' for s in c["tripSteps"]) + '</ol><p class="trip-note">' + esc(c["tripNote"]) + '</p><button class="trip-close" id="trip-close">' + esc(c["close"]) + '</button>' + m[2], body, flags=re.S)
     # Translate static dock labels; scripts will keep their existing live updates.
@@ -353,11 +365,11 @@ def update_sitemap(pages):
     for item in root:
         lastmod = item.find(f"{{{ns}}}lastmod")
         if lastmod is not None:
-            lastmod.text = "2026-10-12"
+            lastmod.text = SITEMAP_LASTMOD
     urls = set(pages) | {"es/" + g["slug"] + "/index.html" for g in localized_genres().values()}
     for filename in sorted(urls):
         item = ET.SubElement(root, f"{{{ns}}}url")
-        for key, value in (("loc", SITE + "/" + filename.removesuffix("index.html")), ("lastmod", "2026-10-12"), ("changefreq", "monthly")):
+        for key, value in (("loc", SITE + "/" + filename.removesuffix("index.html")), ("lastmod", SITEMAP_LASTMOD), ("changefreq", "monthly")):
             ET.SubElement(item, f"{{{ns}}}{key}").text = value
     ET.indent(tree, space="  ")
     tree.write(path, encoding="UTF-8", xml_declaration=True)

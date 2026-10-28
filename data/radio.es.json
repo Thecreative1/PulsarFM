@@ -127,6 +127,64 @@
             "label": "Radio synthwave"
           }
         ]
+      },
+      {
+        "h2": "Guías de audio: auriculares, altavoces y tocadiscos",
+        "p": "La radio es gratis; el equipo, no. Elegimos modelos de gama económica a premium, explicamos para quién es cada uno y qué conviene confirmar antes de comprar.",
+        "guides": [
+          {
+            "href": "/es/recomendaciones/auriculares-diadema/",
+            "label": "Cascos de diadema"
+          },
+          {
+            "href": "/es/recomendaciones/auriculares-bluetooth-calidad-precio/",
+            "label": "Auriculares Bluetooth"
+          },
+          {
+            "href": "/es/recomendaciones/altavoces-bluetooth-casa/",
+            "label": "Altavoces Bluetooth"
+          },
+          {
+            "href": "/es/recomendaciones/altavoces-para-pc/",
+            "label": "Altavoces para PC"
+          },
+          {
+            "href": "/es/recomendaciones/barras-de-sonido/",
+            "label": "Barras de sonido"
+          },
+          {
+            "href": "/es/recomendaciones/auriculares-para-television/",
+            "label": "Auriculares para la TV"
+          },
+          {
+            "href": "/es/recomendaciones/auriculares-para-ninos/",
+            "label": "Auriculares para niños"
+          },
+          {
+            "href": "/es/recomendaciones/tocadiscos-para-empezar/",
+            "label": "Tocadiscos"
+          },
+          {
+            "href": "/es/recomendaciones/amplificador-para-tocadiscos/",
+            "label": "Amplificador para tocadiscos"
+          },
+          {
+            "href": "/es/recomendaciones/home-studio-economico/",
+            "label": "Home studio económico"
+          },
+          {
+            "href": "/es/recomendaciones/microfonos-usb-podcast-streaming/",
+            "label": "Micrófonos para podcast"
+          },
+          {
+            "href": "/es/recomendaciones/accesorios-audio/",
+            "label": "Accesorios de audio"
+          },
+          {
+            "href": "/es/recomendaciones/regalos-para-amantes-musica/",
+            "label": "Regalos para amantes de la música"
+          }
+        ]
       }
     ],
     "footer1": "Visualizador basado en <a href=\"https://github.com/jberg/butterchurn\" target=\"_blank\" rel=\"noopener\">Butterchurn</a> · Reproductor basado en <a href=\"https://github.com/captbaritone/webamp\" target=\"_blank\" rel=\"noopener\">Webamp</a>",

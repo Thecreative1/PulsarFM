@@ -24,6 +24,7 @@ const cases=[
  {name:'stored-ES-wins-root',route:'/',saved:'es',country:'PT',lang:'es',market:'es',requests:0},
  {name:'stored-PT-wins-Spain',route:'/',saved:'pt',country:'ES',lang:'pt',market:'pt',requests:0},
  {name:'stored-EN-Spanish-market',route:'/',saved:'en',savedMarket:'es',country:'ES',lang:'en',market:'es',requests:0},
+ {name:'legacy-passive-ES-is-dropped',route:'/',saved:'es',legacy:true,country:'PT',lang:'pt',market:'pt',requests:1},
  {name:'invalid-preference-detects-country',route:'/',saved:'invalid',country:'ES',lang:'es',market:'es',requests:1},
  {name:'blocked-storage-keeps-navigation',route:'/',blockedStorage:true,country:'ES',lang:'es',market:'es',requests:1},
  {name:'manual-choice-wins-late-Spain',route:'/',hold:true,country:'ES',lang:'pt',market:'pt',requests:1}
@@ -46,9 +47,9 @@ const cases=[
       if(c.abort)return r.abort();
       try{await r.fulfill({status:c.status||200,contentType:'application/json',body:c.raw||JSON.stringify({country:c.country})});}catch(_){}
     });
-    await ctx.addInitScript(({saved,savedMarket,blockedStorage})=>{
+    await ctx.addInitScript(({saved,savedMarket,blockedStorage,legacy})=>{
       if(blockedStorage){Storage.prototype.getItem=()=>{throw new DOMException('blocked','SecurityError')};Storage.prototype.setItem=()=>{throw new DOMException('blocked','SecurityError')};}
-      else {localStorage.setItem('pulsarfm-consent','denied');if(saved)localStorage.setItem('pulsarfm-lang',saved);if(savedMarket)localStorage.setItem('pulsarfm-market',savedMarket);}
+      else {localStorage.setItem('pulsarfm-consent','denied');if(saved){localStorage.setItem('pulsarfm-lang',saved);if(!legacy)localStorage.setItem('pulsarfm-lang-v','2');}if(savedMarket)localStorage.setItem('pulsarfm-market',savedMarket);}
     },c);
     const page=await ctx.newPage();page.on('pageerror',e=>report.errors.push(c.name+': '+e.message));
     await page.goto(base+c.route,{waitUntil:'domcontentloaded'});

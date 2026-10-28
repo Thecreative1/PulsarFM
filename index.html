@@ -29,9 +29,9 @@
   <meta charset="UTF-8">
   <link rel="alternate" hreflang="pt-PT" href="https://pulsarfm.eu/">
   <link rel="alternate" hreflang="es-ES" href="https://pulsarfm.eu/es/">
-  <script src="/assets/radio-locales.js?v=20261012-navigation2"></script>
+  <script src="/assets/radio-locales.js?v=20261028-guides"></script>
   <script src="/assets/radio-i18n.js?v=20261012-navigation2"></script>
-  <script src="/assets/radio-region.js?v=20261012-navigation2"></script>
+  <script src="/assets/radio-region.js?v=20261028-lang"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="favicon.ico" type="image/x-icon">
   <link rel="manifest" href="manifest.webmanifest">
@@ -396,7 +396,8 @@
       margin-top: 14px;
     }
 
-    .genre-filter-link {
+    .genre-filter-link,
+    .guide-link {
       display: inline-block;
       padding: 8px 14px;
       border-radius: 999px;
@@ -407,7 +408,8 @@
       transition: all 0.2s ease;
     }
 
-    .genre-filter-link:hover {
+    .genre-filter-link:hover,
+    .guide-link:hover {
       background: var(--neon-pink-soft);
       border-color: rgba(255, 45, 155, 0.5);
       color: var(--neon-pink);
@@ -1661,6 +1663,25 @@
           <a href="radios-synthwave/" class="genre-filter-link" data-genre="synthwave">Rádios Synthwave</a>
         </div>
       </article>
+      <article class="seo-card">
+        <h2>Guias de áudio: auscultadores, colunas e gira-discos</h2>
+        <p>A rádio é grátis, o equipamento não. Escolhemos modelos do económico ao premium, explicamos para quem serve cada um e dizemos o que confirmar antes de comprar.</p>
+        <div class="genre-links">
+          <a href="/recomendacoes/melhores-auscultadores/" class="guide-link" target="_blank" rel="noopener">Melhores auscultadores</a>
+          <a href="/recomendacoes/melhores-auriculares-bluetooth/" class="guide-link" target="_blank" rel="noopener">Auriculares Bluetooth</a>
+          <a href="/recomendacoes/colunas-bluetooth/" class="guide-link" target="_blank" rel="noopener">Colunas Bluetooth</a>
+          <a href="/recomendacoes/colunas-para-pc/" class="guide-link" target="_blank" rel="noopener">Colunas para PC</a>
+          <a href="/recomendacoes/soundbars/" class="guide-link" target="_blank" rel="noopener">Soundbars</a>
+          <a href="/recomendacoes/auscultadores-para-televisao/" class="guide-link" target="_blank" rel="noopener">Auscultadores para TV</a>
+          <a href="/recomendacoes/auscultadores-para-criancas/" class="guide-link" target="_blank" rel="noopener">Auscultadores para crianças</a>
+          <a href="/recomendacoes/gira-discos/" class="guide-link" target="_blank" rel="noopener">Gira-discos</a>
+          <a href="/recomendacoes/amplificador-para-gira-discos/" class="guide-link" target="_blank" rel="noopener">Amplificador para gira-discos</a>
+          <a href="/recomendacoes/home-studio/" class="guide-link" target="_blank" rel="noopener">Home studio</a>
+          <a href="/recomendacoes/microfone-para-podcast/" class="guide-link" target="_blank" rel="noopener">Microfone para podcast</a>
+          <a href="/recomendacoes/tecnologia-acessorios/" class="guide-link" target="_blank" rel="noopener">Acessórios de áudio</a>
+          <a href="/recomendacoes/presentes-para-quem-gosta-de-musica/" class="guide-link" target="_blank" rel="noopener">Presentes para quem gosta de música</a>
+        </div>
+      </article>
     </div>
 
     <footer class="site-footer">
@@ -1864,6 +1885,25 @@
               { genre: "psy",       label: "Rádios Psytrance" },
               { genre: "synthwave", label: "Rádios Synthwave" }
             ]
+          },
+          {
+            h2: "Guias de áudio: auscultadores, colunas e gira-discos",
+            p:  "A rádio é grátis, o equipamento não. Escolhemos modelos do económico ao premium, explicamos para quem serve cada um e dizemos o que confirmar antes de comprar.",
+            guides: [
+              { href: "/recomendacoes/melhores-auscultadores/", label: "Melhores auscultadores" },
+              { href: "/recomendacoes/melhores-auriculares-bluetooth/", label: "Auriculares Bluetooth" },
+              { href: "/recomendacoes/colunas-bluetooth/", label: "Colunas Bluetooth" },
+              { href: "/recomendacoes/colunas-para-pc/", label: "Colunas para PC" },
+              { href: "/recomendacoes/soundbars/", label: "Soundbars" },
+              { href: "/recomendacoes/auscultadores-para-televisao/", label: "Auscultadores para TV" },
+              { href: "/recomendacoes/auscultadores-para-criancas/", label: "Auscultadores para crianças" },
+              { href: "/recomendacoes/gira-discos/", label: "Gira-discos" },
+              { href: "/recomendacoes/amplificador-para-gira-discos/", label: "Amplificador para gira-discos" },
+              { href: "/recomendacoes/home-studio/", label: "Home studio" },
+              { href: "/recomendacoes/microfone-para-podcast/", label: "Microfone para podcast" },
+              { href: "/recomendacoes/tecnologia-acessorios/", label: "Acessórios de áudio" },
+              { href: "/recomendacoes/presentes-para-quem-gosta-de-musica/", label: "Presentes para quem gosta de música" }
+            ]
           }
         ],
         footer1: `Visualizador baseado em <a href="https://github.com/jberg/butterchurn" target="_blank" rel="noopener">Butterchurn</a> · Player baseado em <a href="https://github.com/captbaritone/webamp" target="_blank" rel="noopener">Webamp</a>`,
@@ -1943,6 +1983,11 @@
               { genre: "psy",       label: "Psytrance Radios" },
               { genre: "synthwave", label: "Synthwave Radios" }
             ]
+          },
+          {
+            h2: "Audio gear guides: headphones, speakers, turntables",
+            p:  "The radio is free, the gear isn't. Our buying guides are written in Portuguese and Spanish, with picks from Amazon.es from budget to premium.",
+            guides: "market" // the PT or ES guide list, following the return market
           }
         ],
         footer1: `Visualizer based on <a href="https://github.com/jberg/butterchurn" target="_blank" rel="noopener">Butterchurn</a> · Player based on <a href="https://github.com/captbaritone/webamp" target="_blank" rel="noopener">Webamp</a>`,
@@ -2094,7 +2139,16 @@ function updatePlayerButtons() {
               `<a href="${(currentLang === "es" ? genrePagesEs : currentLang === "en" ? genrePagesEn : genrePages)[l.genre] || "#radio-groups"}${currentLang === "en" && marketLanguage === "es" ? "?return_lang=es" : ""}" class="genre-filter-link" data-genre="${l.genre}">${l.label}</a>`
             ).join("")}</div>`
           : "";
-        return `<article class="seo-card"><h2>${card.h2}</h2><p>${card.p}</p>${links}</article>`;
+        // Guides open in a new tab so the radio keeps playing (same as GEAR).
+        const guides = card.guides === "market"
+          ? translations[marketLanguage].seo.find(c => Array.isArray(c.guides))?.guides
+          : card.guides;
+        const guideLinks = guides
+          ? `<div class="genre-links">${guides.map(g =>
+              `<a href="${g.href}" class="guide-link" target="_blank" rel="noopener">${g.label}</a>`
+            ).join("")}</div>`
+          : "";
+        return `<article class="seo-card"><h2>${card.h2}</h2><p>${card.p}</p>${links}${guideLinks}</article>`;
       }).join("");
     }
 
@@ -2103,7 +2157,9 @@ function updatePlayerButtons() {
       if (lang !== "en") marketLanguage = lang;
       else if (["pt", "es"].includes(navigation.market)) marketLanguage = navigation.market;
       currentLang = lang;
-      try { preferenceStorage.setItem("pulsarfm-lang", lang); preferenceStorage.setItem("pulsarfm-market", marketLanguage); } catch (_) { /* URL navigation works without storage. */ }
+      // Only a manual choice is remembered; URLs and country detection must not stick.
+      if (navigation.remember) { preferenceStorage.setItem("pulsarfm-lang", lang); preferenceStorage.setItem("pulsarfm-lang-v", "2"); }
+      preferenceStorage.setItem("pulsarfm-market", marketLanguage);
       document.documentElement.lang = lang === "es" ? "es-ES" : lang === "pt" ? "pt-PT" : "en";
       const t = translations[lang];
       const localePath = lang === 'es' ? '/es/' : '/';
@@ -2311,7 +2367,7 @@ function updatePlayerButtons() {
         if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         window.PulsarRadioRegion.manualChoice = true;
-        applyLanguage(link.dataset.radioLanguage, { history: 'push' });
+        applyLanguage(link.dataset.radioLanguage, { history: 'push', remember: true });
       });
     });
     window.addEventListener('popstate', event => {
@@ -2326,7 +2382,7 @@ function updatePlayerButtons() {
 
     document.getElementById("lang-switcher").addEventListener("click", () => {
       window.PulsarRadioRegion.manualChoice = true;
-      applyLanguage(currentLang === "en" ? marketLanguage : "en", { history: 'push' });
+      applyLanguage(currentLang === "en" ? marketLanguage : "en", { history: 'push', remember: true });
     });
 
     window.PulsarRadioRegion.country.then(lang => {

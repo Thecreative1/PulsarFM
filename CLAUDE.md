@@ -190,7 +190,9 @@ and the genre-page FAQs.
 
 ## localStorage keys
 
-`pulsarfm-lang` (pt|en|es) · `pulsarfm-market` (pt|es; EN return market) · `pulsarfm-skin` (skin file path) ·
+`pulsarfm-lang` (pt|en|es — written ONLY on a manual language click, never on page view;
+`pulsarfm-lang-v`=2 marks the new format, older values are dropped once by `radio-region.js`) ·
+`pulsarfm-market` (pt|es; EN return market) · `pulsarfm-skin` (skin file path) ·
 `pulsarfm-floating` (bool) · `pulsarfm-consent` (granted|denied) ·
 `pulsarfm-favs` (JSON array of stream URLs) · `pulsarfm-last` (JSON {url,name})
 
@@ -233,7 +235,10 @@ Butterchurn canvas and re-attached by a MutationObserver; click = resume
 last station or random) · GEAR corner link → `/recomendacoes/` (new tab so
 the radio keeps playing; mobile logo is `min(34%,150px)` to clear 4-high
 columns) · per-genre GEAR box on genre pages (`GEAR` dict in the generator
-maps each genre page to a `/recomendacoes/<guide>/`).
+maps each genre page to a `/recomendacoes/<guide>/`) · home "Guias de áudio" SEO card
+(last `seo` entry, `guides: [{href,label}]`; PT in `index.html`, ES in `data/radio.es.json`,
+EN uses `guides: "market"`): crawlable links from the strongest page to all 13 guides —
+add a new guide there too. Sitemap dates come from `SITEMAP_LASTMOD` in `tools/gen_spain.py`.
 
 ## Affiliates / recommendations
 
@@ -268,4 +273,4 @@ but `/assets/recommendations.css` is cached hard: cache-bust when testing.
 Spanish editorial navigation mirrors all 13 Portuguese guides in order, selection, illustrations and quick picks; the two existing specialist Spanish guides remain supplementary. The 73 localized products reuse catalog ASINs; never change the original listing verification dates when merely translating. Preserve all existing Spanish URLs. Build-time parity validation in gen_spain.py must stay enabled. Current sitemap: 71 pages including 39 Spanish.
 
 
-Homepage language precedence: explicit lang query, explicit /es/ path, saved language, then Country.is detection on a fresh neutral / visit. Country.is was expressly approved by the owner on 12/10/2026. It reads only the country code, uses no cookies/referrer, times out after 2 seconds and must never overrule a manual choice. EN returns to the PT/ES market of origin; preserve pulsarfm-market and return_lang=es through genre/player links. Run tools/check-language-navigation.cjs with the Playwright module directory before deployment and against https://pulsarfm.eu after deployment. Country cases are mocked; its separate connectivity probe makes one real approved request.
+Homepage language precedence: explicit lang query, explicit /es/ path, saved language, then Country.is detection on a fresh neutral / visit. "Saved language" means a manual click only: until 2026-10-28 every page view saved its language, so one visit to any /es/ page locked the homepage into Spanish — never persist the language from a URL, a page view or country detection. Country.is was expressly approved by the owner on 12/10/2026. It reads only the country code, uses no cookies/referrer, times out after 2 seconds and must never overrule a manual choice. EN returns to the PT/ES market of origin; preserve pulsarfm-market and return_lang=es through genre/player links. Run tools/check-language-navigation.cjs with the Playwright module directory before deployment and against https://pulsarfm.eu after deployment. Country cases are mocked; its separate connectivity probe makes one real approved request.
