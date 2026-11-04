@@ -35,8 +35,8 @@
   <script src="/assets/radio-locales.js?v=20261104-en-local"></script>
   <script src="/assets/radio-i18n.js?v=20261104-en-home"></script>
   <script src="/assets/radio-region.js?v=20261028-lang"></script>
-  <link rel="stylesheet" href="/assets/radio-local.css?v=20261104">
-  <script src="/assets/radio-local.js?v=20261104" defer></script>
+  <link rel="stylesheet" href="/assets/radio-local.css?v=20261104b">
+  <script src="/assets/radio-local.js?v=20261104b" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="favicon.ico" type="image/x-icon">
   <link rel="manifest" href="manifest.webmanifest">
@@ -1451,6 +1451,11 @@
   <!-- Sibling overlay, NOT inside #winamp: Webamp empties its render node -->
   <div id="dock-deco">
     <div class="dock-wing dock-wing-left" aria-live="polite">
+      <button class="dock-radar" id="dock-radar" type="button" hidden>
+        <span class="dock-radar-disc" aria-hidden="true"><span class="dock-radar-sweep"></span><span class="dock-radar-dots" id="dock-radar-dots"></span><span class="dock-radar-you"></span></span>
+        <span class="dock-radar-title" id="dock-radar-title"></span>
+        <span class="dock-radar-hint" id="dock-radar-hint"></span>
+      </button>
       <div class="dock-wing-label"><span class="dock-live-dot"></span><span id="dock-np-label">Now playing</span></div>
       <div class="dock-station" id="dock-station">Pick a station ↓</div>
       <div class="dock-genre" id="dock-genre"></div>
@@ -1778,7 +1783,11 @@
           privacy: "A localização fica neste aparelho: serve só para medir distâncias e não é enviada a ninguém.",
           more: "Ver mais rádios",
           radarLabel: "Radar com as rádios mais próximas",
-          dockLabel: "📍 Rádio local"
+          dockLabel: "📍 Rádio local",
+          dockAsk: "Descobre as rádios da tua zona",
+          dockPlay: "▶ {station}",
+          dockOpenLabel: "Perto de ti: abrir o radar",
+          dockPlayLabel: "Perto de ti: tocar {station}"
         },
         resumeLabel:   "▶ Continuar a ouvir",
         dockNowPlaying: "A tocar",

@@ -52,6 +52,30 @@
 .radar-blip:hover::before { animation: none; opacity: 1; transform: scale(1.5); }
 .radar-blip.playing::before { background: #39ff14; box-shadow: 0 0 14px #39ff14, 0 0 28px rgba(57, 255, 20, .6); animation: none; opacity: 1; transform: scale(1.45); }
 
+/* Mini radar in the dock's left wing: takes the place of the empty "now playing" while nothing plays. */
+.dock-radar { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; width: 100%; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; letter-spacing: normal; text-transform: none; text-align: left; cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
+.dock-radar[hidden], body.is-playing .dock-radar { display: none; }
+body.dock-has-radar:not(.is-playing) .dock-wing-left > :not(.dock-radar) { display: none; }
+.dock-radar-disc {
+  position: relative; display: block; width: 104px; height: 104px; border-radius: 50%; overflow: hidden; transition: box-shadow .2s ease, transform .3s cubic-bezier(.16, 1, .3, 1);
+  background:
+    radial-gradient(circle, transparent calc(22% - 1px), rgba(0, 255, 204, .22) 22%, transparent calc(22% + 1px)),
+    radial-gradient(circle, transparent calc(44% - 1px), rgba(0, 255, 204, .22) 44%, transparent calc(44% + 1px)),
+    linear-gradient(rgba(0, 255, 204, .12), rgba(0, 255, 204, .12)) center / 100% 1px no-repeat,
+    linear-gradient(rgba(0, 255, 204, .12), rgba(0, 255, 204, .12)) center / 1px 100% no-repeat,
+    radial-gradient(circle, #06262b, #020d11);
+  box-shadow: 0 0 0 1px rgba(0, 255, 204, .55), 0 0 18px rgba(0, 255, 204, .22);
+}
+.dock-radar:hover .dock-radar-disc, .dock-radar:focus-visible .dock-radar-disc { box-shadow: 0 0 0 1px #00ffcc, 0 0 26px rgba(0, 255, 204, .5); transform: scale(1.05); }
+.dock-radar:focus-visible { outline: 2px solid var(--line-secondary); outline-offset: 4px; border-radius: 8px; }
+.dock-radar-sweep { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0 250deg, rgba(0, 255, 204, .05) 275deg, rgba(0, 255, 204, .42) 360deg); animation: radar-spin 4s linear infinite; will-change: transform; }
+.dock-radar-you { position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #00ffcc; box-shadow: 0 0 10px #00ffcc; }
+.dock-radar-you::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 1px solid #00ffcc; animation: radar-pulse 3s cubic-bezier(.16, 1, .3, 1) infinite; }
+.dock-radar-dot { position: absolute; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: #ff2d9b; box-shadow: 0 0 6px #ff2d9b; opacity: .5; animation: blip-ping 4s linear infinite; animation-delay: var(--passes, 0s); }
+.dock-radar-title { color: var(--line-primary); font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; text-shadow: 0 0 8px rgba(0, 255, 204, .5); }
+.dock-radar-hint { color: var(--text-dim); font-size: .78rem; line-height: 1.35; }
+.dock-radar:hover .dock-radar-hint { color: var(--text-primary); }
+
 .local-title { margin: 0 0 8px; color: var(--line-primary); font-size: clamp(1.4rem, 2.6vw, 1.9rem); text-shadow: 0 0 14px rgba(0, 255, 204, .35); }
 .local-intro { margin: 0 0 10px; color: var(--text-primary); line-height: 1.6; max-width: 56ch; }
 .local-zone { margin: 0 0 14px; color: var(--neon-pink); font-size: .85rem; letter-spacing: .04em; }
@@ -79,7 +103,10 @@
   .radar-blip::after { font-size: .68rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .radar-sweep { animation: none; opacity: .5; }
+  .radar-sweep, .dock-radar-sweep { animation: none; opacity: .5; }
+  .dock-radar-you::after { animation: none; opacity: 0; }
+  .dock-radar-dot { animation: none; opacity: .9; }
+  .dock-radar-disc { transition: none; }
   .radar-you::after { animation: none; opacity: 0; }
   .radar-blip::before { animation: none; opacity: .9; }
   .local-cta, .zone-chip, .radar-blip::after { transition: none; }

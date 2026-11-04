@@ -166,7 +166,11 @@
       "privacy": "Your location stays on this device: it only measures distances and is never sent anywhere.",
       "more": "More stations",
       "radarLabel": "Radar with the nearest stations",
-      "dockLabel": "📍 Local station"
+      "dockLabel": "📍 Local station",
+      "dockAsk": "Find the stations around you",
+      "dockPlay": "▶ {station}",
+      "dockOpenLabel": "Near you: open the radar",
+      "dockPlayLabel": "Near you: play {station}"
     }
   }
 }

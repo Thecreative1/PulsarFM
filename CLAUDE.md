@@ -164,6 +164,7 @@ stays untouched and its per-genre rule doesn't apply.
 - **Rádio Santiago (Guimarães), the owner's first choice, is not in:** its only stream is `http://eu6.fastcast4u.com:5002/stream`,
   plain HTTP, which browsers block on an HTTPS page (checked 2026-11-04). It goes in the moment the station offers HTTPS with CORS.
 - Stations with a star but outside the 64 appear in a `local-favs` group, only in the favorites view.
+- **Mini radar in the dock's left wing** (`#dock-radar`, wide screens): replaces the empty "A tocar" while nothing plays. One press: with a known zone it plays the last local station heard, or else the nearest; with no zone it opens the radar. It never asks for the location by itself. Browsers forbid audio without a press, so nothing autoplays.
 
 ## Layout rules learned the hard way
 

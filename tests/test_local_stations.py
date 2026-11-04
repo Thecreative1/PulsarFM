@@ -78,6 +78,14 @@ class LocalViewTests(unittest.TestCase):
         self.assertEqual(script.count('fetch('), 1)
         self.assertIn('fetch(DATA_URL)', script)
 
+    def test_dock_radar_never_asks_for_the_location(self):
+        script = read('assets/radio-local.js')
+        press = script[script.index("dockButton.addEventListener('click'"):script.index('function setZone')]
+        self.assertNotIn('locate(', press)
+        self.assertNotIn('geolocation', press)
+        for page in ('index.html', 'en/index.html', 'es/index.html'):
+            self.assertIn('id="dock-radar"', read(page))
+
     def test_privacy_policies_explain_the_location(self):
         self.assertIn('Perto de ti', read('privacidade.html'))
         self.assertIn('pulsarfm-zone', read('privacidade.html'))

@@ -56,6 +56,63 @@
     return copy().km.replace('{km}', value);
   };
 
+  // ── Mini radar in the dock: fills the empty wing while nothing plays ──
+  const dockButton = document.getElementById('dock-radar');
+  let dockStation = null;
+
+  function paintDock(station, nearby) {
+    const t = copy();
+    dockStation = station;
+    document.getElementById('dock-radar-title').textContent = '📍 ' + t.title;
+    document.getElementById('dock-radar-hint').textContent = station
+      ? t.dockPlay.replace('{station}', station.name)
+      : t.dockAsk;
+    dockButton.setAttribute('aria-label', station ? t.dockPlayLabel.replace('{station}', station.name) : t.dockOpenLabel);
+    const dots = document.getElementById('dock-radar-dots');
+    dots.textContent = '';
+    const scale = nearby.length ? nearby[nearby.length - 1].km * 1.2 : 1;
+    nearby.forEach(place => {
+      const rad = place.bearing * Math.PI / 180;
+      const radius = Math.max(16, place.km / scale * 44);
+      const dot = el('span', 'dock-radar-dot');
+      dot.style.left = 50 + Math.sin(rad) * radius + '%';
+      dot.style.top = 50 - Math.cos(rad) * radius + '%';
+      dot.style.setProperty('--passes', (place.bearing / 360 * 4).toFixed(2) + 's');
+      dots.append(dot);
+    });
+  }
+
+  function refreshDock() {
+    if (!dockButton) return;
+    const available = !!copy();
+    document.body.classList.toggle('dock-has-radar', available);
+    dockButton.hidden = !available;
+    if (!available) return;
+    const saved = preferenceStorage.getItem(ZONE_KEY);
+    if (!origin && !saved) { paintDock(null, []); return; }
+    load().then(() => {
+      const from = origin || data.districts.find(district => district.name === saved);
+      if (!from) { paintDock(null, []); return; }
+      const list = sorted(from);
+      // The station you actually listen to beats the nearest one on the map.
+      const usual = lastPlayed && list.find(station => station.url === lastPlayed.url);
+      paintDock(usual || list[0], list.slice(0, 6));
+    }).catch(() => paintDock(null, []));
+  }
+
+  if (dockButton) {
+    dockButton.addEventListener('click', () => {
+      // One press: a known zone plays straight away; otherwise the radar opens. The location is never asked here.
+      if (dockStation && playerReady) {
+        playStation(dockStation.url, dockStation.name);
+        markPlaying();
+        return;
+      }
+      filterRadios('local');
+      setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+    });
+  }
+
   function setZone(name, keepLabel) {
     const zone = data.districts.find(district => district.name === name);
     if (!zone) return;
@@ -64,6 +121,7 @@
     status = '';
     shown = PAGE;
     render();
+    refreshDock();
   }
 
   function locate() {
@@ -285,7 +343,8 @@
   }
 
   // The main script calls these; it may have run before this file loaded.
-  window.PulsarLocal = { open, refresh: () => { if (!panel.hidden) render(); }, addFavoritesGroup, markPlaying };
+  window.PulsarLocal = { open, refresh: () => { refreshDock(); if (!panel.hidden) render(); }, addFavoritesGroup, markPlaying };
   addFavoritesGroup();
+  refreshDock();
   if (activeGenre === 'local') open();
 })();
