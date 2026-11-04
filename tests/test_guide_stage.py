@@ -35,9 +35,9 @@ class GuideStageTests(unittest.TestCase):
 
     def test_cards_turn_the_object(self):
         html = read('recomendacoes/melhores-auriculares-bluetooth/index.html')
-        cards = re.findall(r'class="product-image"><img src="(/img/gear/[^"]+)"', html)
+        cards = re.findall(r'class="product-image art-stage"><div class="art-floor"[^>]*></div><img src="(/img/gear/[^"]+)"', html)
         self.assertGreaterEqual(len(cards), 3)
-        self.assertEqual(cards[:3], ['/img/gear/auriculares.svg', '/img/gear/auriculares-2.svg', '/img/gear/auriculares-3.svg'])
+        self.assertEqual(cards[:3], ['/img/gear/stage/auriculares.svg', '/img/gear/stage/auriculares-2.svg', '/img/gear/stage/auriculares-3.svg'])
 
     def test_contents_point_at_real_anchors(self):
         for file in guide_files():
@@ -52,13 +52,21 @@ class GuideStageTests(unittest.TestCase):
 
     def test_stage_art_has_no_background_and_keeps_reduced_motion(self):
         files = list((ROOT / 'img/gear/stage').glob('*.svg'))
-        self.assertEqual(len(files), 13)
+        self.assertEqual(len(files), 39)  # 13 objects, 3 angles each
         for file in files:
             with self.subTest(file=file.name):
                 svg = file.read_text(encoding='utf-8')
                 self.assertNotIn('<rect', svg)
                 self.assertIn('prefers-reduced-motion', svg)
                 self.assertIn('<title>', svg)
+
+    def test_moving_art_stops_for_reduced_motion_and_off_screen(self):
+        css = read('assets/recommendations.css')
+        reduced = css[css.rindex('@media (prefers-reduced-motion: reduce)'):]
+        for selector in ('.stage-floor::before', '.art-floor::before', '.art-stage img'):
+            self.assertIn(selector, reduced)
+        self.assertIn('animation-play-state: paused', css)
+        self.assertIn("classList.toggle('is-paused'", read('assets/guide-page.js'))
 
     def test_stylesheet_url_is_versioned_because_it_is_cached_hard(self):
         self.assertRegex(read('templates/recommendations/page.html'), r'recommendations\.css\?v=\d{8}')

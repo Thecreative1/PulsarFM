@@ -1,6 +1,6 @@
 {
   "base": "https://pulsarfm.eu",
-  "startedAt": "2026-11-04T14:32:46.053Z",
+  "startedAt": "2026-11-04T15:47:33.351Z",
   "cases": [
     {
       "name": "ES-EN-ES-reload-history-genre-guides",
@@ -297,5 +297,5 @@
     "countryCodeValid": true
   },
   "success": true,
-  "finishedAt": "2026-11-04T14:33:46.490Z"
+  "finishedAt": "2026-11-04T15:48:33.634Z"
 }

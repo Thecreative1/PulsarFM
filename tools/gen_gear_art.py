@@ -475,11 +475,11 @@ def main():
             out = ROOT / "img" / "gear" / f"{name}.svg"
         files = {out: render(scene(), title)}
         if name != "gear-editorial":
-            # Product cards cycle through these views; the stage on top of each guide has no background.
-            for number, (dyaw, dpitch) in enumerate(VIEWS_FOR.get(name, VIEWS), 2):
-                files[out.with_name(f"{name}-{number}.svg")] = render(scene().turn(dyaw, dpitch), title)
+            # Guides use these without a background, over a moving floor; cards and the rail cycle through the angles.
             (out.parent / "stage").mkdir(exist_ok=True)
             files[out.parent / "stage" / out.name] = render_stage(scene(), title)
+            for number, (dyaw, dpitch) in enumerate(VIEWS_FOR.get(name, VIEWS), 2):
+                files[out.parent / "stage" / f"{name}-{number}.svg"] = render_stage(scene().turn(dyaw, dpitch), title)
         for path, svg in files.items():
             path.write_text(svg, encoding="utf-8", newline="\n")
             print(f"{path.name}: {len(svg.encode()) / 1024:.1f} KB, {len(gzip.compress(svg.encode(), 9)) / 1024:.1f} KB gzip")

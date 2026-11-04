@@ -240,15 +240,15 @@ def product_image(catalog, product):
     return DEFAULT_IMAGE, DEFAULT_IMAGE_ALT
 
 
-def gear_view(src, index):
-    """The same object from another angle: cards in a guide turn it, every third one repeats."""
-    match = re.fullmatch(r"(/img/gear/[a-z0-9-]+)\.svg", src)
-    return f"{match[1]}-{index % 3 + 1}.svg" if match and index % 3 else src
+ART_FLOOR = '<div class="art-floor" aria-hidden="true"></div>'
 
 
-def stage_image(src):
-    """The object without a background, for the top of a guide."""
-    return src.replace("/img/gear/", "/img/gear/stage/")
+def gear_view(src, index=0):
+    """The object without a background, from one of three angles; the rail and the cards cycle through them."""
+    match = re.fullmatch(r"/img/gear/([a-z0-9-]+)\.svg", src)
+    if not match:
+        return src
+    return f"/img/gear/stage/{match[1]}" + (f"-{index % 3 + 1}" if index % 3 else "") + ".svg"
 
 
 def reading_rail(heading, parts, illustration):
@@ -256,7 +256,7 @@ def reading_rail(heading, parts, illustration):
     views = "".join(f'<img src="{esc(gear_view(illustration, i))}" width="480" height="360" alt="" loading="lazy"'
                     + (' class="is-active"' if i == 0 else "") + '>' for i in range(3))
     links = "".join(f'<li><a href="#{esc(anchor)}">{esc(label)}</a></li>' for anchor, label in parts)
-    return (f'<aside class="reading-rail" aria-label="{esc(heading)}"><div class="rail-art" aria-hidden="true">{views}</div>'
+    return (f'<aside class="reading-rail" aria-label="{esc(heading)}"><div class="rail-art art-stage" aria-hidden="true">{ART_FLOOR}{views}</div>'
             f'<details class="rail-contents" open><summary>{esc(heading)}</summary><ol>{links}</ol></details></aside>')
 
 
@@ -265,6 +265,9 @@ def render_product(catalog, product, position, today=None, badge="", view=0):
     image, image_alt = product_image(catalog, product)
     return template("product.html", id=esc(product["id"]), badge=badge_html,
                     image=esc(gear_view(image, view)), image_alt=esc(image_alt),
+                    # Only our own art stands on the floor; a real product photo would keep its own background.
+                    art_class=" art-stage" if gear_view(image) != image else "",
+                    floor=ART_FLOOR if gear_view(image) != image else "",
                     name=esc(product["name"]),
                     merchant=esc(catalog["merchants"][product["merchant"]]["name"]),
                     description=esc(product["description"]), price=render_price(product.get("price"), today),
@@ -486,7 +489,7 @@ def render_article(article, articles, catalog, products):
     illustration = article["illustration"]
     stage_alt = next((item["alt"] for item in catalog.get("categoryImages", {}).values() if item["src"] == illustration), "")
     content = template("article.html", category=esc(article["category"]), title=esc(article["title"]),
-                       stage_image=esc(stage_image(illustration)), stage_alt=esc(stage_alt),
+                       stage_image=esc(gear_view(illustration)), stage_alt=esc(stage_alt),
                        rail=reading_rail("Neste guia", contents, illustration),
                        intro=esc(article["intro"]), updated_at=updated.isoformat(),
                        updated_label=updated.strftime("%d/%m/%Y"),

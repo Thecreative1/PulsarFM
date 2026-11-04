@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
 from urllib.parse import urlsplit
-from gen_recommendations import esc, gear_view, json_ld, page as pt_page, read_json, reading_rail, SITE, SLUG, ASIN, stage_image, https_url
+from gen_recommendations import ART_FLOOR, esc, gear_view, json_ld, page as pt_page, read_json, reading_rail, SITE, SLUG, ASIN, https_url
 from market_config import market_config
 from site_i18n import alternates, language_switch
 
@@ -200,7 +200,7 @@ def render_article(a, products, originals, categories, articles, settings):
                f'<h1>{esc(a["title"])}</h1><p class="lead">{esc(a["intro"])}</p>'
                f'<p class="article-meta">Actualizado el <time datetime="{a["updatedAt"]}">{date.fromisoformat(a["updatedAt"]).strftime("%d/%m/%Y")}</time>'
                f' · <a href="#divulgacion">{note}</a></p></div>'
-               f'<figure class="stage-object"><img src="{esc(stage_image(illustration))}" width="480" height="360" alt="Ilustración en wireframe azul de {esc(cat["name"].lower())}" fetchpriority="high"></figure></div></header>')
+               f'<figure class="stage-object"><img src="{esc(gear_view(illustration))}" width="480" height="360" alt="Ilustración en wireframe azul de {esc(cat["name"].lower())}" fetchpriority="high"></figure></div></header>')
     content += '<section class="quick-picks" aria-labelledby="eleccion"><h2 id="eleccion">Elección rápida por uso</h2><ol>'
     for i, pick in enumerate(a["quickPicks"], 1):
         p = products[pick["productId"]]
@@ -227,7 +227,7 @@ def render_article(a, products, originals, categories, articles, settings):
     for i, pid in enumerate(a["productIds"], 1):
         p = products[pid]
         image = gear_view(p.get("illustration", categories[p["category"]]["illustration"]), i - 1)
-        content += (f'<article class="product-recommendation" id="product-{pid}"><div class="product-image"><img src="{image}" width="480" height="360" loading="lazy" data-product-image alt="Ilustración en wireframe azul de equipo de audio"></div><div class="product-copy">'
+        content += (f'<article class="product-recommendation" id="product-{pid}"><div class="product-image art-stage">{ART_FLOOR}<img src="{image}" width="480" height="360" loading="lazy" data-product-image alt="Ilustración en wireframe azul de equipo de audio"></div><div class="product-copy">'
                     f'<p class="product-merchant">Amazon.es · Publicidad</p><p class="product-badge">{esc(a.get("badges", {}).get(pid, p["profile"]))}</p><h3>{esc(p.get("localizedName", p["name"]))}</h3><p>{esc(p["description"])}</p><h4>A favor</h4><ul class="product-facts">' + ''.join('<li>' + esc(item) + '</li>' for item in p["pros"]) + '</ul><h4>Limitaciones</h4><ul class="product-facts">' + ''.join('<li>' + esc(item) + '</li>' for item in p["cons"]) + '</ul>'
                     '<p class="product-source">' + ' · '.join(
                         source_link(url, label, settings)

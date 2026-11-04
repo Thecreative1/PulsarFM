@@ -3,6 +3,14 @@
  */
 (() => {
   'use strict';
+  // The floors keep moving only while they are on screen.
+  if ('IntersectionObserver' in window) {
+    const watcher = new IntersectionObserver(entries => {
+      for (const entry of entries) entry.target.classList.toggle('is-paused', !entry.isIntersecting);
+    }, { rootMargin: '80px' });
+    document.querySelectorAll('.art-stage, .guide-stage').forEach(stage => watcher.observe(stage));
+  }
+
   const rail = document.querySelector('.reading-rail');
   if (!rail) return;
 

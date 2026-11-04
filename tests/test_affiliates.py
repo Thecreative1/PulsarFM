@@ -272,7 +272,7 @@ class AmazonTests(unittest.TestCase):
         self.product.pop('image', None)
         html = gen.render_product(self.catalog, self.product, 'recommendation-1')
         image = HTMLInventory(html).images[0]
-        self.assertEqual(image['src'], '/img/gear/auscultadores.svg')
+        self.assertEqual(image['src'], '/img/gear/stage/auscultadores.svg')
         self.assertTrue((gen.ROOT / image['src'].lstrip('/')).exists())
         self.assertNotIn('amazon.com/images', html)
         self.product['category'] = 'Categoria sem ilustração'

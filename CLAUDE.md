@@ -46,7 +46,7 @@ assets/radio-local.js, radio-local.css — the "Perto de ti" radar view (see bel
 data/local-stations.json — the local stations for it, one reviewed entry per station
 tools/check-local-streams.cjs — do the local stations still play? Run monthly
 data/winamp.json      — copy for the Winamp/Milkdrop landing pages (/winamp-online/, /en/ and /es/ versions, built by gen_genre_pages.py)
-tools/gen_gear_art.py — generates the wireframe art in img/gear/ (3 views each, plus stage/) and img/gear-editorial.svg (renderer: tools/gear_wire.py;
+tools/gen_gear_art.py — generates the wireframe art in img/gear/ (framed) and img/gear/stage/ (3 angles, no background), plus img/gear-editorial.svg (renderer: tools/gear_wire.py;
                         needs numpy and opencv-python). Never hand-edit those SVGs
 tools/indexnow.py     — pings Bing/IndexNow with changed pages; run after a push is live
                         (default: pages changed in the last commit; --all, --since <rev>)
