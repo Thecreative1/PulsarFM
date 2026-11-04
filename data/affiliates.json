@@ -16,55 +16,55 @@
   "categoryImages": {
     "Auscultadores": {
       "src": "/img/gear/auscultadores.svg",
-      "alt": "Ilustração néon de auscultadores com ondas de som"
+      "alt": "Ilustração em wireframe azul de uns auscultadores"
     },
     "Colunas Bluetooth": {
       "src": "/img/gear/colunas.svg",
-      "alt": "Ilustração néon de uma coluna Bluetooth portátil"
+      "alt": "Ilustração em wireframe azul de uma coluna Bluetooth portátil"
     },
     "Soundbars": {
       "src": "/img/gear/soundbars.svg",
-      "alt": "Ilustração néon de um televisor com uma soundbar"
+      "alt": "Ilustração em wireframe azul de um televisor com uma soundbar"
     },
     "Gira-discos": {
       "src": "/img/gear/gira-discos.svg",
-      "alt": "Ilustração néon de um gira-discos com um disco a rodar"
+      "alt": "Ilustração em wireframe azul de um gira-discos com um disco"
     },
     "Home Studio": {
       "src": "/img/gear/home-studio.svg",
-      "alt": "Ilustração néon de um microfone de estúdio e uma interface de áudio"
+      "alt": "Ilustração em wireframe azul de um monitor de estúdio e uma interface de áudio"
     },
     "Tecnologia e acessórios": {
       "src": "/img/gear/acessorios.svg",
-      "alt": "Ilustração néon de um adaptador DAC, cabos e símbolo Bluetooth"
+      "alt": "Ilustração em wireframe azul de um cabo em espiral com ficha jack e um adaptador DAC"
     },
     "Presentes": {
       "src": "/img/gear/presentes.svg",
-      "alt": "Ilustração néon de uma caixa de presente com notas de música"
+      "alt": "Ilustração em wireframe azul de uma caixa de presente com laço"
     },
     "Auriculares": {
       "src": "/img/gear/auriculares.svg",
-      "alt": "Ilustração néon de um estojo aberto com auriculares sem fios"
+      "alt": "Ilustração em wireframe azul de um estojo aberto com auriculares sem fios"
     },
     "Colunas para PC": {
       "src": "/img/gear/colunas-pc.svg",
-      "alt": "Ilustração néon de duas colunas de secretária ao lado de um ecrã"
+      "alt": "Ilustração em wireframe azul de duas colunas de secretária ao lado de um ecrã"
     },
     "Para crianças": {
       "src": "/img/gear/criancas.svg",
-      "alt": "Ilustração néon de auscultadores pequenos e um medidor de volume com limite"
+      "alt": "Ilustração em wireframe azul de auscultadores de criança com orelhas de gato"
     },
     "Para a TV": {
       "src": "/img/gear/televisao.svg",
-      "alt": "Ilustração néon de um televisor e de auscultadores pousados numa base transmissora"
+      "alt": "Ilustração em wireframe azul de um televisor e de auscultadores numa base transmissora"
     },
     "Amplificação": {
       "src": "/img/gear/amplificacao.svg",
-      "alt": "Ilustração néon de um amplificador com medidor de agulha e um pré-amplificador phono"
+      "alt": "Ilustração em wireframe azul de um amplificador com medidor de agulha e um pré-amplificador phono"
     },
     "Microfones": {
       "src": "/img/gear/microfones.svg",
-      "alt": "Ilustração néon de um telemóvel a gravar com um microfone de lapela"
+      "alt": "Ilustração em wireframe azul de um microfone num suporte de mesa"
     }
   },
   "products": [

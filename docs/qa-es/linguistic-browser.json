@@ -1,6 +1,6 @@
 {
   "base": "http://127.0.0.1:4186",
-  "startedAt": "2026-10-12T19:35:30.844Z",
+  "startedAt": "2026-11-04T14:21:28.246Z",
   "checks": [
     "ES display alias and logo spelling; PT/EN restored; raw station identity and URL unchanged",
     "Labels fit and receive clicks at 1440px",
@@ -54,7 +54,8 @@
     "/es/recomendaciones/",
     "/es/recomendaciones/microfonos-usb-podcast-streaming/",
     "/es/recomendaciones/regalos-para-amantes-musica/",
-    "/es/recomendaciones/tocadiscos-para-empezar/"
+    "/es/recomendaciones/tocadiscos-para-empezar/",
+    "/es/winamp-online/"
   ],
   "success": true
 }

@@ -1,0 +1,147 @@
+{
+  "translation": {
+    "pageTitle": "Pulsar FM — Free Online Radio: 64 Live Stations | Retro Winamp",
+    "metaDesc": "Listen to free online radio: 64 live stations in 8 genres — rock, jazz, chill, electronic, psytrance, synthwave — with the retro Winamp visualizer in your browser.",
+    "h1": "Tune in. Visualize. Vibe.",
+    "intro": "64 live stations. 8 genres. With Milkdrop — the legendary Winamp visualizer, now in your browser.",
+    "playBtn": "🎧 Listen now",
+    "loadingBtn": "⌛ Loading player",
+    "liveLabel": "Live",
+    "langBtn": "PT",
+    "consentTitle": "🍪 Cookies & good vibes",
+    "consentText": "We use Google Analytics to learn which radios make people vibe. Only enabled with your OK. <a href=\"privacidade.html\">Learn more</a>.",
+    "consentAccept": "ACCEPT",
+    "consentReject": "DECLINE",
+    "kofiFloat": "🍺 Support Pulsar",
+    "privacyLink": "Privacy & Cookies",
+    "recommendationsLink": "PulsarFM recommendations (PT) ↗",
+    "recommendationsLabel": "PulsarFM recommendations (new tab)",
+    "gearLabel": "Gear: audio equipment guides (new tab)",
+    "shareListening": "🎧 Listening to {station} on Pulsar FM — retro radio with the Winamp visualizer",
+    "shareDefault": "Pulsar FM — retro online radio with the Winamp visualizer. Neon nights included.",
+    "shareCopied": "✓ COPIED",
+    "favLabel": "Add to favorites",
+    "favsEmpty": "☆ No favorites yet.<br>Tap the star on any station to keep it here.",
+    "resumeLabel": "▶ Continue listening",
+    "dockNowPlaying": "Now playing",
+    "dockIdle": "Pick a station ↓",
+    "dockClock": "Local time",
+    "dockTagline": "64 stations · 24/7",
+    "mdIdleTitle": "Press to play",
+    "mdIdleSub": "The visualizer wakes up with the music",
+    "filters": [
+      {
+        "genre": "all",
+        "label": "🎧 All"
+      },
+      {
+        "genre": "favs",
+        "label": "⭐ Favorites"
+      },
+      {
+        "genre": "rock",
+        "label": "🎸 Rock"
+      },
+      {
+        "genre": "jazz",
+        "label": "🎷 Jazz"
+      },
+      {
+        "genre": "chill",
+        "label": "🌿 Chill"
+      },
+      {
+        "genre": "pop",
+        "label": "🎶 Pop"
+      },
+      {
+        "genre": "study",
+        "label": "💻 Study"
+      },
+      {
+        "genre": "electro",
+        "label": "⚡ Electronic"
+      },
+      {
+        "genre": "psy",
+        "label": "🔀 Psytrance"
+      },
+      {
+        "genre": "synthwave",
+        "label": "🌆 Synthwave"
+      }
+    ],
+    "genreNames": {
+      "rock": "🎸 Rock / Alternative",
+      "jazz": "🎷 Jazz",
+      "chill": "🌿 Chill / Ambient",
+      "pop": "🎶 Pop",
+      "study": "💻 Study / Lo-Fi",
+      "electro": "⚡ Electronic / Dance",
+      "psy": "🔀 Goa / Psytrance",
+      "synthwave": "🌆 Synthwave / Retrowave"
+    },
+    "seo": [
+      {
+        "h2": "Live radio, no algorithm deciding for you",
+        "p": "Pulsar FM isn't another endless radio directory. It's hand-picked stations, <strong>live radio</strong> in a player that looks straight out of 1999, and Milkdrop visuals that react to the music. Press play and that's it: no account, no app, no algorithm-made playlist."
+      },
+      {
+        "h2": "For those who miss Winamp",
+        "p": "If you ever dropped a .wsz file into the Skins folder just to change the player's colours, you know the feeling. Winamp is back, in your browser, no install needed, classic skins included. The llama remains optional.",
+        "pages": [
+          {
+            "href": "/en/winamp-online/",
+            "label": "Winamp online: how it works"
+          }
+        ]
+      },
+      {
+        "h2": "Explore online radio by genre",
+        "p": "From rock to psytrance, jazz to synthwave. Pick a genre, press play and let it run. Milkdrop takes care of the rest.",
+        "links": [
+          {
+            "genre": "rock",
+            "label": "Rock Radios"
+          },
+          {
+            "genre": "jazz",
+            "label": "Jazz Radios"
+          },
+          {
+            "genre": "chill",
+            "label": "Chill Radios"
+          },
+          {
+            "genre": "pop",
+            "label": "Pop Radios"
+          },
+          {
+            "genre": "study",
+            "label": "Study Radios"
+          },
+          {
+            "genre": "electro",
+            "label": "Electronic Radios"
+          },
+          {
+            "genre": "psy",
+            "label": "Psytrance Radios"
+          },
+          {
+            "genre": "synthwave",
+            "label": "Synthwave Radios"
+          }
+        ]
+      },
+      {
+        "h2": "Audio gear guides: headphones, speakers, turntables",
+        "p": "The radio is free, the gear isn't. Our buying guides are written in Portuguese and Spanish, with picks from Amazon.es from budget to premium.",
+        "guides": "market"
+      }
+    ],
+    "footer1": "Visualizer based on <a href=\"https://github.com/jberg/butterchurn\" target=\"_blank\" rel=\"noopener\">Butterchurn</a> · Player based on <a href=\"https://github.com/captbaritone/webamp\" target=\"_blank\" rel=\"noopener\">Webamp</a>",
+    "footer2": "Pulsar FM is free. <em>Neon nights, Winamp vibes, weird internet.</em> · If you dig it, <a href=\"https://ko-fi.com/pfm80\" target=\"_blank\" rel=\"noopener\" style=\"opacity:0.8;\">buy me a beer 🍺</a>",
+    "logoAlt": "Pulsar FM logo"
+  }
+}

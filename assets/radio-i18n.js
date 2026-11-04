@@ -23,7 +23,7 @@
   };
   i18n.applyControls = lang => {
     const logo = document.querySelector('.hero-logo');
-    if (logo) logo.alt = lang === 'es' ? i18n.es.logoAlt : 'Logótipo Pulsar FM';
+    if (logo) logo.alt = lang === 'es' ? i18n.es.logoAlt : lang === 'en' ? i18n.en.logoAlt : 'Logótipo Pulsar FM';
     if (lang === 'es') {
       if (!document.getElementById('radio-es-copy-fit')) {
         const style = document.createElement('link');

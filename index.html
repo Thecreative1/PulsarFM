@@ -29,8 +29,10 @@
   <meta charset="UTF-8">
   <link rel="alternate" hreflang="pt-PT" href="https://pulsarfm.eu/">
   <link rel="alternate" hreflang="es-ES" href="https://pulsarfm.eu/es/">
-  <script src="/assets/radio-locales.js?v=20261028-guides"></script>
-  <script src="/assets/radio-i18n.js?v=20261012-navigation2"></script>
+  <link rel="alternate" hreflang="en" href="https://pulsarfm.eu/en/">
+  <link rel="alternate" hreflang="x-default" href="https://pulsarfm.eu/">
+  <script src="/assets/radio-locales.js?v=20261104-en"></script>
+  <script src="/assets/radio-i18n.js?v=20261104-en"></script>
   <script src="/assets/radio-region.js?v=20261028-lang"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="favicon.ico" type="image/x-icon">
@@ -1648,6 +1650,7 @@
       <article class="seo-card">
         <h2>Para quem tem saudades do Winamp</h2>
         <p>Se já arrastaste um ficheiro .wsz para a pasta Skins só para mudar a cor do player, sabes do que falamos. O Winamp está de volta, no browser, sem instalar nada e com skins clássicas incluídas. O lama continua opcional.</p>
+        <div class="genre-links"><a href="/winamp-online/" class="guide-link" target="_blank" rel="noopener">Winamp online: como funciona</a></div>
       </article>
       <article class="seo-card">
         <h2>Rádio online por género musical</h2>
@@ -1870,7 +1873,8 @@
           },
           {
             h2: "Para quem tem saudades do Winamp",
-            p:  "Se já arrastaste um ficheiro .wsz para a pasta Skins só para mudar a cor do player, sabes do que falamos. O Winamp está de volta, no browser, sem instalar nada e com skins clássicas incluídas. O lama continua opcional."
+            p:  "Se já arrastaste um ficheiro .wsz para a pasta Skins só para mudar a cor do player, sabes do que falamos. O Winamp está de volta, no browser, sem instalar nada e com skins clássicas incluídas. O lama continua opcional.",
+            pages: [{ href: "/winamp-online/", label: "Winamp online: como funciona" }]
           },
           {
             h2: "Rádio online por género musical",
@@ -1909,90 +1913,7 @@
         footer1: `Visualizador baseado em <a href="https://github.com/jberg/butterchurn" target="_blank" rel="noopener">Butterchurn</a> · Player baseado em <a href="https://github.com/captbaritone/webamp" target="_blank" rel="noopener">Webamp</a>`,
         footer2: `Pulsar FM é grátis. <em>Neon nights, Winamp vibes, internet estranha.</em> · Se gostas, <a href="https://ko-fi.com/pfm80" target="_blank" rel="noopener" style="opacity:0.8;">paga-me uma cerveja 🍺</a>`
       },
-      en: {
-        pageTitle: "Pulsar FM — Free Online Radio: 64 Live Stations | Retro Winamp",
-        metaDesc:  "Listen to free online radio: 64 live stations in 8 genres — rock, jazz, chill, electronic, psytrance, synthwave — with the retro Winamp visualizer in your browser.",
-        h1:    "Tune in. Visualize. Vibe.",
-        intro: "64 live stations. 8 genres. With Milkdrop — the legendary Winamp visualizer, now in your browser.",
-        playBtn:    "🎧 Listen now",
-        loadingBtn: "⌛ Loading player",
-        liveLabel:  "Live",
-        langBtn: "PT",
-        consentTitle:  "🍪 Cookies & good vibes",
-        consentText:   `We use Google Analytics to learn which radios make people vibe. Only enabled with your OK. <a href="privacidade.html">Learn more</a>.`,
-        consentAccept: "ACCEPT",
-        consentReject: "DECLINE",
-        kofiFloat:     "🍺 Support Pulsar",
-        privacyLink:   "Privacy & Cookies",
-        recommendationsLink: "PulsarFM recommendations (PT) ↗",
-        recommendationsLabel: "PulsarFM recommendations (new tab)",
-        gearLabel: "Gear: audio equipment guides (new tab)",
-        shareListening: "🎧 Listening to {station} on Pulsar FM — retro radio with the Winamp visualizer",
-        shareDefault:   "Pulsar FM — retro online radio with the Winamp visualizer. Neon nights included.",
-        shareCopied:    "✓ COPIED",
-        favLabel:      "Add to favorites",
-        favsEmpty:     "☆ No favorites yet.<br>Tap the star on any station to keep it here.",
-        resumeLabel:   "▶ Continue listening",
-        dockNowPlaying: "Now playing",
-        dockIdle:       "Pick a station ↓",
-        dockClock:      "Local time",
-        dockTagline:    "64 stations · 24/7",
-        mdIdleTitle:    "Press to play",
-        mdIdleSub:      "The visualizer wakes up with the music",
-        filters: [
-          { genre: "all",       label: "🎧 All" },
-          { genre: "favs",      label: "⭐ Favorites" },
-          { genre: "rock",      label: "🎸 Rock" },
-          { genre: "jazz",      label: "🎷 Jazz" },
-          { genre: "chill",     label: "🌿 Chill" },
-          { genre: "pop",       label: "🎶 Pop" },
-          { genre: "study",     label: "💻 Study" },
-          { genre: "electro",   label: "⚡ Electronic" },
-          { genre: "psy",       label: "🔀 Psytrance" },
-          { genre: "synthwave", label: "🌆 Synthwave" }
-        ],
-        genreNames: {
-          rock:      "🎸 Rock / Alternative",
-          jazz:      "🎷 Jazz",
-          chill:     "🌿 Chill / Ambient",
-          pop:       "🎶 Pop",
-          study:     "💻 Study / Lo-Fi",
-          electro:   "⚡ Electronic / Dance",
-          psy:       "🔀 Goa / Psytrance",
-          synthwave: "🌆 Synthwave / Retrowave"
-        },
-        seo: [
-          {
-            h2: "Live radio, no algorithm deciding for you",
-            p:  `Pulsar FM isn't another endless radio directory. It's hand-picked stations, <strong>live radio</strong> in a player that looks straight out of 1999, and Milkdrop visuals that react to the music. Press play and that's it: no account, no app, no algorithm-made playlist.`
-          },
-          {
-            h2: "For those who miss Winamp",
-            p:  "If you ever dropped a .wsz file into the Skins folder just to change the player's colours, you know the feeling. Winamp is back, in your browser, no install needed, classic skins included. The llama remains optional."
-          },
-          {
-            h2: "Explore online radio by genre",
-            p:  "From rock to psytrance, jazz to synthwave. Pick a genre, press play and let it run. Milkdrop takes care of the rest.",
-            links: [
-              { genre: "rock",      label: "Rock Radios" },
-              { genre: "jazz",      label: "Jazz Radios" },
-              { genre: "chill",     label: "Chill Radios" },
-              { genre: "pop",       label: "Pop Radios" },
-              { genre: "study",     label: "Study Radios" },
-              { genre: "electro",   label: "Electronic Radios" },
-              { genre: "psy",       label: "Psytrance Radios" },
-              { genre: "synthwave", label: "Synthwave Radios" }
-            ]
-          },
-          {
-            h2: "Audio gear guides: headphones, speakers, turntables",
-            p:  "The radio is free, the gear isn't. Our buying guides are written in Portuguese and Spanish, with picks from Amazon.es from budget to premium.",
-            guides: "market" // the PT or ES guide list, following the return market
-          }
-        ],
-        footer1: `Visualizer based on <a href="https://github.com/jberg/butterchurn" target="_blank" rel="noopener">Butterchurn</a> · Player based on <a href="https://github.com/captbaritone/webamp" target="_blank" rel="noopener">Webamp</a>`,
-        footer2: `Pulsar FM is free. <em>Neon nights, Winamp vibes, weird internet.</em> · If you dig it, <a href="https://ko-fi.com/pfm80" target="_blank" rel="noopener" style="opacity:0.8;">buy me a beer 🍺</a>`
-      }
+      en: window.PulsarRadioI18n.en
     };
 
     // SEO landing pages per genre (crawlers follow the href; JS intercepts for in-app filtering)
@@ -2025,6 +1946,7 @@
     const savedMarket = (() => { try { return preferenceStorage.getItem("pulsarfm-market"); } catch (_) { return null; } })();
     const explicitLanguage = ['pt', 'en', 'es'].includes(urlLang) ? urlLang : null;
     let currentLang = explicitLanguage || (location.pathname.startsWith('/es/') ? 'es'
+                    : location.pathname.startsWith('/en/') ? 'en'
                     : ['pt', 'en', 'es'].includes(savedLang) ? savedLang : 'pt');
     const returnParam = new URLSearchParams(location.search).get('return_lang');
     let marketLanguage = currentLang === 'en'
@@ -2148,7 +2070,12 @@ function updatePlayerButtons() {
               `<a href="${g.href}" class="guide-link" target="_blank" rel="noopener">${g.label}</a>`
             ).join("")}</div>`
           : "";
-        return `<article class="seo-card"><h2>${card.h2}</h2><p>${card.p}</p>${links}${guideLinks}</article>`;
+        const pageLinks = card.pages
+          ? `<div class="genre-links">${card.pages.map(g =>
+              `<a href="${g.href}" class="guide-link" target="_blank" rel="noopener">${g.label}</a>`
+            ).join("")}</div>`
+          : "";
+        return `<article class="seo-card"><h2>${card.h2}</h2><p>${card.p}</p>${links}${pageLinks}${guideLinks}</article>`;
       }).join("");
     }
 
@@ -2162,15 +2089,12 @@ function updatePlayerButtons() {
       preferenceStorage.setItem("pulsarfm-market", marketLanguage);
       document.documentElement.lang = lang === "es" ? "es-ES" : lang === "pt" ? "pt-PT" : "en";
       const t = translations[lang];
-      const localePath = lang === 'es' ? '/es/' : '/';
+      const localePath = lang === 'es' ? '/es/' : lang === 'en' ? '/en/' : '/';
       const route = new URL(location.href);
       route.pathname = localePath;
       route.searchParams.delete('lang');
       route.searchParams.delete('return_lang');
-      if (lang === 'en') {
-        route.searchParams.set('lang', 'en');
-        if (marketLanguage === 'es') route.searchParams.set('return_lang', 'es');
-      }
+      if (lang === 'en' && marketLanguage === 'es') route.searchParams.set('return_lang', 'es');
       const target = route.pathname + route.search + route.hash;
       const state = { ...history.state, pulsarMarket: marketLanguage };
       if (navigation.history === 'push' && target !== location.pathname + location.search + location.hash) history.pushState(state, '', target);
@@ -2374,7 +2298,7 @@ function updatePlayerButtons() {
       window.PulsarRadioRegion.manualChoice = true;
       const params = new URLSearchParams(location.search);
       const explicit = params.get('lang');
-      const lang = ['pt','es','en'].includes(explicit) ? explicit : location.pathname.startsWith('/es/') ? 'es' : 'pt';
+      const lang = ['pt','es','en'].includes(explicit) ? explicit : location.pathname.startsWith('/es/') ? 'es' : location.pathname.startsWith('/en/') ? 'en' : 'pt';
       applyLanguage(lang, { market: params.get('return_lang') || event.state?.pulsarMarket });
       filterRadios(params.get('genre') || 'all');
     });
@@ -2422,12 +2346,9 @@ function updatePlayerButtons() {
       const t       = translations[currentLang];
       const playing = document.querySelector(".radio-card.playing h3");
       const text    = playing ? t.shareListening.replace("{station}", playing.textContent) : t.shareDefault;
-      const shareUrl = new URL(currentLang === 'es' ? '/es/' : '/', 'https://pulsarfm.eu');
+      const shareUrl = new URL(currentLang === 'es' ? '/es/' : currentLang === 'en' ? '/en/' : '/', 'https://pulsarfm.eu');
       if (activeGenre !== 'all') shareUrl.searchParams.set('genre', activeGenre);
-      if (currentLang === 'en') {
-        shareUrl.searchParams.set('lang', 'en');
-        if (marketLanguage === 'es') shareUrl.searchParams.set('return_lang', 'es');
-      }
+      if (currentLang === 'en' && marketLanguage === 'es') shareUrl.searchParams.set('return_lang', 'es');
       const url = shareUrl.href;
 
       if (navigator.share) {

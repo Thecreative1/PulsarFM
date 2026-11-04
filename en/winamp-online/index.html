@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) with Consent Mode v2 - default: everything denied -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YRD1BYXB78"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      wait_for_update: 500
+    });
+    if (localStorage.getItem('pulsarfm-consent') === 'granted') {
+      gtag('consent', 'update', {
+        ad_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted',
+        analytics_storage: 'granted'
+      });
+    }
+    gtag('js', new Date());
+    gtag('config', 'G-YRD1BYXB78');
+  </script>
+  <script src="/assets/site-language.js?v=20261028-lang" defer></script>
+  <script src="/assets/affiliate-analytics.js" defer></script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+
+  <title>Winamp Online: Browser Player with Live Radio and Milkdrop | Pulsar FM</title>
+  <meta name="description" content="The Winamp 2 look in a browser tab: 64 live radio stations, the Milkdrop visualizer and 20 classic skins. Free, nothing to install, no account needed." />
+  <link rel="canonical" href="https://pulsarfm.eu/en/winamp-online/" />
+  <link rel="alternate" hreflang="pt-PT" href="https://pulsarfm.eu/winamp-online/" />
+  <link rel="alternate" hreflang="es-ES" href="https://pulsarfm.eu/es/winamp-online/" />
+  <link rel="alternate" hreflang="en" href="https://pulsarfm.eu/en/winamp-online/" />
+  <link rel="alternate" hreflang="x-default" href="https://pulsarfm.eu/winamp-online/" />
+  <meta name="theme-color" content="#031317" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pulsarfm.eu/en/winamp-online/" />
+  <meta property="og:title" content="Winamp online, in your browser, nothing to install | Pulsar FM" />
+  <meta property="og:description" content="The Winamp 2 look in a browser tab: 64 live radio stations, the Milkdrop visualizer and 20 classic skins. Free, nothing to install, no account needed." />
+  <meta property="og:image" content="https://pulsarfm.eu/img/pulsar-player.jpg" />
+  <meta property="og:site_name" content="Pulsar FM" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:locale:alternate" content="en_US" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Pulsar FM", "url": "https://pulsarfm.eu/en/winamp-online/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any", "browserRequirements": "Requires WebGL", "isAccessibleForFree": true, "inLanguage": "en", "description": "The Winamp 2 look in a browser tab: 64 live radio stations, the Milkdrop visualizer and 20 classic skins. Free, nothing to install, no account needed."}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Pulsar FM", "item": "https://pulsarfm.eu/en/"}, {"@type": "ListItem", "position": 2, "name": "Winamp online", "item": "https://pulsarfm.eu/en/winamp-online/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I use Winamp online without downloading anything?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open Pulsar FM and the player loads in the tab, with nothing to install and no account. It's Webamp, a recreation of Winamp 2, so you get the look and the controls, not the old Windows program."}}, {"@type": "Question", "name": "Is this the official Winamp?", "acceptedAnswer": {"@type": "Answer", "text": "No. Pulsar FM is an independent project built on the open-source Webamp and Butterchurn, and it has no connection to the Winamp brand."}}, {"@type": "Question", "name": "How do I run the Milkdrop visualizer online?", "acceptedAnswer": {"@type": "Answer", "text": "Press play on any station and the Milkdrop window wakes up by itself. TRIP takes it fullscreen. It needs WebGL, which current browsers already have."}}, {"@type": "Question", "name": "Can I change the Winamp skin?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The SKINS button lists 20 classic skins and your choice stays saved in this browser. No hunting for .wsz files."}}, {"@type": "Question", "name": "Does it work on a phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with the same stations. Milkdrop runs too, although on a small screen it's more of a party trick than the main event."}}]}</script>
+
+  <style>
+    :root {
+      --line-primary: #00ffcc;
+      --line-secondary: #00ccff;
+      --neon-pink: #ff2d9b;
+      --neon-green: #39ff14;
+      --text-primary: #ecfffb;
+      --text-muted: #9ad9d3;
+      --text-dim: rgba(236, 255, 251, 0.72);
+    }
+
+    html { color-scheme: dark; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 32px 16px 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background:
+        radial-gradient(circle at top left,  rgba(192, 68, 255, 0.13), transparent 40%),
+        radial-gradient(circle at top right, rgba(255, 45, 155, 0.10), transparent 38%),
+        linear-gradient(180deg, #02080b 0%, #031317 48%, #010507 100%);
+      color: var(--text-primary);
+      font-family: 'Share Tech Mono', 'Courier New', monospace;
+    }
+
+    main {
+      width: min(860px, 100%);
+      background-color: rgba(0, 10, 14, 0.78);
+      border: 2px solid var(--line-primary);
+      border-radius: 24px;
+      padding: 36px 28px;
+      box-sizing: border-box;
+      box-shadow:
+        0 0 25px rgba(0, 255, 204, 0.22),
+        0 0 28px rgba(255, 45, 155, 0.18);
+      backdrop-filter: blur(8px);
+    }
+
+    .breadcrumb {
+      font-size: 0.78rem;
+      margin: 0 0 18px;
+      color: var(--text-dim);
+    }
+
+    .breadcrumb a { color: var(--line-secondary); text-decoration: none; }
+    .breadcrumb { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+    .breadcrumb .lang-alt { margin-left: auto; color: var(--text-muted); }
+    .breadcrumb a:hover { color: var(--line-primary); }
+
+    h1 {
+      margin: 0 0 10px;
+      color: var(--line-primary);
+      font-size: clamp(1.5rem, 4vw, 2.3rem);
+      text-shadow:
+        0 0 18px rgba(0, 255, 204, 0.35),
+        0 0 40px rgba(255, 45, 155, 0.20);
+    }
+
+    .intro {
+      color: var(--text-muted);
+      line-height: 1.75;
+      font-size: 0.95rem;
+      margin: 0 0 26px;
+    }
+
+    .station-list {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      margin-bottom: 30px;
+    }
+
+    .radio-card {
+      background-color: rgba(0, 0, 0, 0.72);
+      border: 1px solid var(--line-secondary);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 16px rgba(0, 204, 255, 0.18);
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .radio-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--neon-pink);
+      box-shadow: 0 0 18px rgba(255, 45, 155, 0.30);
+    }
+
+    .radio-card h3 {
+      margin: 0 0 8px;
+      color: var(--line-secondary);
+      font-size: 1.05rem;
+    }
+
+    .radio-card p {
+      margin: 0 0 14px;
+      color: var(--text-dim);
+      font-size: 0.85rem;
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    .play-cta {
+      align-self: flex-start;
+      background-color: var(--line-secondary);
+      color: #001114;
+      text-decoration: none;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-weight: bold;
+      font-size: 0.85rem;
+      transition: background-color 0.2s ease, transform 0.14s ease, box-shadow 0.2s ease;
+    }
+
+    .play-cta:hover {
+      background-color: var(--neon-green);
+      color: #001a00;
+      transform: translateY(-1px);
+      box-shadow: 0 0 14px rgba(57, 255, 20, 0.5);
+    }
+
+    h2 {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 30px 0 12px;
+    }
+
+    .genre-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .genre-filter-link {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      background: rgba(0, 204, 255, 0.12);
+      border: 1px solid rgba(0, 204, 255, 0.25);
+      color: var(--line-secondary);
+      font-size: 0.82rem;
+      transition: all 0.2s ease;
+    }
+
+    .genre-filter-link:hover {
+      background: rgba(255, 45, 155, 0.22);
+      border-color: rgba(255, 45, 155, 0.5);
+      color: var(--neon-pink);
+      transform: translateY(-2px);
+    }
+
+    .home-cta {
+      display: inline-block;
+      background: var(--neon-green);
+      color: #001a00;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      box-shadow: 0 0 16px rgba(57, 255, 20, 0.4);
+      transition: box-shadow 0.2s ease, transform 0.14s ease;
+    }
+
+    .home-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 24px rgba(57, 255, 20, 0.6);
+    }
+
+    .gear-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 26px 0 8px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      text-decoration: none;
+      border: 1px solid rgba(255, 45, 155, 0.35);
+      background: linear-gradient(90deg, rgba(0, 255, 204, 0.05), rgba(255, 45, 155, 0.08));
+      color: var(--text-dim);
+      font-size: 0.87rem;
+      line-height: 1.6;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.14s ease;
+    }
+
+    .gear-box:hover {
+      border-color: var(--neon-pink);
+      box-shadow: 0 0 16px rgba(255, 45, 155, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .gear-box strong { color: var(--line-primary); font-size: 1rem; }
+    .gear-tag { color: var(--neon-pink); font-size: 0.72rem; letter-spacing: 0.18em; }
+    .gear-go { color: var(--neon-pink); font-weight: bold; }
+
+    .faq { margin-bottom: 6px; }
+
+    .faq-item {
+      border-left: 2px solid rgba(0, 204, 255, 0.35);
+      padding: 2px 0 2px 14px;
+      margin-bottom: 16px;
+    }
+
+    .faq-item h3 {
+      margin: 0 0 6px;
+      color: var(--line-secondary);
+      font-size: 0.95rem;
+    }
+
+    .faq-item p {
+      margin: 0;
+      color: var(--text-dim);
+      font-size: 0.87rem;
+      line-height: 1.7;
+    }
+
+    footer {
+      margin-top: 26px;
+      font-size: 0.78rem;
+      color: rgba(0, 255, 204, 0.6);
+    }
+
+    footer a { color: var(--text-muted); }
+
+    .shot { margin: 0 0 18px; }
+    .shot img { display: block; width: 100%; height: auto; border: 1px solid rgba(0, 255, 204, 0.3); border-radius: 12px; }
+    .prose p, .steps li { color: var(--text-dim); font-size: 0.92rem; line-height: 1.75; }
+    .prose a { color: var(--line-primary); }
+    .steps { padding-left: 22px; margin: 0 0 8px; }
+    .steps li { margin-bottom: 6px; }
+
+    .editorial-consent {
+      box-sizing: border-box;
+      position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 5;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px;
+      width: min(760px, calc(100% - 24px)); max-height: calc(100dvh - 24px); overflow: auto;
+      padding: 12px 16px; border: 1px solid var(--line-primary); border-radius: 12px;
+      background: #031317; box-shadow: 0 0 18px rgba(0, 255, 204, 0.2); font-size: 0.85rem;
+    }
+    .editorial-consent[hidden] { display: none; }
+    .editorial-consent p { flex: 1 1 300px; margin: 0; color: var(--text-primary); }
+    .editorial-consent a { color: var(--line-primary); }
+    .editorial-consent > div { display: flex; gap: 10px; flex: 0 0 auto; }
+    .editorial-consent button {
+      min-height: 44px; padding: 6px 18px; border: 1px solid var(--line-primary); border-radius: 6px;
+      background: transparent; color: var(--text-primary); font: inherit; cursor: pointer;
+    }
+    .editorial-consent button:hover { background: var(--line-primary); color: #031317; }
+    body:has(.editorial-consent:not([hidden])) { padding-bottom: 110px; }
+    @media (max-width: 560px) {
+      .editorial-consent > div { flex: 1 1 100%; }
+      .editorial-consent button { flex: 1; }
+      body:has(.editorial-consent:not([hidden])) { padding-bottom: 150px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <nav class="breadcrumb"><a href="/en/">Pulsar FM</a> › Winamp online<a class="lang-alt" href="/winamp-online/" hreflang="pt-PT" lang="pt-PT">PT</a><a class="lang-alt" href="/es/winamp-online/" hreflang="es-ES" lang="es-ES">ES</a></nav>
+
+    <h1>Winamp online, in your browser, nothing to install</h1>
+    <p class="intro">No installer, and no hunting for a version that still runs on your PC. Pulsar FM puts a Winamp 2 lookalike in a browser tab, tuned to 64 live radio stations, with Milkdrop reacting to the music.</p>
+
+    <figure class="shot"><img src="/img/pulsar-player.webp" width="1200" height="596" alt="The Pulsar FM player with the Winamp 2 look and the Milkdrop visualizer"></figure>
+
+    <a class="home-cta" href="/en/">🎧 Open the player</a>
+
+    <h2>What this actually is</h2>
+    <div class="prose"><p>The player is <a href="https://github.com/captbaritone/webamp" target="_blank" rel="noopener">Webamp</a>, an open-source rebuild of Winamp 2 in JavaScript. The visualizer is <a href="https://github.com/jberg/butterchurn" target="_blank" rel="noopener">Butterchurn</a>, a WebGL port of Milkdrop. Pulsar FM puts the two together and feeds them live radio: 64 stations in 8 genres, picked by hand. Worth saying up front: this isn't the official Winamp and has no connection to the brand. It's a tribute that happens to play music.</p></div>
+    <h2>Milkdrop visualizer online</h2>
+    <div class="prose"><p>Milkdrop was the plugin that turned Winamp into a lava lamp with a sense of rhythm. Here it runs in the browser and reacts to whichever station is playing. The window waits until you press play; after that, TRIP takes it fullscreen. Headphones and low lights are up to you.</p></div>
+    <h2>Winamp skins in the browser</h2>
+    <div class="prose"><p>The SKINS button opens 20 classic .wsz skins from the <a href="https://skins.webamp.org/" target="_blank" rel="noopener">Winamp Skin Museum</a>, and your browser remembers the choice. Changing the player's look used to mean dragging files into a folder called Skins. Now it's one click, which does take some of the romance out of it.</p></div>
+
+    <h2>How to use it</h2>
+    <ol class="steps">
+      <li>Open the player and pick a station from the grid, by genre or at random with the SCAN button.</li>
+      <li>Star your favourites. They stay in this browser, no account involved.</li>
+      <li>Use SKINS to change the look and FLOAT to drag the windows wherever you like.</li>
+      <li>Hit TRIP to run Milkdrop in fullscreen.</li>
+      <li>Falling asleep to it? SLEEP pauses the music after 15, 30 or 60 minutes.</li>
+    </ol>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <div class="faq-item">
+        <h3>Can I use Winamp online without downloading anything?</h3>
+        <p>Yes. Open Pulsar FM and the player loads in the tab, with nothing to install and no account. It's Webamp, a recreation of Winamp 2, so you get the look and the controls, not the old Windows program.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Is this the official Winamp?</h3>
+        <p>No. Pulsar FM is an independent project built on the open-source Webamp and Butterchurn, and it has no connection to the Winamp brand.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How do I run the Milkdrop visualizer online?</h3>
+        <p>Press play on any station and the Milkdrop window wakes up by itself. TRIP takes it fullscreen. It needs WebGL, which current browsers already have.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I change the Winamp skin?</h3>
+        <p>Yes. The SKINS button lists 20 classic skins and your choice stays saved in this browser. No hunting for .wsz files.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does it work on a phone?</h3>
+        <p>Yes, with the same stations. Milkdrop runs too, although on a small screen it's more of a party trick than the main event.</p>
+      </div>
+    </div>
+
+    <h2>Radio by genre</h2>
+    <div class="genre-links">
+          <a href="/en/rock-radio/" class="genre-filter-link">🎸 Rock / Alternative</a>
+          <a href="/en/jazz-radio/" class="genre-filter-link">🎷 Jazz</a>
+          <a href="/en/chill-radio/" class="genre-filter-link">🌿 Chill / Ambient</a>
+          <a href="/en/pop-radio/" class="genre-filter-link">🎶 Pop</a>
+          <a href="/en/study-radio/" class="genre-filter-link">💻 Study / Lo-Fi</a>
+          <a href="/en/electronic-radio/" class="genre-filter-link">⚡ Electronic / Dance</a>
+          <a href="/en/psytrance-radio/" class="genre-filter-link">🔀 Goa / Psytrance</a>
+          <a href="/en/synthwave-radio/" class="genre-filter-link">🌆 Synthwave / Retrowave</a>
+    </div>
+
+    <footer>Pulsar FM — free online radio with a retro Winamp-style visualizer · <a href="/privacidade.html">Privacy &amp; Cookies</a></footer>
+  </main>
+  <section class="editorial-consent" data-consent-banner aria-label="Cookie preferences" hidden>
+    <p>We use Google Analytics to learn which radios make people vibe. Only enabled with your OK. <a href="/privacidade.html">Learn more</a>.</p>
+    <div><button type="button" data-consent-choice="granted">Accept</button><button type="button" data-consent-choice="denied">Decline</button></div>
+  </section>
+</body>
+</html>

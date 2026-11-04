@@ -88,7 +88,8 @@
       },
       {
         "h2": "Para quienes echan de menos Winamp",
-        "p": "Winamp vuelve al navegador, con skins clásicas y sin instalar nada. Si cambiabas el aspecto del reproductor con un archivo .wsz, ya sabes por dónde va la cosa. La llama sigue siendo opcional."
+        "p": "Winamp vuelve al navegador, con skins clásicas y sin instalar nada. Si cambiabas el aspecto del reproductor con un archivo .wsz, ya sabes por dónde va la cosa. La llama sigue siendo opcional.",
+        "pages": [{"href": "/es/winamp-online/", "label": "Winamp online: cómo funciona"}]
       },
       {
         "h2": "Radio online por género musical",

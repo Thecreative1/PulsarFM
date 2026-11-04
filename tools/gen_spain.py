@@ -3,6 +3,7 @@ No network, npm dependencies or client-side translation service required.
 """
 from datetime import date
 import json
+from html import unescape
 from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
@@ -14,7 +15,7 @@ from site_i18n import alternates, language_switch
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "/es/recomendaciones/"
 # Bump when the radio pages or shared navigation change; every build rewrites the sitemap dates.
-SITEMAP_LASTMOD = "2026-10-28"
+SITEMAP_LASTMOD = "2026-11-04"
 AMAZON_STATEMENT = "En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables."
 
 
@@ -219,7 +220,7 @@ def render_article(a, products, originals, categories, articles, settings):
     for i, pid in enumerate(a["productIds"], 1):
         p = products[pid]
         image = p.get("illustration", categories[p["category"]]["illustration"])
-        content += (f'<article class="product-recommendation" id="product-{pid}"><div class="product-image"><img src="{image}" width="480" height="360" loading="lazy" data-product-image alt="Ilustración de equipo de audio en los colores de PulsarFM"></div><div class="product-copy">'
+        content += (f'<article class="product-recommendation" id="product-{pid}"><div class="product-image"><img src="{image}" width="480" height="360" loading="lazy" data-product-image alt="Ilustración en wireframe azul de equipo de audio"></div><div class="product-copy">'
                     f'<p class="product-merchant">Amazon.es · Publicidad</p><p class="product-badge">{esc(a.get("badges", {}).get(pid, p["profile"]))}</p><h3>{esc(p.get("localizedName", p["name"]))}</h3><p>{esc(p["description"])}</p><h4>A favor</h4><ul class="product-facts">' + ''.join('<li>' + esc(item) + '</li>' for item in p["pros"]) + '</ul><h4>Limitaciones</h4><ul class="product-facts">' + ''.join('<li>' + esc(item) + '</li>' for item in p["cons"]) + '</ul>'
                     '<p class="product-source">' + ' · '.join(
                         source_link(url, label, settings)
@@ -234,7 +235,7 @@ def render_article(a, products, originals, categories, articles, settings):
 
 
 def render_hub(editorial, categories, articles, settings):
-    content = ('<section class="editorial-hero"><div><p class="eyebrow">Equipo y tecnología</p><h1>Recomendaciones PulsarFM</h1><p class="lead">La música es el punto de partida.<br>El equipo viene después.</p><p>Guías para escuchar mejor, montar tu rincón y empezar a crear. Sin jerga de folleto ni prisas por venderte nada: primero entiendes, después eliges.</p><a class="text-link" href="#guias">Explorar las guías ↓</a></div><figure><img src="/img/gear-editorial.svg" width="720" height="520" alt="Ilustración de tocadiscos y auriculares en los colores de PulsarFM"><figcaption>Del primer play al último lado B.</figcaption></figure></section>')
+    content = ('<section class="editorial-hero"><div><p class="eyebrow">Equipo y tecnología</p><h1>Recomendaciones PulsarFM</h1><p class="lead">La música es el punto de partida.<br>El equipo viene después.</p><p>Guías para escuchar mejor, montar tu rincón y empezar a crear. Sin jerga de folleto ni prisas por venderte nada: primero entiendes, después eliges.</p><a class="text-link" href="#guias">Explorar las guías ↓</a></div><figure><img src="/img/gear-editorial.svg" width="720" height="520" alt="Ilustración en wireframe azul de un tocadiscos, dos altavoces, auriculares y un disco"><figcaption>Del primer play al último lado B.</figcaption></figure></section>')
     primary = [a for a in articles.values() if not a.get("secondary")]
     content += '<section id="guias" class="guides-index"><h2>Encuentra tu frecuencia</h2>' + ''.join(guide_link(a, categories[a["category"]], i) for i, a in enumerate(primary, 1)) + '</section>'
     content += '<section class="related-guides"><h2>Más guías para profundizar</h2>' + ''.join(guide_link(a, categories[a["category"]]) for a in articles.values() if a.get("secondary")) + '</section>'
@@ -270,10 +271,29 @@ def set_element(html, element_id, text):
     return html
 
 
-def render_home():
+HOME_EDITIONS = {
+    "es": {
+        "html": "es-ES", "path": "/es/", "og": "es_ES", "og_alt": "pt_PT", "list": "Radio online por género",
+        "fit": '<link id="radio-es-copy-fit" rel="stylesheet" href="/assets/radio-es.css?v=20261012-es-linguistica">\n  ',
+        "keywords": "radio online gratis, radio en directo, Winamp, Milkdrop, radio rock, radio jazz, radio electrónica, radio synthwave",
+        "recommendations_label": "Recomendaciones PulsarFM (nueva pestaña)", "gear_label": "Equipo: guías de audio (nueva pestaña)",
+        "dock": ("Sonando", "Elige una emisora ↓", "Hora local", "64 emisoras · 24/7"),
+    },
+    "en": {
+        "html": "en", "path": "/en/", "og": "en_GB", "og_alt": "en_US", "list": "Online radio by genre", "fit": "",
+        "keywords": "free online radio, live radio, Winamp online, Milkdrop visualizer, rock radio, jazz radio, electronic radio, synthwave radio",
+        "recommendations_label": "PulsarFM recommendations (new tab)", "gear_label": "Gear: audio equipment guides (new tab)",
+        "dock": ("Now playing", "Pick a station ↓", "Local time", "64 stations · 24/7"),
+    },
+}
+
+
+def render_home(language="es"):
+    """The radio's static edition for one language, derived from the Portuguese index.html."""
     source = (ROOT / "index.html").read_text(encoding="utf-8")
-    dictionary = read_json(ROOT / "data/radio.es.json")
-    t, c = dictionary["translation"], dictionary["controls"]["es"]
+    t = read_json(ROOT / f"data/radio.{language}.json")["translation"]
+    c = read_json(ROOT / "data/radio.es.json")["controls"][language]
+    e = HOME_EDITIONS[language]
     head, sep, rest = source.partition('\n<body>')
     if not sep:
         raise ValueError("Radio body boundary missing")
@@ -281,27 +301,26 @@ def render_home():
     body = body.replace('alt="Logótipo Pulsar FM"', 'alt="' + esc(t["logoAlt"]) + '"')
     for original, label in t.get("stationLabels", {}).items():
         body = body.replace('<h3>' + esc(original) + '</h3>', '<h3>' + esc(label) + '</h3>')
-    head = head.replace('<html lang="pt">', '<html lang="es-ES">').replace('<html lang="pt-PT">', '<html lang="es-ES">')
-    head = head.replace("radio-locales.js?v=20261028-guides", "radio-locales.js?v=20261028-guides-es").replace("radio-i18n.js?v=20261012-navigation2", "radio-i18n.js?v=20261012-es-linguistica")
-    head = head.replace('<head>', '<head>\n  <link id="radio-es-copy-fit" rel="stylesheet" href="/assets/radio-es.css?v=20261012-es-linguistica">\n  <!-- Generated from index.html and data/radio.es.json by tools/gen_spain.py. -->')
+    head = head.replace('<html lang="pt">', f'<html lang="{e["html"]}">').replace('<html lang="pt-PT">', f'<html lang="{e["html"]}">')
+    head = head.replace("radio-locales.js?v=20261104-en", f"radio-locales.js?v=20261104-{language}-home").replace("radio-i18n.js?v=20261104-en", f"radio-i18n.js?v=20261104-{language}-home")
+    head = head.replace('<head>', '<head>\n  ' + e["fit"] + f'<!-- Generated from index.html and data/radio.{language}.json by tools/gen_spain.py. -->')
     head = re.sub(r'<title>.*?</title>', '<title>' + esc(t["pageTitle"]) + '</title>', head)
     head = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m[1] + esc(t["metaDesc"]), head)
-    head = head.replace('rel="canonical" href="https://pulsarfm.eu/"', 'rel="canonical" href="https://pulsarfm.eu/es/"')
-    for prop, value in (("og:title", t["pageTitle"]), ("og:description", t["metaDesc"]), ("og:url", SITE + "/es/"), ("og:locale", "es_ES")):
+    head = head.replace('rel="canonical" href="https://pulsarfm.eu/"', 'rel="canonical" href="https://pulsarfm.eu' + e["path"] + '"')
+    for prop, value in (("og:title", t["pageTitle"]), ("og:description", t["metaDesc"]), ("og:url", SITE + e["path"]), ("og:locale", e["og"])):
         head = re.sub(r'(<meta property="' + prop + r'"\s+content=")[^"]*', lambda m: m[1] + esc(value), head)
     for prop, value in (("twitter:title", t["pageTitle"]), ("twitter:description", t["metaDesc"])):
         head = re.sub(r'(<meta name="' + prop + r'"\s+content=")[^"]*', lambda m: m[1] + esc(value), head)
-    head = re.sub(r'(<meta name="keywords" content=")[^"]*', r'\1radio online gratis, radio en directo, Winamp, Milkdrop, radio rock, radio jazz, radio electrónica, radio synthwave', head)
-    head = head.replace('content="pt_BR"', 'content="pt_PT"')
+    head = re.sub(r'(<meta name="keywords" content=")[^"]*', lambda m: m[1] + e["keywords"], head)
+    head = head.replace('content="pt_BR"', f'content="{e["og_alt"]}"')
     def localized_ld(match):
         data = json.loads(match[1])
         if data["@type"] == "WebSite":
-            data.update(url=SITE + "/es/", description=t["metaDesc"], inLanguage="es-ES")
+            data.update(url=SITE + e["path"], description=t["metaDesc"], inLanguage=e["html"])
         elif data["@type"] == "ItemList":
-            data["name"] = "Radio online por género"
-            genre_routes = read_json(ROOT / "data/genres.es.json")
-            for item, g in zip(data["itemListElement"], genre_routes.values()):
-                item["name"], item["url"] = g["h1"], SITE + "/es/" + g["slug"] + "/"
+            data["name"] = e["list"]
+            for item, g in zip(data["itemListElement"], localized_genres(language).values()):
+                item["name"], item["url"] = g["h1"], SITE + e["path"] + g["slug"] + "/"
         return json_ld({k: v for k, v in data.items() if k != "@context"})
     head = re.sub(r'<script type="application/ld\+json">\s*(.*?)\s*</script>', localized_ld, head, flags=re.S)
     fields = {"hero-h1": "h1", "hero-intro": "intro", "footer-line1": "footer1", "footer-line2": "footer2", "privacy-link": "privacyLink", "recommendations-link": "recommendationsLink", "kofi-float": "kofiFloat", "consent-title": "consentTitle", "consent-text": "consentText", "consent-accept": "consentAccept", "consent-reject": "consentReject", "favs-empty": "favsEmpty"}
@@ -310,33 +329,39 @@ def render_home():
     for element_id, key in (("scan-btn", "scan"), ("skin-btn", "skin"), ("gear-btn", "gear"), ("trip-btn", "trip"), ("share-btn", "share"), ("sleep-btn", "sleep"), ("player-lock-btn", "float"), ("trip-close", "close"), ("trip-esc-hint", "exit")):
         body = set_element(body, element_id, esc(c[key]))
     body = re.sub(r'(<a href="/\?lang=pt" data-radio-language="pt"[^>]*?) aria-current="page"', r'\1', body)
-    body = body.replace('data-radio-language="es" lang="es-ES"', 'data-radio-language="es" aria-current="page" lang="es-ES"')
-    body = body.replace('href="recomendacoes/"', 'href="/es/recomendaciones/"').replace('href="privacidade.html"', 'href="/es/privacidad/"')
-    body = body.replace('aria-label="Recomendações PulsarFM (nova aba)"', 'aria-label="Recomendaciones PulsarFM (nueva pestaña)"').replace('aria-label="Gear: guias de equipamento de som (nova aba)"', 'aria-label="Equipo: guías de audio (nueva pestaña)"')
+    if language == "es":
+        body = body.replace('data-radio-language="es" lang="es-ES"', 'data-radio-language="es" aria-current="page" lang="es-ES"')
+        body = body.replace('href="recomendacoes/"', 'href="/es/recomendaciones/"').replace('href="privacidade.html"', 'href="/es/privacidad/"')
+    body = body.replace('aria-label="Recomendações PulsarFM (nova aba)"', f'aria-label="{esc(e["recommendations_label"])}"').replace('aria-label="Gear: guias de equipamento de som (nova aba)"', f'aria-label="{esc(e["gear_label"])}"')
     body = body.replace('🎧 Ouvir agora', esc(t["playBtn"])).replace('⌛ A carregar player', esc(t["loadingBtn"]))
     for genre, name in t["genreNames"].items():
         body = re.sub(r'(<section class="radio-group" data-genre="' + genre + r'">\s*<div class="group-heading">\s*<h2>).*?(</h2>)', lambda m: m[1] + esc(name) + m[2], body, flags=re.S)
     for item in t["filters"]:
         body = re.sub(r'(<button[^>]*data-genre="' + item["genre"] + r'"[^>]*>).*?(</button>)', lambda m: m[1] + esc(item["label"]) + m[2], body, flags=re.S)
-    genre_routes = {g["genre"]: "/es/" + g["slug"] + "/" for g in localized_genres().values()}
+    genre_routes = {g["genre"]: e["path"] + g["slug"] + "/" for g in localized_genres(language).values()}
+    # In English the guide list follows the market; the static page shows the Portuguese one.
+    market_guides = [{"href": href, "label": unescape(label)} for href, label in re.findall(r'<a href="(/recomendacoes/[^"]+/)" class="guide-link"[^>]*>(.*?)</a>', source)]
     seo = ''
     for card in t["seo"]:
         links = '<div class="genre-links">' + ''.join(f'<a href="{genre_routes[l["genre"]]}" class="genre-filter-link" data-genre="{l["genre"]}">{esc(l["label"])}</a>' for l in card.get("links", [])) + '</div>' if card.get("links") else ''
-        guides = '<div class="genre-links">' + ''.join(f'<a href="{esc(g["href"])}" class="guide-link" target="_blank" rel="noopener">{esc(g["label"])}</a>' for g in card["guides"]) + '</div>' if card.get("guides") else ''
-        seo += f'<article class="seo-card"><h2>{esc(card["h2"])}</h2><p>{card["p"]}</p>{links}{guides}</article>'
+        guide_list = market_guides if card.get("guides") == "market" else card.get("guides")
+        extra = ''.join('<div class="genre-links">' + ''.join(f'<a href="{esc(g["href"])}" class="guide-link" target="_blank" rel="noopener">{esc(g["label"])}</a>' for g in items) + '</div>' for items in (card.get("pages"), guide_list) if items)
+        seo += f'<article class="seo-card"><h2>{esc(card["h2"])}</h2><p>{card["p"]}</p>{links}{extra}</article>'
     body = re.sub(r'<div class="seo-blocks" id="seo-blocks">.*?(?=\s*<footer class="site-footer">)', '<div class="seo-blocks" id="seo-blocks">' + seo + '</div>\n', body, flags=re.S)
     body = re.sub(r'(<div class="trip-modal">).*?(</div>)', lambda m: m[1] + '<h2>' + esc(c["tripTitle"]) + '</h2><p>' + esc(c["tripIntro"]) + '</p><ol>' + ''.join('<li>' + s + '</li>' for s in c["tripSteps"]) + '</ol><p class="trip-note">' + esc(c["tripNote"]) + '</p><button class="trip-close" id="trip-close">' + esc(c["close"]) + '</button>' + m[2], body, flags=re.S)
     # Translate static dock labels; scripts will keep their existing live updates.
-    for old, new in (("A tocar", "Sonando"), ("Escolhe uma estação ↓", "Elige una emisora ↓"), ("Hora local", "Hora local"), ("64 estações · 24/7", "64 emisoras · 24/7")):
+    for old, new in zip(("A tocar", "Escolhe uma estação ↓", "Hora local", "64 estações · 24/7"), e["dock"]):
         body = body.replace(old, new)
     return head + sep + body + '<script src="https://unpkg.com/webamp' + scripts
 
 
-def localized_genres():
+def localized_genres(language="es"):
     import ast
     tree = ast.parse((ROOT / "tools/gen_genre_pages.py").read_text(encoding="utf-8"))
-    originals = next(ast.literal_eval(n.value) for n in tree.body if isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Name) and n.targets[0].id == "GENRES")
-    return {slug: {**originals[slug], **data} for slug, data in read_json(ROOT / "data/genres.es.json").items()}
+    constant = lambda name: next(ast.literal_eval(n.value) for n in tree.body if isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Name) and n.targets[0].id == name)
+    originals = constant("GENRES")
+    routes = read_json(ROOT / "data/genres.es.json") if language == "es" else constant("GENRES_EN")
+    return {slug: {**originals[slug], **data} for slug, data in routes.items()}
 
 
 def generate():
@@ -352,6 +377,10 @@ def generate():
     return pages
 
 
+# Generated elsewhere, but listed here with the other localized pages.
+SITEMAP_EXTRA = ("en/index.html", "en/winamp-online/index.html", "winamp-online/index.html", "es/winamp-online/index.html")
+
+
 def update_sitemap(pages):
     path = ROOT / "sitemap.xml"
     ns = "http://www.sitemaps.org/schemas/sitemap/0.9"
@@ -359,14 +388,15 @@ def update_sitemap(pages):
     tree = ET.parse(path)
     root = tree.getroot()
     for item in list(root):
-        if item.findtext(f"{{{ns}}}loc", "").startswith(SITE + "/es/"):
+        loc = item.findtext(f"{{{ns}}}loc", "")
+        if loc.startswith(SITE + "/es/") or loc in {SITE + "/" + name.removesuffix("index.html") for name in SITEMAP_EXTRA}:
             root.remove(item)
     # Locale navigation and metadata also change the modification date of existing pages.
     for item in root:
         lastmod = item.find(f"{{{ns}}}lastmod")
         if lastmod is not None:
             lastmod.text = SITEMAP_LASTMOD
-    urls = set(pages) | {"es/" + g["slug"] + "/index.html" for g in localized_genres().values()}
+    urls = set(pages) | set(SITEMAP_EXTRA) | {"es/" + g["slug"] + "/index.html" for g in localized_genres().values()}
     for filename in sorted(urls):
         item = ET.SubElement(root, f"{{{ns}}}url")
         for key, value in (("loc", SITE + "/" + filename.removesuffix("index.html")), ("lastmod", SITEMAP_LASTMOD), ("changefreq", "monthly")):
@@ -378,8 +408,9 @@ def update_sitemap(pages):
 def main():
     pages = generate()  # Validate the entire Spanish edition before writing.
     data = read_json(ROOT / "data/radio.es.json")
-    locale_js = '/* Generated from data/radio.es.json by tools/gen_spain.py. */\nwindow.PulsarRadioI18n = ' + json.dumps({"es": data["translation"], "controls": data["controls"]}, ensure_ascii=False) + ';\n'
-    for filename, content in {**pages, "assets/radio-locales.js": locale_js}.items():
+    english = read_json(ROOT / "data/radio.en.json")
+    locale_js = '/* Generated from data/radio.es.json and data/radio.en.json by tools/gen_spain.py. */\nwindow.PulsarRadioI18n = ' + json.dumps({"es": data["translation"], "en": english["translation"], "controls": data["controls"]}, ensure_ascii=False) + ';\n'
+    for filename, content in {**pages, "en/index.html": render_home("en"), "assets/radio-locales.js": locale_js}.items():
         destination = ROOT / filename
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_text(content, encoding="utf-8")

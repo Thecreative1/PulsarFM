@@ -32,7 +32,7 @@ O site continua estático e compatível com GitHub Pages. O HTML é gerado antes
 | `data/affiliates.json` | Lojas (`amazon-es`) e catálogo central de produtos |
 | `data/recommendations.json` | Conteúdo e produtos selecionados para cada guia |
 | `templates/product.json`, `templates/article.json` | Modelos completos para um produto e um guia novos (ver "Criar um guia novo") |
-| `templates/illustration.svg` | Ponto de partida para uma ilustração néon nova |
+| `tools/gen_gear_art.py`, `tools/gear_wire.py` | Geram as ilustrações em wireframe de `img/gear/` e `img/gear-editorial.svg` |
 | `templates/recommendations/page.html` | Estrutura comum das páginas e controlos de consentimento |
 | `templates/recommendations/article.html` | Template editorial reutilizável |
 | `templates/recommendations/product.html` | Componente de recomendação com imagem, descrição, preço opcional e CTA |
@@ -148,7 +148,7 @@ O gerador garante o aspeto: um guia sem ícone, ilustração, título SEO, relac
 3. **Ilustração da categoria.** Se a `category` dos produtos for nova, criar a ilustração (ver "Ilustração nova" abaixo) e registá-la em `categoryImages` no `data/affiliates.json`:
 
    ```json
-   "Microfones": { "src": "/img/gear/microfones.svg", "alt": "Ilustração néon de um microfone de estúdio" }
+   "Microfones": { "src": "/img/gear/microfones.svg", "alt": "Ilustração em wireframe azul de um microfone num suporte de mesa" }
    ```
 
    Se os produtos forem de uma categoria que já existe, reutiliza-se a ilustração dela.
@@ -185,7 +185,7 @@ Ao remover ou mudar um slug, remover também o HTML antigo ou preparar o redirec
 
 ### Ilustração nova
 
-Partir de `templates/illustration.svg` e guardar em `img/gear/<nome>.svg`. As regras completas estão em `docs/DESIGN.md` ("Creating a new illustration"); em resumo: tela 480×360 com o mesmo fundo e grelha, um objeto principal centrado, só a paleta da PulsarFM, 1–2 animações subtis com `transform`/`opacity`, e a regra de `prefers-reduced-motion`. Ver o SVG sozinho no browser antes de o usar: se o objeto não se reconhece à primeira (uma coluna que parece uma cara, fichas que parecem uma tesoura), redesenhar.
+As ilustrações são geradas, nunca editadas à mão: acrescentar uma cena em `tools/gen_gear_art.py` e correr `python tools/gen_gear_art.py <nome>`, que escreve `img/gear/<nome>.svg` (precisa de `numpy` e `opencv-python`). As regras completas estão em `docs/DESIGN.md` ("Creating a new illustration"); em resumo: um objeto genérico, nunca a cópia de um produto real, com a paleta azul do gerador e uma ou duas zonas a pulsar. Ver o SVG sozinho no browser antes de o usar, em grande e a 150 px: se o objeto não se reconhece à primeira (uma coluna que parece uma cara, fichas que parecem uma tesoura), redesenhar.
 
 ## Analytics
 

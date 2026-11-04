@@ -25,6 +25,7 @@
     gtag('config', 'G-YRD1BYXB78');
   </script>
   <script src="/assets/site-language.js?v=20261028-lang" defer></script>
+  <script src="/assets/affiliate-analytics.js" defer></script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -75,7 +76,7 @@
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Pulsar FM", "item": "https://pulsarfm.eu/" },
+      { "@type": "ListItem", "position": 1, "name": "Pulsar FM", "item": "https://pulsarfm.eu/en/" },
       { "@type": "ListItem", "position": 2, "name": "Study Music Radio", "item": "https://pulsarfm.eu/en/study-radio/" }
     ]
   }
@@ -325,11 +326,42 @@
     }
 
     footer a { color: var(--text-muted); }
+
+    .shot { margin: 0 0 18px; }
+    .shot img { display: block; width: 100%; height: auto; border: 1px solid rgba(0, 255, 204, 0.3); border-radius: 12px; }
+    .prose p, .steps li { color: var(--text-dim); font-size: 0.92rem; line-height: 1.75; }
+    .prose a { color: var(--line-primary); }
+    .steps { padding-left: 22px; margin: 0 0 8px; }
+    .steps li { margin-bottom: 6px; }
+
+    .editorial-consent {
+      box-sizing: border-box;
+      position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 5;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px;
+      width: min(760px, calc(100% - 24px)); max-height: calc(100dvh - 24px); overflow: auto;
+      padding: 12px 16px; border: 1px solid var(--line-primary); border-radius: 12px;
+      background: #031317; box-shadow: 0 0 18px rgba(0, 255, 204, 0.2); font-size: 0.85rem;
+    }
+    .editorial-consent[hidden] { display: none; }
+    .editorial-consent p { flex: 1 1 300px; margin: 0; color: var(--text-primary); }
+    .editorial-consent a { color: var(--line-primary); }
+    .editorial-consent > div { display: flex; gap: 10px; flex: 0 0 auto; }
+    .editorial-consent button {
+      min-height: 44px; padding: 6px 18px; border: 1px solid var(--line-primary); border-radius: 6px;
+      background: transparent; color: var(--text-primary); font: inherit; cursor: pointer;
+    }
+    .editorial-consent button:hover { background: var(--line-primary); color: #031317; }
+    body:has(.editorial-consent:not([hidden])) { padding-bottom: 110px; }
+    @media (max-width: 560px) {
+      .editorial-consent > div { flex: 1 1 100%; }
+      .editorial-consent button { flex: 1; }
+      body:has(.editorial-consent:not([hidden])) { padding-bottom: 150px; }
+    }
   </style>
 </head>
 <body>
   <main>
-    <nav class="breadcrumb"><a href="/?lang=en">Pulsar FM</a> › 💻 Study / Lo-Fi<a class="lang-alt" href="/radios-study/" hreflang="pt-PT" lang="pt-PT">PT</a><a class="lang-alt" href="/es/radio-para-estudiar/" hreflang="es-ES" lang="es-ES">ES</a></nav>
+    <nav class="breadcrumb"><a href="/en/">Pulsar FM</a> › 💻 Study / Lo-Fi<a class="lang-alt" href="/radios-study/" hreflang="pt-PT" lang="pt-PT">PT</a><a class="lang-alt" href="/es/radio-para-estudiar/" hreflang="es-ES" lang="es-ES">ES</a></nav>
 
     <h1>💻 Study Music Radio</h1>
     <p class="intro">Lo-fi, downtempo and classical: eight stations picked for long study or deep-work sessions. Few lyrics, little chatter and no excuse not to start.</p>
@@ -338,46 +370,46 @@
       <article class="radio-card">
         <h3>SomaFM Groove Salad</h3>
         <p>Downtempo and chill to keep you focused for hours. An internet radio institution.</p>
-        <a class="play-cta" href="/?genre=study&amp;lang=en">🎧 Play in the player</a>
+        <a class="play-cta" href="/en/?genre=study">🎧 Play in the player</a>
       </article>
       <article class="radio-card">
         <h3>Radio Swiss Classic</h3>
         <p>Classical music with no interruptions or ads.</p>
-        <a class="play-cta" href="/?genre=study&amp;lang=en">🎧 Play in the player</a>
+        <a class="play-cta" href="/en/?genre=study">🎧 Play in the player</a>
       </article>
       <article class="radio-card">
         <h3>I Love Chillhop</h3>
         <p>Lo-fi and chillhop, the study classic, as a radio station.</p>
-        <a class="play-cta" href="/?genre=study&amp;lang=en">🎧 Play in the player</a>
+        <a class="play-cta" href="/en/?genre=study">🎧 Play in the player</a>
       </article>
       <article class="radio-card">
         <h3>SomaFM Deep Space One</h3>
         <p>Deep space ambient, for when your focus has to go far.</p>
-        <a class="play-cta" href="/?genre=study&amp;lang=en">🎧 Play in the player</a>
+        <a class="play-cta" href="/en/?genre=study">🎧 Play in the player</a>
       </article>
       <article class="radio-card">
         <h3>Venice Classic Radio</h3>
         <p>Timeless classical, from Italy with love.</p>
-        <a class="play-cta" href="/?genre=study&amp;lang=en">🎧 Play in the player</a>
+        <a class="play-cta" href="/en/?genre=study">🎧 Play in the player</a>
       </article>
       <article class="radio-card">
         <h3>Lofi Radio</h3>
         <p>Lo-fi beats 24/7, on a loop that doesn't ask for attention.</p>
-        <a class="play-cta" href="/?genre=study&amp;lang=en">🎧 Play in the player</a>
+        <a class="play-cta" href="/en/?genre=study">🎧 Play in the player</a>
       </article>
       <article class="radio-card">
         <h3>Classic FM UK</h3>
         <p>The UK's most listened-to classical station: well-known pieces, no pretension.</p>
-        <a class="play-cta" href="/?genre=study&amp;lang=en">🎧 Play in the player</a>
+        <a class="play-cta" href="/en/?genre=study">🎧 Play in the player</a>
       </article>
       <article class="radio-card">
         <h3>France Musique</h3>
         <p>Classical music from French public radio, with concerts and reference recordings.</p>
-        <a class="play-cta" href="/?genre=study&amp;lang=en">🎧 Play in the player</a>
+        <a class="play-cta" href="/en/?genre=study">🎧 Play in the player</a>
       </article>
     </div>
 
-    <a class="home-cta" href="/?genre=study&amp;lang=en">▶ LISTEN ON PULSAR FM</a>
+    <a class="home-cta" href="/en/?genre=study">▶ LISTEN ON PULSAR FM</a>
 
 
 
@@ -408,7 +440,11 @@
           <a href="/en/synthwave-radio/" class="genre-filter-link">🌆 Synthwave / Retrowave</a>
     </div>
 
-    <footer>Pulsar FM — free online radio with a retro Winamp-style visualizer · <a href="/privacidade.html">Privacy &amp; Cookies</a></footer>
+    <footer>Pulsar FM — free online radio with a retro Winamp-style visualizer · <a href="/privacidade.html">Privacy &amp; Cookies</a> · <a href="/en/winamp-online/">Winamp online</a></footer>
   </main>
+  <section class="editorial-consent" data-consent-banner aria-label="Cookie preferences" hidden>
+    <p>We use Google Analytics to learn which radios make people vibe. Only enabled with your OK. <a href="/privacidade.html">Learn more</a>.</p>
+    <div><button type="button" data-consent-choice="granted">Accept</button><button type="button" data-consent-choice="denied">Decline</button></div>
+  </section>
 </body>
 </html>

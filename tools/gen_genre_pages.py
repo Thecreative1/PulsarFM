@@ -323,7 +323,7 @@ LABELS = {
         "footer": "Pulsar FM — rádio online grátis com visualizador retro estilo Winamp · <a href=\"/privacidade.html\">Privacidade &amp; Cookies</a>"},
  "en": {"html_lang": "en", "og_locale": '<meta property="og:locale" content="en_GB" />\n  <meta property="og:locale:alternate" content="en_US" />',
         "play": "\U0001F3A7 Play in the player", "all": "▶ LISTEN ON PULSAR FM", "faq": "Frequently asked questions",
-        "others": "Other genres", "alt_label": "Português", "lang_q": "&amp;lang=en",
+        "others": "Other genres", "alt_label": "Português", "lang_q": "",
         "footer": "Pulsar FM — free online radio with a retro Winamp-style visualizer · <a href=\"/privacidade.html\">Privacy &amp; Cookies</a>"},
 }
 
@@ -381,6 +381,289 @@ LABELS["es"] = {"html_lang": "es-ES", "og_locale": '<meta property="og:locale" c
     "others": "Otros géneros", "alt_label": "Português", "lang_q": "",
     "footer": 'Pulsar FM · Radio online gratis con visualizador retro Winamp · <a href="/es/privacidad/">Privacidad y cookies</a>'}
 
+STYLE = '''    :root {
+      --line-primary: #00ffcc;
+      --line-secondary: #00ccff;
+      --neon-pink: #ff2d9b;
+      --neon-green: #39ff14;
+      --text-primary: #ecfffb;
+      --text-muted: #9ad9d3;
+      --text-dim: rgba(236, 255, 251, 0.72);
+    }
+
+    html { color-scheme: dark; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 32px 16px 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background:
+        radial-gradient(circle at top left,  rgba(192, 68, 255, 0.13), transparent 40%),
+        radial-gradient(circle at top right, rgba(255, 45, 155, 0.10), transparent 38%),
+        linear-gradient(180deg, #02080b 0%, #031317 48%, #010507 100%);
+      color: var(--text-primary);
+      font-family: 'Share Tech Mono', 'Courier New', monospace;
+    }
+
+    main {
+      width: min(860px, 100%);
+      background-color: rgba(0, 10, 14, 0.78);
+      border: 2px solid var(--line-primary);
+      border-radius: 24px;
+      padding: 36px 28px;
+      box-sizing: border-box;
+      box-shadow:
+        0 0 25px rgba(0, 255, 204, 0.22),
+        0 0 28px rgba(255, 45, 155, 0.18);
+      backdrop-filter: blur(8px);
+    }
+
+    .breadcrumb {
+      font-size: 0.78rem;
+      margin: 0 0 18px;
+      color: var(--text-dim);
+    }
+
+    .breadcrumb a { color: var(--line-secondary); text-decoration: none; }
+    .breadcrumb { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+    .breadcrumb .lang-alt { margin-left: auto; color: var(--text-muted); }
+    .breadcrumb a:hover { color: var(--line-primary); }
+
+    h1 {
+      margin: 0 0 10px;
+      color: var(--line-primary);
+      font-size: clamp(1.5rem, 4vw, 2.3rem);
+      text-shadow:
+        0 0 18px rgba(0, 255, 204, 0.35),
+        0 0 40px rgba(255, 45, 155, 0.20);
+    }
+
+    .intro {
+      color: var(--text-muted);
+      line-height: 1.75;
+      font-size: 0.95rem;
+      margin: 0 0 26px;
+    }
+
+    .station-list {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      margin-bottom: 30px;
+    }
+
+    .radio-card {
+      background-color: rgba(0, 0, 0, 0.72);
+      border: 1px solid var(--line-secondary);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 16px rgba(0, 204, 255, 0.18);
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .radio-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--neon-pink);
+      box-shadow: 0 0 18px rgba(255, 45, 155, 0.30);
+    }
+
+    .radio-card h3 {
+      margin: 0 0 8px;
+      color: var(--line-secondary);
+      font-size: 1.05rem;
+    }
+
+    .radio-card p {
+      margin: 0 0 14px;
+      color: var(--text-dim);
+      font-size: 0.85rem;
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    .play-cta {
+      align-self: flex-start;
+      background-color: var(--line-secondary);
+      color: #001114;
+      text-decoration: none;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-weight: bold;
+      font-size: 0.85rem;
+      transition: background-color 0.2s ease, transform 0.14s ease, box-shadow 0.2s ease;
+    }
+
+    .play-cta:hover {
+      background-color: var(--neon-green);
+      color: #001a00;
+      transform: translateY(-1px);
+      box-shadow: 0 0 14px rgba(57, 255, 20, 0.5);
+    }
+
+    h2 {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 30px 0 12px;
+    }
+
+    .genre-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .genre-filter-link {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      background: rgba(0, 204, 255, 0.12);
+      border: 1px solid rgba(0, 204, 255, 0.25);
+      color: var(--line-secondary);
+      font-size: 0.82rem;
+      transition: all 0.2s ease;
+    }
+
+    .genre-filter-link:hover {
+      background: rgba(255, 45, 155, 0.22);
+      border-color: rgba(255, 45, 155, 0.5);
+      color: var(--neon-pink);
+      transform: translateY(-2px);
+    }
+
+    .home-cta {
+      display: inline-block;
+      background: var(--neon-green);
+      color: #001a00;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      box-shadow: 0 0 16px rgba(57, 255, 20, 0.4);
+      transition: box-shadow 0.2s ease, transform 0.14s ease;
+    }
+
+    .home-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 24px rgba(57, 255, 20, 0.6);
+    }
+
+    .gear-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 26px 0 8px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      text-decoration: none;
+      border: 1px solid rgba(255, 45, 155, 0.35);
+      background: linear-gradient(90deg, rgba(0, 255, 204, 0.05), rgba(255, 45, 155, 0.08));
+      color: var(--text-dim);
+      font-size: 0.87rem;
+      line-height: 1.6;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.14s ease;
+    }
+
+    .gear-box:hover {
+      border-color: var(--neon-pink);
+      box-shadow: 0 0 16px rgba(255, 45, 155, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .gear-box strong { color: var(--line-primary); font-size: 1rem; }
+    .gear-tag { color: var(--neon-pink); font-size: 0.72rem; letter-spacing: 0.18em; }
+    .gear-go { color: var(--neon-pink); font-weight: bold; }
+
+    .faq { margin-bottom: 6px; }
+
+    .faq-item {
+      border-left: 2px solid rgba(0, 204, 255, 0.35);
+      padding: 2px 0 2px 14px;
+      margin-bottom: 16px;
+    }
+
+    .faq-item h3 {
+      margin: 0 0 6px;
+      color: var(--line-secondary);
+      font-size: 0.95rem;
+    }
+
+    .faq-item p {
+      margin: 0;
+      color: var(--text-dim);
+      font-size: 0.87rem;
+      line-height: 1.7;
+    }
+
+    footer {
+      margin-top: 26px;
+      font-size: 0.78rem;
+      color: rgba(0, 255, 204, 0.6);
+    }
+
+    footer a { color: var(--text-muted); }
+
+    .shot { margin: 0 0 18px; }
+    .shot img { display: block; width: 100%; height: auto; border: 1px solid rgba(0, 255, 204, 0.3); border-radius: 12px; }
+    .prose p, .steps li { color: var(--text-dim); font-size: 0.92rem; line-height: 1.75; }
+    .prose a { color: var(--line-primary); }
+    .steps { padding-left: 22px; margin: 0 0 8px; }
+    .steps li { margin-bottom: 6px; }
+
+    .editorial-consent {
+      box-sizing: border-box;
+      position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 5;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px;
+      width: min(760px, calc(100% - 24px)); max-height: calc(100dvh - 24px); overflow: auto;
+      padding: 12px 16px; border: 1px solid var(--line-primary); border-radius: 12px;
+      background: #031317; box-shadow: 0 0 18px rgba(0, 255, 204, 0.2); font-size: 0.85rem;
+    }
+    .editorial-consent[hidden] { display: none; }
+    .editorial-consent p { flex: 1 1 300px; margin: 0; color: var(--text-primary); }
+    .editorial-consent a { color: var(--line-primary); }
+    .editorial-consent > div { display: flex; gap: 10px; flex: 0 0 auto; }
+    .editorial-consent button {
+      min-height: 44px; padding: 6px 18px; border: 1px solid var(--line-primary); border-radius: 6px;
+      background: transparent; color: var(--text-primary); font: inherit; cursor: pointer;
+    }
+    .editorial-consent button:hover { background: var(--line-primary); color: #031317; }
+    body:has(.editorial-consent:not([hidden])) { padding-bottom: 110px; }
+    @media (max-width: 560px) {
+      .editorial-consent > div { flex: 1 1 100%; }
+      .editorial-consent button { flex: 1; }
+      body:has(.editorial-consent:not([hidden])) { padding-bottom: 150px; }
+    }
+'''
+
+CONSENT = {
+    "pt": ("Preferências de cookies", 'Usamos o Google Analytics para perceber que rádios fazem vibrar mais gente. Só ativamos com o teu OK. <a href="/privacidade.html">Saber mais</a>.', "Aceitar", "Recusar"),
+    "en": ("Cookie preferences", 'We use Google Analytics to learn which radios make people vibe. Only enabled with your OK. <a href="/privacidade.html">Learn more</a>.', "Accept", "Decline"),
+    "es": ("Preferencias de cookies", 'Usamos Google Analytics para medir las visitas. Puedes aceptar o rechazar las cookies de análisis y las opciones de publicidad de Google. <a href="/es/privacidad/">Más información</a>.', "Aceptar", "Rechazar"),
+}
+
+
+def consent_html(lang):
+    """Search visitors land here first, so these pages ask too; assets/affiliate-analytics.js handles the choice."""
+    label, text, accept, reject = CONSENT[lang]
+    return ('  <section class="editorial-consent" data-consent-banner aria-label="{}" hidden>\n    <p>{}</p>\n'
+            '    <div><button type="button" data-consent-choice="granted">{}</button><button type="button" data-consent-choice="denied">{}</button></div>\n'
+            '  </section>').format(label, text, accept, reject)
+
+
+def winamp_path(lang):
+    return {"pt": "winamp-online/", "en": "en/winamp-online/", "es": "es/winamp-online/"}[lang]
+
+
 def path_for(slug, lang):
     """URL path (no leading slash) of a genre page: PT keeps radios-*/, EN lives under en/."""
     if lang == "es":
@@ -421,8 +704,8 @@ def page(slug, lang="pt"):
     </a>'''.format(gear_slug, gear_h, gear_p)
     if lang == "es":
         gear_html = '<a class="gear-box" href="/es/recomendaciones/{}/"><span class="gear-tag">🎧 GUÍAS</span><strong>Guías para tu próxima sesión</strong><span>Compara el equipo que encaja con tu forma de escuchar.</span><span class="gear-go">Leer la guía →</span></a>'.format(g["gearSlug"])
-    home_path = "/es/" if lang == "es" else "/"
-    home_link = "/?lang=pt" if lang == "pt" else "/?lang=en" if lang == "en" else home_path
+    home_path = {"es": "/es/", "en": "/en/"}.get(lang, "/")
+    home_link = "/?lang=pt" if lang == "pt" else home_path
     others = "\n".join(
         '          <a href="/{}" class="genre-filter-link">{} {}</a>'.format(
             path_for(s, lang), d["emoji"], localized(s, lang)["nome"])
@@ -449,6 +732,7 @@ def page(slug, lang="pt"):
 <head>
 {GA}
   <script src="/assets/site-language.js?v=20261028-lang" defer></script>
+  <script src="/assets/affiliate-analytics.js" defer></script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -505,238 +789,7 @@ def page(slug, lang="pt"):
   </script>
 
   <style>
-    :root {{
-      --line-primary: #00ffcc;
-      --line-secondary: #00ccff;
-      --neon-pink: #ff2d9b;
-      --neon-green: #39ff14;
-      --text-primary: #ecfffb;
-      --text-muted: #9ad9d3;
-      --text-dim: rgba(236, 255, 251, 0.72);
-    }}
-
-    html {{ color-scheme: dark; }}
-
-    body {{
-      min-height: 100vh;
-      margin: 0;
-      padding: 32px 16px 60px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      background:
-        radial-gradient(circle at top left,  rgba(192, 68, 255, 0.13), transparent 40%),
-        radial-gradient(circle at top right, rgba(255, 45, 155, 0.10), transparent 38%),
-        linear-gradient(180deg, #02080b 0%, #031317 48%, #010507 100%);
-      color: var(--text-primary);
-      font-family: 'Share Tech Mono', 'Courier New', monospace;
-    }}
-
-    main {{
-      width: min(860px, 100%);
-      background-color: rgba(0, 10, 14, 0.78);
-      border: 2px solid var(--line-primary);
-      border-radius: 24px;
-      padding: 36px 28px;
-      box-sizing: border-box;
-      box-shadow:
-        0 0 25px rgba(0, 255, 204, 0.22),
-        0 0 28px rgba(255, 45, 155, 0.18);
-      backdrop-filter: blur(8px);
-    }}
-
-    .breadcrumb {{
-      font-size: 0.78rem;
-      margin: 0 0 18px;
-      color: var(--text-dim);
-    }}
-
-    .breadcrumb a {{ color: var(--line-secondary); text-decoration: none; }}
-    .breadcrumb {{ display: flex; flex-wrap: wrap; gap: 4px 6px; }}
-    .breadcrumb .lang-alt {{ margin-left: auto; color: var(--text-muted); }}
-    .breadcrumb a:hover {{ color: var(--line-primary); }}
-
-    h1 {{
-      margin: 0 0 10px;
-      color: var(--line-primary);
-      font-size: clamp(1.5rem, 4vw, 2.3rem);
-      text-shadow:
-        0 0 18px rgba(0, 255, 204, 0.35),
-        0 0 40px rgba(255, 45, 155, 0.20);
-    }}
-
-    .intro {{
-      color: var(--text-muted);
-      line-height: 1.75;
-      font-size: 0.95rem;
-      margin: 0 0 26px;
-    }}
-
-    .station-list {{
-      display: grid;
-      gap: 16px;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      margin-bottom: 30px;
-    }}
-
-    .radio-card {{
-      background-color: rgba(0, 0, 0, 0.72);
-      border: 1px solid var(--line-secondary);
-      border-radius: 16px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 0 16px rgba(0, 204, 255, 0.18);
-      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }}
-
-    .radio-card:hover {{
-      transform: translateY(-2px);
-      border-color: var(--neon-pink);
-      box-shadow: 0 0 18px rgba(255, 45, 155, 0.30);
-    }}
-
-    .radio-card h3 {{
-      margin: 0 0 8px;
-      color: var(--line-secondary);
-      font-size: 1.05rem;
-    }}
-
-    .radio-card p {{
-      margin: 0 0 14px;
-      color: var(--text-dim);
-      font-size: 0.85rem;
-      line-height: 1.6;
-      flex: 1;
-    }}
-
-    .play-cta {{
-      align-self: flex-start;
-      background-color: var(--line-secondary);
-      color: #001114;
-      text-decoration: none;
-      padding: 9px 16px;
-      border-radius: 999px;
-      font-weight: bold;
-      font-size: 0.85rem;
-      transition: background-color 0.2s ease, transform 0.14s ease, box-shadow 0.2s ease;
-    }}
-
-    .play-cta:hover {{
-      background-color: var(--neon-green);
-      color: #001a00;
-      transform: translateY(-1px);
-      box-shadow: 0 0 14px rgba(57, 255, 20, 0.5);
-    }}
-
-    h2 {{
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin: 30px 0 12px;
-    }}
-
-    .genre-links {{
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 26px;
-    }}
-
-    .genre-filter-link {{
-      display: inline-block;
-      padding: 8px 14px;
-      border-radius: 999px;
-      text-decoration: none;
-      background: rgba(0, 204, 255, 0.12);
-      border: 1px solid rgba(0, 204, 255, 0.25);
-      color: var(--line-secondary);
-      font-size: 0.82rem;
-      transition: all 0.2s ease;
-    }}
-
-    .genre-filter-link:hover {{
-      background: rgba(255, 45, 155, 0.22);
-      border-color: rgba(255, 45, 155, 0.5);
-      color: var(--neon-pink);
-      transform: translateY(-2px);
-    }}
-
-    .home-cta {{
-      display: inline-block;
-      background: var(--neon-green);
-      color: #001a00;
-      text-decoration: none;
-      font-weight: bold;
-      padding: 12px 24px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      letter-spacing: 0.06em;
-      box-shadow: 0 0 16px rgba(57, 255, 20, 0.4);
-      transition: box-shadow 0.2s ease, transform 0.14s ease;
-    }}
-
-    .home-cta:hover {{
-      transform: translateY(-2px);
-      box-shadow: 0 0 24px rgba(57, 255, 20, 0.6);
-    }}
-
-    .gear-box {{
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin: 26px 0 8px;
-      padding: 16px 18px;
-      border-radius: 14px;
-      text-decoration: none;
-      border: 1px solid rgba(255, 45, 155, 0.35);
-      background: linear-gradient(90deg, rgba(0, 255, 204, 0.05), rgba(255, 45, 155, 0.08));
-      color: var(--text-dim);
-      font-size: 0.87rem;
-      line-height: 1.6;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.14s ease;
-    }}
-
-    .gear-box:hover {{
-      border-color: var(--neon-pink);
-      box-shadow: 0 0 16px rgba(255, 45, 155, 0.3);
-      transform: translateY(-2px);
-    }}
-
-    .gear-box strong {{ color: var(--line-primary); font-size: 1rem; }}
-    .gear-tag {{ color: var(--neon-pink); font-size: 0.72rem; letter-spacing: 0.18em; }}
-    .gear-go {{ color: var(--neon-pink); font-weight: bold; }}
-
-    .faq {{ margin-bottom: 6px; }}
-
-    .faq-item {{
-      border-left: 2px solid rgba(0, 204, 255, 0.35);
-      padding: 2px 0 2px 14px;
-      margin-bottom: 16px;
-    }}
-
-    .faq-item h3 {{
-      margin: 0 0 6px;
-      color: var(--line-secondary);
-      font-size: 0.95rem;
-    }}
-
-    .faq-item p {{
-      margin: 0;
-      color: var(--text-dim);
-      font-size: 0.87rem;
-      line-height: 1.7;
-    }}
-
-    footer {{
-      margin-top: 26px;
-      font-size: 0.78rem;
-      color: rgba(0, 255, 204, 0.6);
-    }}
-
-    footer a {{ color: var(--text-muted); }}
-  </style>
+{style}  </style>
 </head>
 <body>
   <main>
@@ -763,16 +816,117 @@ def page(slug, lang="pt"):
 {others}
     </div>
 
-    <footer>{footer}</footer>
+    <footer>{footer} · <a href="/{winamp}">Winamp online</a></footer>
   </main>
+{consent}
 </body>
 </html>
-'''.format(GA=GA, home_path=home_path, home_link=home_link, path=path, alternates=alternates, lang_alt=lang_alt, cards=cards, others=others,
+'''.format(style=STYLE, consent=consent_html(lang), winamp=winamp_path(lang), GA=GA, home_path=home_path, home_link=home_link, path=path, alternates=alternates, lang_alt=lang_alt, cards=cards, others=others,
            stations_ld=stations_ld, html_lang=L["html_lang"], og_locale=L["og_locale"],
            lang_q=L["lang_q"], all_label=L["all"], faq_h=L["faq"], others_h=L["others"], footer=L["footer"],
            faq_html=faq_html, faq_ld=faq_ld, gear_html=gear_html,
            title=g["title"], desc=g["desc"], h1=g["h1"], intro=g["intro"],
            emoji=g["emoji"], nome=g["nome"], genre=g["genre"])
+
+def winamp_page(lang):
+    """Landing page for the Winamp and Milkdrop searches; the copy lives in data/winamp.json."""
+    d = WINAMP[lang]
+    L = LABELS[lang]
+    path = winamp_path(lang)
+    base = "https://pulsarfm.eu/"
+    home_path = {"es": "/es/", "en": "/en/"}.get(lang, "/")
+    home_link = "/?lang=pt" if lang == "pt" else home_path
+    alternates = "\n  ".join('<link rel="alternate" hreflang="{}" href="{}{}" />'.format(code, base, winamp_path(target))
+                             for code, target in (("pt-PT", "pt"), ("es-ES", "es"), ("en", "en"), ("x-default", "pt")))
+    lang_alt = ''.join('<a class="lang-alt" href="/{}" hreflang="{}" lang="{}">{}</a>'.format(winamp_path(target), code, code, label)
+                       for target, code, label in (("pt", "pt-PT", "PT"), ("es", "es-ES", "ES"), ("en", "en", "EN")) if target != lang)
+    sections = "\n".join('    <h2>{}</h2>\n    <div class="prose"><p>{}</p></div>'.format(s["h2"], s["p"]) for s in d["sections"])
+    steps = "\n".join("      <li>{}</li>".format(step) for step in d["steps"])
+    faq_html = "\n".join('      <div class="faq-item">\n        <h3>{}</h3>\n        <p>{}</p>\n      </div>'.format(q, a) for q, a in d["faq"])
+    others = "\n".join('          <a href="/{}" class="genre-filter-link">{} {}</a>'.format(path_for(s, lang), g["emoji"], localized(s, lang)["nome"])
+                       for s, g in GENRES.items())
+    ld = [
+        {"@context": "https://schema.org", "@type": "WebApplication", "name": "Pulsar FM", "url": base + path, "applicationCategory": "MultimediaApplication",
+         "operatingSystem": "Any", "browserRequirements": "Requires WebGL", "isAccessibleForFree": True, "inLanguage": L["html_lang"], "description": d["desc"]},
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Pulsar FM", "item": "https://pulsarfm.eu" + home_path},
+            {"@type": "ListItem", "position": 2, "name": d["nome"], "item": base + path}]},
+        {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in d["faq"]]},
+    ]
+    ld_html = "\n".join('  <script type="application/ld+json">{}</script>'.format(json.dumps(item, ensure_ascii=False)) for item in ld)
+    return '''<!DOCTYPE html>
+<html lang="{html_lang}">
+<head>
+{GA}
+  <script src="/assets/site-language.js?v=20261028-lang" defer></script>
+  <script src="/assets/affiliate-analytics.js" defer></script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+
+  <title>{title}</title>
+  <meta name="description" content="{desc}" />
+  <link rel="canonical" href="{base}{path}" />
+  {alternates}
+  <meta name="theme-color" content="#031317" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="{base}{path}" />
+  <meta property="og:title" content="{h1} | Pulsar FM" />
+  <meta property="og:description" content="{desc}" />
+  <meta property="og:image" content="{base}img/pulsar-player.jpg" />
+  <meta property="og:site_name" content="Pulsar FM" />
+  {og_locale}
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+{ld_html}
+
+  <style>
+{style}  </style>
+</head>
+<body>
+  <main>
+    <nav class="breadcrumb"><a href="{home_link}">Pulsar FM</a> › {nome}{lang_alt}</nav>
+
+    <h1>{h1}</h1>
+    <p class="intro">{intro}</p>
+
+    <figure class="shot"><img src="/img/pulsar-player.webp" width="1200" height="596" alt="{alt}"></figure>
+
+    <a class="home-cta" href="{home_link}">{cta}</a>
+
+{sections}
+
+    <h2>{steps_title}</h2>
+    <ol class="steps">
+{steps}
+    </ol>
+
+    <h2>{faq_h}</h2>
+    <div class="faq">
+{faq_html}
+    </div>
+
+    <h2>{others_h}</h2>
+    <div class="genre-links">
+{others}
+    </div>
+
+    <footer>{footer}</footer>
+  </main>
+{consent}
+</body>
+</html>
+'''.format(html_lang=L["html_lang"], GA=GA, title=d["title"], desc=d["desc"], base=base, path=path, alternates=alternates, h1=d["h1"],
+           og_locale=L["og_locale"], ld_html=ld_html, style=STYLE, home_link=home_link, nome=d["nome"], lang_alt=lang_alt, intro=d["intro"],
+           alt=d["alt"], cta=d["cta"], sections=sections, steps_title=d["stepsTitle"], steps=steps, faq_h=L["faq"], faq_html=faq_html,
+           others_h=d["genresTitle"], others=others, footer=L["footer"], consent=consent_html(lang))
+
 
 for slug in GENRES:
     for lang in ("pt", "en", "es"):
@@ -781,3 +935,12 @@ for slug in GENRES:
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
             f.write(page(slug, lang))
         print("OK", path_for(slug, lang))
+
+with open(os.path.join(OUT, "data", "winamp.json"), encoding="utf-8") as f:
+    WINAMP = json.load(f)
+for lang in ("pt", "en", "es"):
+    d = os.path.join(OUT, *winamp_path(lang).strip("/").split("/"))
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+        f.write(winamp_page(lang))
+    print("OK", winamp_path(lang))

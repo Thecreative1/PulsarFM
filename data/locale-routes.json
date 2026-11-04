@@ -96,6 +96,10 @@
     {
       "pt": "/recomendacoes/tecnologia-acessorios/",
       "es": "/es/recomendaciones/accesorios-audio/"
+    },
+    {
+      "pt": "/winamp-online/",
+      "es": "/es/winamp-online/"
     }
   ]
 }

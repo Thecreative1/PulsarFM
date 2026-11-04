@@ -18,7 +18,7 @@ Publicar em news.ycombinator.com/submit, terça a quinta, ~15–16h (PT).
 Show HN: PulsarFM – 64 live radio stations in Winamp with a Milkdrop visualizer
 ```
 
-**URL:** `https://pulsarfm.eu/?lang=en`
+**URL:** `https://pulsarfm.eu/en/`
 
 **Primeiro comentário** (publicar logo a seguir, no próprio post):
 
@@ -59,7 +59,7 @@ I put Webamp + Milkdrop on top of 64 live radio stations — with 20 skins from 
 **Body:**
 
 ```
-PulsarFM: https://pulsarfm.eu/?lang=en
+PulsarFM: https://pulsarfm.eu/en/
 
 It's Webamp (the browser Winamp 2) with Butterchurn running the Milkdrop
 presets, playing live internet radio. 8 genres, 8 stations each.
@@ -110,7 +110,7 @@ Regra da comunidade: o título descreve o site, sem "I made" nem hype.
 A web radio that looks and works like Winamp, with Milkdrop visuals and 64 live stations
 ```
 
-**URL:** `https://pulsarfm.eu/?lang=en`
+**URL:** `https://pulsarfm.eu/en/`
 
 (Post de link, sem texto. Se pedirem detalhes, usar o comentário do Show HN.)
 
@@ -127,7 +127,7 @@ A web radio that looks and works like Winamp, with Milkdrop visuals and 64 live 
 **Body:**
 
 ```
-https://pulsarfm.eu/?lang=en
+https://pulsarfm.eu/en/
 
 A single index.html, no framework, no backend. Things that were trickier
 than expected:
@@ -163,7 +163,7 @@ PulsarFM: live radio player built on Webamp + Butterchurn
 ```
 Hi! Thanks for Webamp, it made this possible.
 
-PulsarFM (https://pulsarfm.eu/?lang=en) uses Webamp 2.3.1 with Butterchurn
+PulsarFM (https://pulsarfm.eu/en/) uses Webamp 2.3.1 with Butterchurn
 to play 64 live internet radio stations, with 20 skins from the Skin Museum
 and a fullscreen Milkdrop mode.
 

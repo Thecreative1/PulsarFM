@@ -488,7 +488,7 @@ def render_hub(editorial, catalog):
                'Sem jargão de folheto nem pressa de te vender nada: primeiro percebes, depois escolhes.</p>'
                '<a class="text-link" href="#guias">Explorar os guias <span aria-hidden="true">↓</span></a></div>'
                '<figure><img src="/img/gear-editorial.svg" width="720" height="520" '
-               'alt="Ilustração de um gira-discos, auscultadores e um disco, nas cores néon da PulsarFM">'
+               'alt="Ilustração em wireframe azul de um gira-discos, duas colunas, auscultadores e um disco">'
                '<figcaption>Do primeiro play ao último lado B.</figcaption></figure></section>'
                '<section id="guias" class="guides-index"><h2>Encontra a tua frequência</h2>' +
                "\n".join(guide_link(article, i, thumb=True) for i, article in enumerate(editorial["articles"], 1)) +

@@ -1,0 +1,119 @@
+{
+  "pt": {
+    "nome": "Winamp online",
+    "title": "Winamp Online: Player no Browser com Rádio e Milkdrop | Pulsar FM",
+    "desc": "O visual do Winamp 2 numa aba do navegador: 64 rádios ao vivo, visualizador Milkdrop e 20 skins clássicas. Grátis, sem instalar nada e sem conta.",
+    "h1": "Winamp online, no browser e sem instalar nada",
+    "intro": "Nada de instaladores nem de procurar uma versão que ainda corra no teu PC. O Pulsar FM põe um leitor à Winamp 2 numa aba do navegador, ligado a 64 rádios ao vivo (em direto), com o Milkdrop a reagir à música.",
+    "cta": "🎧 Abrir o player",
+    "alt": "O player do Pulsar FM com o visual do Winamp 2 e o visualizador Milkdrop",
+    "stepsTitle": "Como usar",
+    "genresTitle": "Rádios por género",
+    "steps": [
+      "Abre o player e escolhe uma estação na grelha, por género ou ao calhas com o botão SCAN.",
+      "Marca as favoritas com a estrela. Ficam guardadas neste browser, sem conta.",
+      "Usa SKINS para mudar o visual e FLOAT para arrastar as janelas à vontade.",
+      "Liga o TRIP para ver o Milkdrop em ecrã inteiro (tela cheia).",
+      "Se for para adormecer, o SLEEP pausa a música ao fim de 15, 30 ou 60 minutos."
+    ],
+    "sections": [
+      {
+        "h2": "O que é, ao certo",
+        "p": "O player é o <a href=\"https://github.com/captbaritone/webamp\" target=\"_blank\" rel=\"noopener\">Webamp</a>, uma recriação open source do Winamp 2 em JavaScript. O visualizador é o <a href=\"https://github.com/jberg/butterchurn\" target=\"_blank\" rel=\"noopener\">Butterchurn</a>, uma versão do Milkdrop em WebGL. O Pulsar FM junta os dois e alimenta-os com rádio ao vivo: 64 estações em 8 géneros, escolhidas à mão. Convém dizer já: isto não é o Winamp oficial nem tem ligação à marca. É uma homenagem que, por acaso, toca música."
+      },
+      {
+        "h2": "Visualizador Milkdrop online",
+        "p": "O Milkdrop foi o plugin que transformou o Winamp num candeeiro de lava com sentido de ritmo. Aqui corre no navegador e reage à estação que estiver a tocar. A janela fica à espera até carregares no play; depois, o botão TRIP põe tudo em ecrã inteiro. Auscultadores (fones) e luzes baixas ficam ao teu critério."
+      },
+      {
+        "h2": "Skins do Winamp no browser",
+        "p": "O botão SKINS abre 20 skins clássicas em .wsz, vindas do <a href=\"https://skins.webamp.org/\" target=\"_blank\" rel=\"noopener\">Winamp Skin Museum</a>, e o navegador lembra-se da tua escolha. Antes, mudar o aspeto do player implicava arrastar ficheiros para uma pasta chamada Skins. Agora é um clique, o que tira algum romance à coisa."
+      }
+    ],
+    "faq": [
+      ["Dá para usar o Winamp online sem baixar nada?", "Sim. Abres o Pulsar FM e o player carrega na própria aba, sem instalar nada nem criar conta. É o Webamp, uma recriação do Winamp 2: tens o visual e os comandos, não o antigo programa para Windows."],
+      ["Isto é o Winamp oficial?", "Não. O Pulsar FM é um projeto independente, feito com o Webamp e o Butterchurn, ambos open source, e não tem qualquer ligação à marca Winamp."],
+      ["Como ver o visualizador Milkdrop online?", "Carrega no play em qualquer estação e a janela do Milkdrop acorda sozinha. O botão TRIP passa-a para ecrã inteiro (tela cheia). Precisa de WebGL, que os navegadores atuais já trazem."],
+      ["Posso mudar a skin do Winamp?", "Podes. O botão SKINS mostra 20 skins clássicas e a tua escolha fica guardada neste navegador. Não precisas de procurar ficheiros .wsz."],
+      ["Funciona no telemóvel (celular)?", "Funciona, com as mesmas estações. O Milkdrop também corre, mas num ecrã pequeno é mais truque de festa do que atração principal."]
+    ]
+  },
+  "en": {
+    "nome": "Winamp online",
+    "title": "Winamp Online: Browser Player with Live Radio and Milkdrop | Pulsar FM",
+    "desc": "The Winamp 2 look in a browser tab: 64 live radio stations, the Milkdrop visualizer and 20 classic skins. Free, nothing to install, no account needed.",
+    "h1": "Winamp online, in your browser, nothing to install",
+    "intro": "No installer, and no hunting for a version that still runs on your PC. Pulsar FM puts a Winamp 2 lookalike in a browser tab, tuned to 64 live radio stations, with Milkdrop reacting to the music.",
+    "cta": "🎧 Open the player",
+    "alt": "The Pulsar FM player with the Winamp 2 look and the Milkdrop visualizer",
+    "stepsTitle": "How to use it",
+    "genresTitle": "Radio by genre",
+    "steps": [
+      "Open the player and pick a station from the grid, by genre or at random with the SCAN button.",
+      "Star your favourites. They stay in this browser, no account involved.",
+      "Use SKINS to change the look and FLOAT to drag the windows wherever you like.",
+      "Hit TRIP to run Milkdrop in fullscreen.",
+      "Falling asleep to it? SLEEP pauses the music after 15, 30 or 60 minutes."
+    ],
+    "sections": [
+      {
+        "h2": "What this actually is",
+        "p": "The player is <a href=\"https://github.com/captbaritone/webamp\" target=\"_blank\" rel=\"noopener\">Webamp</a>, an open-source rebuild of Winamp 2 in JavaScript. The visualizer is <a href=\"https://github.com/jberg/butterchurn\" target=\"_blank\" rel=\"noopener\">Butterchurn</a>, a WebGL port of Milkdrop. Pulsar FM puts the two together and feeds them live radio: 64 stations in 8 genres, picked by hand. Worth saying up front: this isn't the official Winamp and has no connection to the brand. It's a tribute that happens to play music."
+      },
+      {
+        "h2": "Milkdrop visualizer online",
+        "p": "Milkdrop was the plugin that turned Winamp into a lava lamp with a sense of rhythm. Here it runs in the browser and reacts to whichever station is playing. The window waits until you press play; after that, TRIP takes it fullscreen. Headphones and low lights are up to you."
+      },
+      {
+        "h2": "Winamp skins in the browser",
+        "p": "The SKINS button opens 20 classic .wsz skins from the <a href=\"https://skins.webamp.org/\" target=\"_blank\" rel=\"noopener\">Winamp Skin Museum</a>, and your browser remembers the choice. Changing the player's look used to mean dragging files into a folder called Skins. Now it's one click, which does take some of the romance out of it."
+      }
+    ],
+    "faq": [
+      ["Can I use Winamp online without downloading anything?", "Yes. Open Pulsar FM and the player loads in the tab, with nothing to install and no account. It's Webamp, a recreation of Winamp 2, so you get the look and the controls, not the old Windows program."],
+      ["Is this the official Winamp?", "No. Pulsar FM is an independent project built on the open-source Webamp and Butterchurn, and it has no connection to the Winamp brand."],
+      ["How do I run the Milkdrop visualizer online?", "Press play on any station and the Milkdrop window wakes up by itself. TRIP takes it fullscreen. It needs WebGL, which current browsers already have."],
+      ["Can I change the Winamp skin?", "Yes. The SKINS button lists 20 classic skins and your choice stays saved in this browser. No hunting for .wsz files."],
+      ["Does it work on a phone?", "Yes, with the same stations. Milkdrop runs too, although on a small screen it's more of a party trick than the main event."]
+    ]
+  },
+  "es": {
+    "nome": "Winamp online",
+    "title": "Winamp online: reproductor en el navegador con radio y Milkdrop | Pulsar FM",
+    "desc": "El aspecto de Winamp 2 en una pestaña del navegador: 64 emisoras en directo, el visualizador Milkdrop y 20 skins clásicas. Gratis, sin instalar y sin cuenta.",
+    "h1": "Winamp online, en el navegador y sin instalar nada",
+    "intro": "Sin instaladores y sin buscar una versión que todavía funcione en tu PC. Pulsar FM pone un reproductor al estilo de Winamp 2 en una pestaña del navegador, conectado a 64 emisoras en directo, con Milkdrop reaccionando a la música.",
+    "cta": "🎧 Abrir el reproductor",
+    "alt": "El reproductor de Pulsar FM con el aspecto de Winamp 2 y el visualizador Milkdrop",
+    "stepsTitle": "Cómo usarlo",
+    "genresTitle": "Radio por género",
+    "steps": [
+      "Abre el reproductor y elige una emisora en la lista, por género o con el botón AL AZAR.",
+      "Marca tus favoritas con la estrella. Se guardan en este navegador, sin cuenta.",
+      "Usa SKINS para cambiar el aspecto y FLOTANTE para mover las ventanas a tu gusto.",
+      "Activa TRIP para ver Milkdrop a pantalla completa.",
+      "Si es para dormirte, SUEÑO pausa la música al cabo de 15, 30 o 60 minutos."
+    ],
+    "sections": [
+      {
+        "h2": "Qué es exactamente",
+        "p": "El reproductor es <a href=\"https://github.com/captbaritone/webamp\" target=\"_blank\" rel=\"noopener\">Webamp</a>, una recreación de código abierto de Winamp 2 en JavaScript. El visualizador es <a href=\"https://github.com/jberg/butterchurn\" target=\"_blank\" rel=\"noopener\">Butterchurn</a>, una versión de Milkdrop en WebGL. Pulsar FM une los dos y los alimenta con radio en directo: 64 emisoras en 8 géneros, elegidas a mano. Conviene decirlo desde el principio: esto no es el Winamp oficial ni tiene relación con la marca. Es un homenaje que, casualmente, reproduce música."
+      },
+      {
+        "h2": "Visualizador Milkdrop online",
+        "p": "Milkdrop fue el plugin que convirtió Winamp en una lámpara de lava con sentido del ritmo. Aquí funciona en el navegador y reacciona a la emisora que esté sonando. La ventana espera hasta que pulses play; después, TRIP la lleva a pantalla completa. Los auriculares y la luz baja corren de tu cuenta."
+      },
+      {
+        "h2": "Skins de Winamp en el navegador",
+        "p": "El botón SKINS abre 20 skins clásicas en .wsz, procedentes del <a href=\"https://skins.webamp.org/\" target=\"_blank\" rel=\"noopener\">Winamp Skin Museum</a>, y el navegador recuerda tu elección. Antes, cambiar el aspecto del reproductor consistía en arrastrar archivos a una carpeta llamada Skins. Ahora basta un clic, lo que le quita algo de romanticismo."
+      }
+    ],
+    "faq": [
+      ["¿Se puede usar Winamp online sin descargar nada?", "Sí. Abres Pulsar FM y el reproductor se carga en la pestaña, sin instalar nada ni crear una cuenta. Es Webamp, una recreación de Winamp 2: tienes el aspecto y los controles, no el antiguo programa para Windows."],
+      ["¿Es el Winamp oficial?", "No. Pulsar FM es un proyecto independiente, hecho con Webamp y Butterchurn, ambos de código abierto, y no tiene ninguna relación con la marca Winamp."],
+      ["¿Cómo ver el visualizador Milkdrop online?", "Pulsa play en cualquier emisora y la ventana de Milkdrop se activa sola. TRIP la lleva a pantalla completa. Necesita WebGL, que los navegadores actuales ya incluyen."],
+      ["¿Puedo cambiar la skin de Winamp?", "Sí. El botón SKINS muestra 20 skins clásicas y tu elección queda guardada en este navegador. No hace falta buscar archivos .wsz."],
+      ["¿Funciona en el móvil?", "Sí, con las mismas emisoras. Milkdrop también funciona, aunque en una pantalla pequeña es más un truco de fiesta que la atracción principal."]
+    ]
+  }
+}

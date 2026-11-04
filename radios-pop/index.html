@@ -25,6 +25,7 @@
     gtag('config', 'G-YRD1BYXB78');
   </script>
   <script src="/assets/site-language.js?v=20261028-lang" defer></script>
+  <script src="/assets/affiliate-analytics.js" defer></script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -325,6 +326,37 @@
     }
 
     footer a { color: var(--text-muted); }
+
+    .shot { margin: 0 0 18px; }
+    .shot img { display: block; width: 100%; height: auto; border: 1px solid rgba(0, 255, 204, 0.3); border-radius: 12px; }
+    .prose p, .steps li { color: var(--text-dim); font-size: 0.92rem; line-height: 1.75; }
+    .prose a { color: var(--line-primary); }
+    .steps { padding-left: 22px; margin: 0 0 8px; }
+    .steps li { margin-bottom: 6px; }
+
+    .editorial-consent {
+      box-sizing: border-box;
+      position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 5;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px;
+      width: min(760px, calc(100% - 24px)); max-height: calc(100dvh - 24px); overflow: auto;
+      padding: 12px 16px; border: 1px solid var(--line-primary); border-radius: 12px;
+      background: #031317; box-shadow: 0 0 18px rgba(0, 255, 204, 0.2); font-size: 0.85rem;
+    }
+    .editorial-consent[hidden] { display: none; }
+    .editorial-consent p { flex: 1 1 300px; margin: 0; color: var(--text-primary); }
+    .editorial-consent a { color: var(--line-primary); }
+    .editorial-consent > div { display: flex; gap: 10px; flex: 0 0 auto; }
+    .editorial-consent button {
+      min-height: 44px; padding: 6px 18px; border: 1px solid var(--line-primary); border-radius: 6px;
+      background: transparent; color: var(--text-primary); font: inherit; cursor: pointer;
+    }
+    .editorial-consent button:hover { background: var(--line-primary); color: #031317; }
+    body:has(.editorial-consent:not([hidden])) { padding-bottom: 110px; }
+    @media (max-width: 560px) {
+      .editorial-consent > div { flex: 1 1 100%; }
+      .editorial-consent button { flex: 1; }
+      body:has(.editorial-consent:not([hidden])) { padding-bottom: 150px; }
+    }
   </style>
 </head>
 <body>
@@ -413,7 +445,11 @@
           <a href="/radios-synthwave/" class="genre-filter-link">🌆 Synthwave / Retrowave</a>
     </div>
 
-    <footer>Pulsar FM — rádio online grátis com visualizador retro estilo Winamp · <a href="/privacidade.html">Privacidade &amp; Cookies</a></footer>
+    <footer>Pulsar FM — rádio online grátis com visualizador retro estilo Winamp · <a href="/privacidade.html">Privacidade &amp; Cookies</a> · <a href="/winamp-online/">Winamp online</a></footer>
   </main>
+  <section class="editorial-consent" data-consent-banner aria-label="Preferências de cookies" hidden>
+    <p>Usamos o Google Analytics para perceber que rádios fazem vibrar mais gente. Só ativamos com o teu OK. <a href="/privacidade.html">Saber mais</a>.</p>
+    <div><button type="button" data-consent-choice="granted">Aceitar</button><button type="button" data-consent-choice="denied">Recusar</button></div>
+  </section>
 </body>
 </html>

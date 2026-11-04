@@ -4,9 +4,10 @@ Implementação de 12/10/2026.
 
 ## Comportamento
 
-- O idioma explícito na query vence: lang=pt, lang=es e lang=en. A URL /es/ abre ES sem consulta ao país, salvo escolha explícita diferente na query.
+- O idioma explícito na query vence: lang=pt, lang=es e lang=en. As URLs /es/ e /en/ abrem esse idioma sem consulta ao país, salvo escolha explícita diferente na query.
+- Desde 04/11/2026 o inglês tem página própria: /en/ é estática, indexável e gerada por tools/gen_spain.py a partir de data/radio.en.json. lang=en continua a funcionar e passa para /en/.
 - No endereço principal, uma preferência válida já guardada vence a deteção. Uma primeira visita sem preferência consulta Country.is; ES abre /es/, outros países mantêm PT.
-- EN regressa à versão PT ou ES de origem. O contexto é guardado em pulsarfm-market e, no caso ES em inglês, em return_lang=es na URL.
+- EN regressa à versão PT ou ES de origem. O contexto é guardado em pulsarfm-market e, no caso ES em inglês, em return_lang=es na URL (/en/?return_lang=es).
 - Géneros, privacidade e equipamento mantêm o mercado durante o percurso em inglês. A escolha PT é explícita nos links de regresso ao player.
 - Seleção manual cria uma entrada no histórico. Voltar/avançar restaura idioma, mercado e filtro, sem criar outro Webamp.
 - Falhas, respostas desconhecidas, JSON inválido ou demora superior a dois segundos não bloqueiam a rádio. Uma resposta tardia não sobrepõe a escolha manual.

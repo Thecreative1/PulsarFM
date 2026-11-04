@@ -21,6 +21,8 @@ const cases=[
  {name:'Spanish-URL-wins-stored-PT',route:'/es/',saved:'pt',country:'PT',lang:'es',market:'es',requests:0},
  {name:'Spanish-URL-explicit-EN',route:'/es/?lang=en',country:'ES',lang:'en',market:'es',requests:0},
  {name:'Spanish-URL-explicit-PT',route:'/es/?lang=pt',country:'ES',lang:'pt',market:'pt',requests:0},
+ {name:'English-URL-wins-stored-PT',route:'/en/',saved:'pt',country:'PT',lang:'en',market:'pt',requests:0},
+ {name:'English-URL-explicit-PT',route:'/en/?lang=pt',country:'ES',lang:'pt',market:'pt',requests:0},
  {name:'stored-ES-wins-root',route:'/',saved:'es',country:'PT',lang:'es',market:'es',requests:0},
  {name:'stored-PT-wins-Spain',route:'/',saved:'pt',country:'ES',lang:'pt',market:'pt',requests:0},
  {name:'stored-EN-Spanish-market',route:'/',saved:'en',savedMarket:'es',country:'ES',lang:'en',market:'es',requests:0},
@@ -60,12 +62,12 @@ const cases=[
     const state=await page.evaluate(()=>({lang:document.documentElement.lang,market:marketLanguage,path:location.pathname,query:location.search,button:document.getElementById('lang-switcher').textContent,gear:new URL(document.getElementById('gear-btn').href).pathname,canonical:document.querySelector('link[rel="canonical"]').href,cards:document.querySelectorAll('.radio-card').length,width:innerWidth,scroll:document.documentElement.scrollWidth}));
     assert.equal(state.lang,c.lang==='pt'?'pt-PT':c.lang==='es'?'es-ES':'en',c.name);
     assert.equal(state.market,c.market,c.name);
-    assert.equal(state.path,c.lang==='es'?'/es/':'/',c.name);
+    assert.equal(state.path,c.lang==='es'?'/es/':c.lang==='en'?'/en/':'/',c.name);
     assert.equal(state.button,c.lang==='en'?c.market.toUpperCase():'EN',c.name);
     assert.equal(state.gear,c.market==='es'?'/es/recomendaciones/':'/recomendacoes/',c.name);
-    assert.equal(state.canonical,'https://pulsarfm.eu'+(c.lang==='es'?'/es/':'/'),c.name);
+    assert.equal(state.canonical,'https://pulsarfm.eu'+(c.lang==='es'?'/es/':c.lang==='en'?'/en/':'/'),c.name);
     assert.equal(state.cards,64);assert.ok(state.scroll<=state.width+1);assert.equal(requests,c.requests,c.name);
-    if(c.lang==='en')assert.equal(new URL(page.url()).searchParams.get('lang'),'en');
+    if(c.lang==='en')assert.equal(new URL(page.url()).searchParams.get('lang'),null);
     if(c.name==='fresh-Spain'){
       await page.waitForFunction(()=>playerReady,{timeout:30000});
       await page.evaluate(()=>{window.__originalPlayer=webampInstance;});

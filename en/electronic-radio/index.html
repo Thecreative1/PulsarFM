@@ -25,6 +25,7 @@
     gtag('config', 'G-YRD1BYXB78');
   </script>
   <script src="/assets/site-language.js?v=20261028-lang" defer></script>
+  <script src="/assets/affiliate-analytics.js" defer></script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -75,7 +76,7 @@
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Pulsar FM", "item": "https://pulsarfm.eu/" },
+      { "@type": "ListItem", "position": 1, "name": "Pulsar FM", "item": "https://pulsarfm.eu/en/" },
       { "@type": "ListItem", "position": 2, "name": "Electronic Music Radio Online", "item": "https://pulsarfm.eu/en/electronic-radio/" }
     ]
   }
@@ -325,11 +326,42 @@
     }
 
     footer a { color: var(--text-muted); }
+
+    .shot { margin: 0 0 18px; }
+    .shot img { display: block; width: 100%; height: auto; border: 1px solid rgba(0, 255, 204, 0.3); border-radius: 12px; }
+    .prose p, .steps li { color: var(--text-dim); font-size: 0.92rem; line-height: 1.75; }
+    .prose a { color: var(--line-primary); }
+    .steps { padding-left: 22px; margin: 0 0 8px; }
+    .steps li { margin-bottom: 6px; }
+
+    .editorial-consent {
+      box-sizing: border-box;
+      position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 5;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px;
+      width: min(760px, calc(100% - 24px)); max-height: calc(100dvh - 24px); overflow: auto;
+      padding: 12px 16px; border: 1px solid var(--line-primary); border-radius: 12px;
+      background: #031317; box-shadow: 0 0 18px rgba(0, 255, 204, 0.2); font-size: 0.85rem;
+    }
+    .editorial-consent[hidden] { display: none; }
+    .editorial-consent p { flex: 1 1 300px; margin: 0; color: var(--text-primary); }
+    .editorial-consent a { color: var(--line-primary); }
+    .editorial-consent > div { display: flex; gap: 10px; flex: 0 0 auto; }
+    .editorial-consent button {
+      min-height: 44px; padding: 6px 18px; border: 1px solid var(--line-primary); border-radius: 6px;
+      background: transparent; color: var(--text-primary); font: inherit; cursor: pointer;
+    }
+    .editorial-consent button:hover { background: var(--line-primary); color: #031317; }
+    body:has(.editorial-consent:not([hidden])) { padding-bottom: 110px; }
+    @media (max-width: 560px) {
+      .editorial-consent > div { flex: 1 1 100%; }
+      .editorial-consent button { flex: 1; }
+      body:has(.editorial-consent:not([hidden])) { padding-bottom: 150px; }
+    }
   </style>
 </head>
 <body>
   <main>
-    <nav class="breadcrumb"><a href="/?lang=en">Pulsar FM</a> › ⚡ Electronic / Dance<a class="lang-alt" href="/radios-electronica/" hreflang="pt-PT" lang="pt-PT">PT</a><a class="lang-alt" href="/es/radio-electronica/" hreflang="es-ES" lang="es-ES">ES</a></nav>
+    <nav class="breadcrumb"><a href="/en/">Pulsar FM</a> › ⚡ Electronic / Dance<a class="lang-alt" href="/radios-electronica/" hreflang="pt-PT" lang="pt-PT">PT</a><a class="lang-alt" href="/es/radio-electronica/" hreflang="es-ES" lang="es-ES">ES</a></nav>
 
     <h1>⚡ Electronic Music Radio Online</h1>
     <p class="intro">Techno, house and progressive, live around the clock. Turn it up, fire up Milkdrop and your room becomes a dancefloor. The neighbours will adapt.</p>
@@ -338,46 +370,46 @@
       <article class="radio-card">
         <h3>TechnoBase.FM DE</h3>
         <p>Techno and hands up live from Germany, with a huge community.</p>
-        <a class="play-cta" href="/?genre=electro&amp;lang=en">🎧 Play in the player</a>
+        <a class="play-cta" href="/en/?genre=electro">🎧 Play in the player</a>
       </article>
       <article class="radio-card">
         <h3>HouseTime.FM</h3>
         <p>House 24/7, from the TechnoBase family.</p>
-        <a class="play-cta" href="/?genre=electro&amp;lang=en">🎧 Play in the player</a>
+        <a class="play-cta" href="/en/?genre=electro">🎧 Play in the player</a>
       </article>
       <article class="radio-card">
         <h3>Frisky Radio USA</h3>
         <p>Deep house and progressive with resident DJs, live from the US.</p>
-        <a class="play-cta" href="/?genre=electro&amp;lang=en">🎧 Play in the player</a>
+        <a class="play-cta" href="/en/?genre=electro">🎧 Play in the player</a>
       </article>
       <article class="radio-card">
         <h3>Sunshine Live</h3>
         <p>Germany's biggest electronic station: sets, festivals and little talk.</p>
-        <a class="play-cta" href="/?genre=electro&amp;lang=en">🎧 Play in the player</a>
+        <a class="play-cta" href="/en/?genre=electro">🎧 Play in the player</a>
       </article>
       <article class="radio-card">
         <h3>Hirschmilch Electronic</h3>
         <p>German electronica, uninterrupted.</p>
-        <a class="play-cta" href="/?genre=electro&amp;lang=en">🎧 Play in the player</a>
+        <a class="play-cta" href="/en/?genre=electro">🎧 Play in the player</a>
       </article>
       <article class="radio-card">
         <h3>Radio FG Paris</h3>
         <p>House and electro live from Paris: the club station.</p>
-        <a class="play-cta" href="/?genre=electro&amp;lang=en">🎧 Play in the player</a>
+        <a class="play-cta" href="/en/?genre=electro">🎧 Play in the player</a>
       </article>
       <article class="radio-card">
         <h3>TranceBase.FM</h3>
         <p>Trance and uplifting from the TechnoBase family, for when techno needs a melody.</p>
-        <a class="play-cta" href="/?genre=electro&amp;lang=en">🎧 Play in the player</a>
+        <a class="play-cta" href="/en/?genre=electro">🎧 Play in the player</a>
       </article>
       <article class="radio-card">
         <h3>1.FM Deep House</h3>
         <p>Non-stop deep house from the 1.FM network. For warming up before going out, or for not going out at all.</p>
-        <a class="play-cta" href="/?genre=electro&amp;lang=en">🎧 Play in the player</a>
+        <a class="play-cta" href="/en/?genre=electro">🎧 Play in the player</a>
       </article>
     </div>
 
-    <a class="home-cta" href="/?genre=electro&amp;lang=en">▶ LISTEN ON PULSAR FM</a>
+    <a class="home-cta" href="/en/?genre=electro">▶ LISTEN ON PULSAR FM</a>
 
 
 
@@ -408,7 +440,11 @@
           <a href="/en/synthwave-radio/" class="genre-filter-link">🌆 Synthwave / Retrowave</a>
     </div>
 
-    <footer>Pulsar FM — free online radio with a retro Winamp-style visualizer · <a href="/privacidade.html">Privacy &amp; Cookies</a></footer>
+    <footer>Pulsar FM — free online radio with a retro Winamp-style visualizer · <a href="/privacidade.html">Privacy &amp; Cookies</a> · <a href="/en/winamp-online/">Winamp online</a></footer>
   </main>
+  <section class="editorial-consent" data-consent-banner aria-label="Cookie preferences" hidden>
+    <p>We use Google Analytics to learn which radios make people vibe. Only enabled with your OK. <a href="/privacidade.html">Learn more</a>.</p>
+    <div><button type="button" data-consent-choice="granted">Accept</button><button type="button" data-consent-choice="denied">Decline</button></div>
+  </section>
 </body>
 </html>

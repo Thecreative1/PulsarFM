@@ -27,7 +27,7 @@ const report={base,startedAt:new Date().toISOString(),checks:[],errors:[],pages:
  await page.waitForFunction(()=>document.querySelector('#dock-station').textContent.includes('Frisky Radio (EE. UU.)'));
  assert.equal(await page.evaluate(()=>playingUrl),originalUrl);
  await page.locator('#lang-switcher').click();
- assert.equal(await page.locator('.hero-logo').getAttribute('alt'),'Logótipo Pulsar FM');
+ assert.equal(await page.locator('.hero-logo').getAttribute('alt'),'Pulsar FM logo');
  assert.match(await page.locator('#dock-station').innerText(),/Frisky Radio EUA/);
  await page.locator('[data-radio-language="pt"]').click();
  assert.match(await page.locator('#dock-station').innerText(),/Frisky Radio EUA/);

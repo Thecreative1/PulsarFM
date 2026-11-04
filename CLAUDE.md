@@ -42,10 +42,13 @@ privacidade.html      — privacy policy (GDPR), standalone neon page
 radios-*/index.html   — 8 SEO genre landing pages, PT (GENERATED — do not hand-edit)
 en/*-radio/index.html — the same 8 pages in English (GENERATED, same generator)
 tools/gen_genre_pages.py — generator for the genre pages (run: python tools/gen_genre_pages.py)
+data/winamp.json      — copy for the Winamp/Milkdrop landing pages (/winamp-online/, /en/ and /es/ versions, built by gen_genre_pages.py)
+tools/gen_gear_art.py — generates the wireframe art in img/gear/ and img/gear-editorial.svg (renderer: tools/gear_wire.py;
+                        needs numpy and opencv-python). Never hand-edit those SVGs
 tools/indexnow.py     — pings Bing/IndexNow with changed pages; run after a push is live
                         (default: pages changed in the last commit; --all, --since <rev>)
 BingSiteAuth.xml, 50e4b799….txt — Bing Webmaster verification + IndexNow key. Never delete.
-sitemap.xml           — 25 URLs; bump <lastmod> when pages change
+sitemap.xml           — 75 URLs; dates come from SITEMAP_LASTMOD in tools/gen_spain.py
 robots.txt            — points to the sitemap (apex domain)
 manifest.webmanifest  — PWA manifest
 img/                  — pulsar-logo.webp/png (hero), pulsar-og.jpg (social), icon-*.png (PWA)
@@ -133,8 +136,9 @@ Butterchurn + presets also from unpkg. Pinned versions — don't bump casually.
    matching entry in `GENRES_EN` (same station order — the generator asserts
    the count), then run `python tools/gen_genre_pages.py`.
 5. If the total station count changed, update "64 estações/64 live stations"
-   in: `<title>`, meta description, hero intro (static + both translations),
-   `pageTitle`/`metaDesc` in both translations (applyLanguage sets the tab
+   in: `<title>`, meta description, hero intro (static + translations, including
+   `data/radio.en.json`, `data/radio.es.json` and `data/winamp.json`),
+   `pageTitle`/`metaDesc` in the translations (applyLanguage sets the tab
    title and meta description; PT must match the static tags),
    og:description, JSON-LD description, `manifest.webmanifest`.
 6. Bump `<lastmod>` in `sitemap.xml`.
@@ -173,15 +177,15 @@ search-shaped; the voice goes in the answers.
 
 ## i18n
 
-All user-facing strings live in the `translations` object (`pt` / `en` / `es`; ES data in `data/radio.es.json`) in
+All user-facing strings live in the `translations` object (`pt` / `en` / `es`; EN data in `data/radio.en.json`, ES data in `data/radio.es.json`) in
 `index.html`. `applyLanguage()` re-renders everything and must update any new
 translatable element — add your element's update line there. Static HTML holds
 the PT version (also the SEO fallback). Genre pages exist in PT (`/radios-*/`)
 and EN (`/en/*-radio/`), linked with hreflang (x-default = PT) and a language
 link in the breadcrumb. EN pages have no GEAR box (guides are PT/Amazon.es) and
-their CTAs open the player with `?lang=en`, which the home page honours over
-the stored choice. In EN mode the home's genre links point to the EN pages
-(`genrePagesEn`). The Spanish radio is generated at `/es/` from the same homepage by `tools/gen_spain.py`. Spanish genres extend the existing generator; Spanish guides/categories/privacy live under `/es/`. Reviewed equivalents are in `data/locale-routes.json`. Rebuild all editions with `python tools/build_site.py`. The radio PT | ES links change language in place; the existing EN button stays supported.
+their CTAs open the static English home `/en/`. `?lang=en` still works and lands
+on `/en/`. In EN mode the home's genre links point to the EN pages
+(`genrePagesEn`). The Spanish and English radios are generated at `/es/` and `/en/` from the same homepage by `render_home()` in `tools/gen_spain.py`. Spanish genres extend the existing generator; Spanish guides/categories/privacy live under `/es/`. Reviewed equivalents are in `data/locale-routes.json`. Rebuild all editions with `python tools/build_site.py`. The radio PT | ES links change language in place; the existing EN button stays supported.
 
 SEO copy deliberately mixes pt-PT and pt-BR vocabulary ("em direto" + "ao
 vivo", "telemóvel" + "celular", "eletrónica" + "eletrônica") to capture
@@ -199,8 +203,9 @@ and the genre-page FAQs.
 ## GDPR / monetization (the reason this site exists)
 
 - GA4 (`G-YRD1BYXB78`) runs with **Consent Mode v2, default all-denied**, on
-  every page. The consent banner lives only on index; a stored "granted"
-  choice is honored everywhere. Never add a tracker outside this mechanism.
+  every page. The home, guides, genre and Winamp pages all ask for consent (search
+  visitors land on them first; `assets/affiliate-analytics.js` handles the
+  answer outside the home); a stored choice is honored everywhere. Never add a tracker outside this mechanism.
 - The AdSense slot is **commented out** in `index.html` (search "Ad slot") with
   instructions — it needs the owner's approved `ca-pub` ID. The neon-framed
   `.ad-slot` CSS is ready. One slot between the radio grid and SEO blocks;
@@ -229,6 +234,7 @@ station) · SKINS drawer (20 .wsz, persisted, kept on screen) · dock/float play
 TRIP mode (fullscreen visualizer) · SLEEP timer (15/30/60 min → pause) ·
 resume-last-station chip · SHARE button (Web Share API + clipboard fallback) ·
 PT/EN switch · consent banner · PWA manifest · 8 SEO genre pages (PT + EN) ·
+static English home `/en/` · Winamp/Milkdrop landing page (PT/EN/ES) ·
 `?genre=` deep links with URL sync · dock bezel + side wings (now playing,
 clock; ≥1180px) · idle Milkdrop overlay (`.md-idle`, injected next to the
 Butterchurn canvas and re-attached by a MutationObserver; click = resume
@@ -251,12 +257,13 @@ Guides are GENERATED by `tools/gen_recommendations.py` from
 `https://www.amazon.es/dp/<ASIN>/?tag=pulsarfm-21` with
 `rel="sponsored nofollow noopener noreferrer"`. No prices on the pages, no
 Amazon images (only allowed via PA-API/Amazon-provided links — cards use the
-animated per-category illustrations in `img/gear/`, mapped by `categoryImages`).
+per-category 3D wireframe illustrations in `img/gear/`, mapped by `categoryImages`;
+their dark blue palette, chosen by the owner, is the deliberate exception to rule 4).
 `bestFor`/`pros`/`cons` are data-only. Spanish editorial copy is in `data/recommendations.es.json`; published ASINs come from the existing catalog and manufacturer sources must accompany the localized facts. The Spanish generator adds visible pros/cons and comparison tables; no static Amazon prices. Guides have `seoTitle`/`metaDescription`
 (title tag only; H1 stays `title`), `quickPicks`, `related` and
 `comparison.rowProducts` — see `docs/AFILIADOS.md`.
 **New guide:** follow "Criar um guia novo" in `docs/AFILIADOS.md` (start from
-`templates/article.json`; new category art from `templates/illustration.svg`,
+`templates/article.json`; new category art is a new scene in `tools/gen_gear_art.py`,
 rules in `docs/DESIGN.md` "Creating a new illustration"). The generator refuses a
 guide missing `navLabel`/`navIcon`/`illustration`/`seoTitle`/`metaDescription`/
 `related`/`quickPicks`, an orphan guide, or a product category without art —
@@ -270,7 +277,7 @@ Design rule for these pages: neon on the frame, calm on the text — see
 but `/assets/recommendations.css` is cached hard: cache-bust when testing.
 
 
-Spanish editorial navigation mirrors all 13 Portuguese guides in order, selection, illustrations and quick picks; the two existing specialist Spanish guides remain supplementary. The 73 localized products reuse catalog ASINs; never change the original listing verification dates when merely translating. Preserve all existing Spanish URLs. Build-time parity validation in gen_spain.py must stay enabled. Current sitemap: 71 pages including 39 Spanish.
+Spanish editorial navigation mirrors all 13 Portuguese guides in order, selection, illustrations and quick picks; the two existing specialist Spanish guides remain supplementary. The 73 localized products reuse catalog ASINs; never change the original listing verification dates when merely translating. Preserve all existing Spanish URLs. Build-time parity validation in gen_spain.py must stay enabled. Current sitemap: 75 pages including 40 Spanish.
 
 
-Homepage language precedence: explicit lang query, explicit /es/ path, saved language, then Country.is detection on a fresh neutral / visit. "Saved language" means a manual click only: until 2026-10-28 every page view saved its language, so one visit to any /es/ page locked the homepage into Spanish — never persist the language from a URL, a page view or country detection. Country.is was expressly approved by the owner on 12/10/2026. It reads only the country code, uses no cookies/referrer, times out after 2 seconds and must never overrule a manual choice. EN returns to the PT/ES market of origin; preserve pulsarfm-market and return_lang=es through genre/player links. Run tools/check-language-navigation.cjs with the Playwright module directory before deployment and against https://pulsarfm.eu after deployment. Country cases are mocked; its separate connectivity probe makes one real approved request.
+Homepage language precedence: explicit lang query, explicit /es/ or /en/ path, saved language, then Country.is detection on a fresh neutral / visit. "Saved language" means a manual click only: until 2026-10-28 every page view saved its language, so one visit to any /es/ page locked the homepage into Spanish — never persist the language from a URL, a page view or country detection. Country.is was expressly approved by the owner on 12/10/2026. It reads only the country code, uses no cookies/referrer, times out after 2 seconds and must never overrule a manual choice. EN returns to the PT/ES market of origin; preserve pulsarfm-market and return_lang=es through genre/player links. Run tools/check-language-navigation.cjs with the Playwright module directory before deployment and against https://pulsarfm.eu after deployment. Country cases are mocked; its separate connectivity probe makes one real approved request.
