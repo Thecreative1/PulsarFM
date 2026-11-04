@@ -8,7 +8,7 @@
   if (!panel) return;
 
   const ZONE_KEY = 'pulsarfm-zone';
-  const DATA_URL = '/data/local-stations.json?v=20261104';
+  const DATA_URL = '/data/local-stations.json?v=20261104b';
   const PAGE = 12;
   const RADAR_STATIONS = 12;
   const RADAR_MAX_KM = 420;
@@ -63,31 +63,32 @@
   function paintDock(station, nearby) {
     const t = copy();
     dockStation = station;
-    document.getElementById('dock-radar-title').textContent = '📍 ' + t.title;
     document.getElementById('dock-radar-hint').textContent = station
       ? t.dockPlay.replace('{station}', station.name)
       : t.dockAsk;
     dockButton.setAttribute('aria-label', station ? t.dockPlayLabel.replace('{station}', station.name) : t.dockOpenLabel);
     const dots = document.getElementById('dock-radar-dots');
     dots.textContent = '';
-    const scale = nearby.length ? nearby[nearby.length - 1].km * 1.2 : 1;
-    nearby.forEach(place => {
-      const rad = place.bearing * Math.PI / 180;
-      const radius = Math.max(16, place.km / scale * 44);
+    placeBlips(nearby, radarScale(nearby)).forEach(place => {
       const dot = el('span', 'dock-radar-dot');
-      dot.style.left = 50 + Math.sin(rad) * radius + '%';
-      dot.style.top = 50 - Math.cos(rad) * radius + '%';
-      dot.style.setProperty('--passes', (place.bearing / 360 * 4).toFixed(2) + 's');
+      dot.style.left = place.x + '%';
+      dot.style.top = place.y + '%';
+      dot.style.setProperty('--passes', (place.angle / 360 * 4).toFixed(2) + 's');
       dots.append(dot);
     });
+    // The beam restarts with the dots, so each one lights up as the beam passes over it.
+    const sweep = dockButton.querySelector('.dock-radar-sweep');
+    sweep.replaceWith(sweep.cloneNode());
   }
 
   function refreshDock() {
     if (!dockButton) return;
-    const available = !!copy();
-    document.body.classList.toggle('dock-has-radar', available);
-    dockButton.hidden = !available;
-    if (!available) return;
+    const t = copy();
+    document.body.classList.toggle('dock-has-radar', !!t);
+    dockButton.hidden = !t;
+    if (!t) return;
+    // Shown at once: the stations file may still be on its way.
+    document.getElementById('dock-radar-title').textContent = '📍 ' + t.title;
     const saved = preferenceStorage.getItem(ZONE_KEY);
     if (!origin && !saved) { paintDock(null, []); return; }
     load().then(() => {
@@ -96,7 +97,7 @@
       const list = sorted(from);
       // The station you actually listen to beats the nearest one on the map.
       const usual = lastPlayed && list.find(station => station.url === lastPlayed.url);
-      paintDock(usual || list[0], list.slice(0, 6));
+      paintDock(usual || list.find(station => station.url), list.filter(station => station.km <= RADAR_MAX_KM).slice(0, 6));
     }).catch(() => paintDock(null, []));
   }
 
@@ -148,6 +149,15 @@
     }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
+  // A stream browsers refuse inside an HTTPS page opens in its own tab, outside the player.
+  function externalLink(className, station, text) {
+    const link = el('a', 'external-station ' + className, text);
+    link.href = station.externalUrl;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    return link;
+  }
+
   // ── Radar ──
   function radarScale(blips) {
     const far = blips.length ? blips[blips.length - 1].km * 1.1 : SCALES[0];
@@ -189,12 +199,14 @@
         radar.append(label);
       });
       placeBlips(blips, scale).forEach(station => {
-        const blip = el('button', 'radar-blip');
-        blip.type = 'button';
-        blip.dataset.url = station.url;
-        blip.dataset.name = station.name;
-        blip.dataset.label = station.name;
-        blip.setAttribute('aria-label', `${station.name}, ${station.town}, ${formatKm(station.km)}`);
+        const blip = station.url ? el('button', 'radar-blip') : externalLink('radar-blip radar-blip-external', station);
+        if (station.url) {
+          blip.type = 'button';
+          blip.dataset.url = station.url;
+          blip.dataset.name = station.name;
+        }
+        blip.dataset.label = station.url ? station.name : station.name + ' ↗';
+        blip.setAttribute('aria-label', `${station.name}, ${station.town}, ${formatKm(station.km)}` + (station.url ? '' : `, ${t.externalLabel}`));
         blip.style.left = station.x + '%';
         blip.style.top = station.y + '%';
         blip.style.setProperty('--passes', (station.angle / 360 * SWEEP_SECONDS).toFixed(2) + 's');
@@ -207,8 +219,15 @@
   }
 
   // ── Station cards ──
+  function buildExternalCard(station) {
+    const t = copy();
+    const card = el('article', 'radio-card');
+    card.append(el('h3', '', station.name), externalLink('local-external', station, t.externalListen), el('p', 'local-external-note', t.externalNote));
+    return card;
+  }
+
   function buildCard(station) {
-    const card = createStationCard(station.name, station.url);
+    const card = station.url ? createStationCard(station.name, station.url) : buildExternalCard(station);
     const meta = el('p', 'local-meta', station.town + ' · ' + formatKm(station.km));
     card.querySelector('h3').after(meta);
     return card;
@@ -284,9 +303,16 @@
     });
     const main = panel.querySelector('.local-cta-main[data-action="nearest"]');
     if (main) main.disabled = !playerReady;
+    // Nothing playing: the wing goes back to the radar, offering the station just heard.
+    if (!playingUrl) refreshDock();
   }
 
   panel.addEventListener('click', event => {
+    // The stream opens in its own tab: leaving the player running would play two stations at once.
+    if (event.target.closest('.external-station')) {
+      if (playingUrl) webampInstance.pause();
+      return;
+    }
     const fav = event.target.closest('.fav-btn');
     if (fav) { toggleFavorite(fav.dataset.favUrl); return; }
     const station = event.target.closest('button[data-url]');
@@ -302,7 +328,7 @@
     if (action.dataset.action === 'locate') locate();
     if (action.dataset.action === 'more') { shown += PAGE; render(); }
     if (action.dataset.action === 'nearest' && origin) {
-      const first = sorted(origin)[0];
+      const first = sorted(origin).find(station => station.url);
       playStation(first.url, first.name);
       markPlaying();
     }

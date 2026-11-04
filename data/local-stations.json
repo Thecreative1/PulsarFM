@@ -1,5 +1,5 @@
 {
-  "_about": "Local stations for the Perto de ti view. Every URL plays from pulsarfm.eu (HTTPS and CORS). Check with tools/check-local-streams.cjs; rules in CLAUDE.md.",
+  "_about": "Local stations for the Perto de ti view. Every url plays from pulsarfm.eu (HTTPS and CORS). An externalUrl is the one approved exception: it opens in a new tab, outside the player. Check with tools/check-local-streams.cjs; rules in CLAUDE.md.",
   "checkedAt": "2026-11-04",
   "districts": [
     {"name": "Aveiro", "lat": 40.64, "lon": -8.65},

@@ -309,7 +309,7 @@ def render_home(language="es"):
     for original, label in t.get("stationLabels", {}).items():
         body = body.replace('<h3>' + esc(original) + '</h3>', '<h3>' + esc(label) + '</h3>')
     head = head.replace('<html lang="pt">', f'<html lang="{e["html"]}">').replace('<html lang="pt-PT">', f'<html lang="{e["html"]}">')
-    head = head.replace("radio-locales.js?v=20261104-local", f"radio-locales.js?v=20261104-{language}-local").replace("radio-i18n.js?v=20261104-en", f"radio-i18n.js?v=20261104-{language}-home")
+    head = head.replace("radio-locales.js?v=20261104b-local", f"radio-locales.js?v=20261104b-{language}-local").replace("radio-i18n.js?v=20261104-en", f"radio-i18n.js?v=20261104-{language}-home")
     head = head.replace('<head>', '<head>\n  ' + e["fit"] + f'<!-- Generated from index.html and data/radio.{language}.json by tools/gen_spain.py. -->')
     head = re.sub(r'<title>.*?</title>', '<title>' + esc(t["pageTitle"]) + '</title>', head)
     head = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m[1] + esc(t["metaDesc"]), head)

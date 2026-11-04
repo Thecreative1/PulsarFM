@@ -94,7 +94,16 @@ body.dock-has-radar:not(.is-playing) .dock-wing-left > :not(.dock-radar) { displ
 
 .local-stations { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin-top: 26px; }
 .local-meta { margin: -2px 0 10px; color: var(--text-muted); font-size: .8rem; }
+/* A station that opens outside the player must not look like "Ouvir agora": hollow light, outlined link. */
+.radar-blip-external { text-decoration: none; }
+.radar-blip-external::before { box-sizing: border-box; background: #021417; border: 2px solid #ff2d9b; }
+.local-external { align-self: flex-start; padding: 9px 16px; border: 1px solid var(--line-secondary); border-radius: 999px; color: var(--line-secondary); font-weight: bold; text-decoration: none; transition: background-color .2s ease, color .2s ease; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.local-external:hover, .local-external:focus-visible { background-color: var(--line-secondary); color: #001114; }
+.local-external-note { margin: 8px 0 0; color: var(--text-muted); font-size: .74rem; line-height: 1.4; }
 .local-more { display: block; margin: 18px auto 0; }
+@media (max-width: 560px) {
+  .local-external { align-self: stretch; padding: 13px 16px; font-size: 1rem; text-align: center; }
+}
 
 @media (max-width: 760px) {
   .local-top { grid-template-columns: minmax(0, 1fr); }
@@ -109,5 +118,5 @@ body.dock-has-radar:not(.is-playing) .dock-wing-left > :not(.dock-radar) { displ
   .dock-radar-disc { transition: none; }
   .radar-you::after { animation: none; opacity: 0; }
   .radar-blip::before { animation: none; opacity: .9; }
-  .local-cta, .zone-chip, .radar-blip::after { transition: none; }
+  .local-cta, .zone-chip, .radar-blip::after, .local-external { transition: none; }
 }

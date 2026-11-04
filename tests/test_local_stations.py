@@ -18,7 +18,14 @@ class LocalStationsDataTests(unittest.TestCase):
     def test_every_stream_is_https(self):
         for station in self.data['stations']:
             with self.subTest(station=station['name']):
-                self.assertTrue(station['url'].startswith('https://'))
+                self.assertNotEqual('url' in station, 'externalUrl' in station)
+                if 'url' in station:
+                    self.assertTrue(station['url'].startswith('https://'))
+
+    def test_opening_outside_the_player_stays_an_exception(self):
+        # Approved by the owner for this one station. Any other needs a stream that plays in the player.
+        external = {station['name'] for station in self.data['stations'] if 'externalUrl' in station}
+        self.assertLessEqual(external, {'Rádio Santiago'})
 
     def test_stations_are_complete_and_inside_portugal(self):
         districts = {district['name'] for district in self.data['districts']}
@@ -34,7 +41,7 @@ class LocalStationsDataTests(unittest.TestCase):
                     self.assertTrue(36.8 < station['lat'] < 42.3 and -9.6 < station['lon'] < -6.1)
 
     def test_no_stream_or_name_appears_twice(self):
-        urls = [station['url'] for station in self.data['stations']]
+        urls = [station.get('url') or station['externalUrl'] for station in self.data['stations']]
         names = [station['name'] for station in self.data['stations']]
         self.assertEqual(len(urls), len(set(urls)))
         self.assertEqual(len(names), len(set(names)))
@@ -49,7 +56,7 @@ class LocalStationsDataTests(unittest.TestCase):
         radios = re.search(r'const radios = (.*?);\s*const translations', html, re.S)[1]
         self.assertEqual(html.count('class="radio-card"'), 64)
         for station in self.data['stations']:
-            self.assertNotIn(station['url'], radios)
+            self.assertNotIn(station.get('url') or station['externalUrl'], radios)
 
 
 class LocalViewTests(unittest.TestCase):
@@ -85,6 +92,23 @@ class LocalViewTests(unittest.TestCase):
         self.assertNotIn('geolocation', press)
         for page in ('index.html', 'en/index.html', 'es/index.html'):
             self.assertIn('id="dock-radar"', read(page))
+
+    def test_dock_radar_follows_the_big_radar_and_the_last_station(self):
+        script = read('assets/radio-local.js')
+        paint = script[script.index('function paintDock'):script.index('function refreshDock')]
+        self.assertIn('placeBlips(', paint)
+        self.assertIn('sweep.replaceWith', paint)
+        mark = script[script.index('function markPlaying'):script.index("panel.addEventListener('click'")]
+        self.assertIn('if (!playingUrl) refreshDock();', mark)
+
+    def test_external_stations_never_reach_the_player(self):
+        script = read('assets/radio-local.js')
+        self.assertIn("link.rel = 'noopener noreferrer';", script)
+        self.assertIn("link.target = '_blank';", script)
+        self.assertNotIn('sorted(origin)[0]', script)
+        self.assertIn('usual || list.find(station => station.url)', script)
+        self.assertIn('externalListen', read('index.html'))
+        self.assertIn('externalListen', read('data/radio.en.json'))
 
     def test_privacy_policies_explain_the_location(self):
         self.assertIn('Perto de ti', read('privacidade.html'))

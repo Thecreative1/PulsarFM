@@ -170,7 +170,10 @@
       "dockAsk": "Find the stations around you",
       "dockPlay": "▶ {station}",
       "dockOpenLabel": "Near you: open the radar",
-      "dockPlayLabel": "Near you: play {station}"
+      "dockPlayLabel": "Near you: play {station}",
+      "externalListen": "↗ Open in a new tab",
+      "externalNote": "Plays outside the player, no Milkdrop.",
+      "externalLabel": "opens in a new tab, outside the player"
     }
   }
 }
