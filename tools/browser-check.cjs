@@ -25,6 +25,8 @@ fs.mkdirSync(evidence, { recursive: true });
     const page = await context.newPage();
     page.on('pageerror', error => results.errors.push(error.message));
     const expectLayout = async (label) => {
+      // Right after a click the stylesheet may not be parsed yet: images measure at natural size.
+      await page.waitForLoadState('load');
       const geometry = await page.evaluate(() => ({ width: innerWidth, scroll: document.documentElement.scrollWidth }));
       assert.ok(geometry.scroll <= geometry.width + 1, label + ' overflows viewport: ' + JSON.stringify(geometry));
       results.checks.push(label + ': no horizontal page overflow');
@@ -57,7 +59,7 @@ fs.mkdirSync(evidence, { recursive: true });
     assert.equal(await page.locator('.radio-group:not([hidden])').count(),1);
     results.checks.push('PT/ES selection, persistence, filtered URLs and unchanged Webamp instance');
     await page.locator('#lang-switcher').click();
-    assert.equal(new URL(page.url()).searchParams.get('lang'),'en');
+    assert.equal(new URL(page.url()).pathname,'/en/');
     assert.equal(await page.locator('html').getAttribute('lang'),'en');
     await page.locator('[data-radio-language="es"]').click();
     assert.equal(new URL(page.url()).pathname,'/es/');

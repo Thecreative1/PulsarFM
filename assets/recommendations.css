@@ -87,10 +87,6 @@ figcaption { color: var(--text-dim); font-size: .78rem; margin-top: 12px; text-a
 .editorial-policy p { max-width: 78ch; color: var(--text-dim); }
 .editorial-policy p:last-child { margin-bottom: 0; }
 .breadcrumbs { display: flex; flex-wrap: wrap; gap: 10px; font-size: .85rem; padding-block: 30px; color: var(--text-dim); }
-.guide { max-width: 850px; margin-inline: auto; }
-.guide-header { padding: 12px 0 24px; }
-.guide-header h1 { max-width: 23ch; }
-.guide-header .lead { max-width: 65ch; }
 .article-meta { font-size: .8rem; color: var(--text-dim); }
 .guide-body, .guide-closing { max-width: 68ch; }
 .guide-body section { margin-bottom: 40px; }
@@ -113,7 +109,6 @@ figcaption { color: var(--text-dim); font-size: .78rem; margin-top: 12px; text-a
 .product-price small { display: block; color: var(--text-dim); font-size: .75rem; line-height: 1.6; margin: 4px 0 18px; }
 .affiliate-cta { display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 10px 16px; min-height: 44px; border: 1px solid var(--line-primary); border-radius: 8px; color: var(--line-primary); text-decoration: none; }
 .affiliate-cta:hover { background: var(--line-primary); color: var(--bg-base); }
-.related-guides { margin: 56px auto; max-width: 850px; }
 .related-guides > h2 { font-size: 1.2rem; color: var(--text-muted); }
 .related-guides .guide-link { grid-template-columns: minmax(0, 1fr) 24px; }
 .related-guides .guide-summary { display: none; }
@@ -181,12 +176,12 @@ body:has(.editorial-consent:not([hidden])) { padding-bottom: 110px; }
 .guide-comparison tbody th { color: var(--text-primary); white-space: nowrap; }
 .guide-comparison td { color: var(--text-dim); }
 .guide-comparison .article-meta { margin-top: 12px; }
-.faq-item { border-left: 2px solid var(--neon-purple); padding: 2px 0 2px 16px; margin-bottom: 22px; max-width: 68ch; }
+.faq-item { margin-bottom: 22px; max-width: 68ch; }
 .faq-item h3 { font-size: 1.05rem; margin: 0 0 8px; color: var(--text-primary); }
 .faq-item p { margin: 0; color: var(--text-dim); }
 .faq-item .faq-links { margin-top: 8px; font-size: .85rem; color: var(--text-muted); }
 /* Quick picks: calm panel near the top for readers who already know what they want. */
-.quick-picks { max-width: 850px; margin: 0 0 40px; padding: 18px 22px 6px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-panel); }
+.quick-picks { margin: 0 0 40px; padding: 18px 22px 6px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-panel); }
 .quick-picks > h2 { margin: 0 0 4px; font-size: 1.15rem; color: var(--line-primary); }
 .quick-picks > .article-meta { margin: 0 0 8px; }
 .quick-picks ol { list-style: none; margin: 0; padding: 0; }
@@ -199,7 +194,6 @@ body:has(.editorial-consent:not([hidden])) { padding-bottom: 110px; }
 @media (max-width: 760px) {
   .editorial-hero { grid-template-columns: 1fr; gap: 32px; }
   .editorial-hero figure { max-width: 460px; transform: none; }
-  .guide-header h1 { max-width: none; }
 }
 @media (max-width: 520px) {
   .editorial-header, .editorial-main, .editorial-footer { width: calc(100% - 32px); }
@@ -230,5 +224,144 @@ body:has(.editorial-consent:not([hidden])) { padding-bottom: 110px; }
 .editorial-header { flex-wrap: wrap; }
 .product-facts { padding-left: 20px; color: var(--text-muted); font-size: .9rem; }
 .product-source { font-size: .8rem; }
-.es-page .faq-item { border-left: 0; padding-left: 0; }
-.es-page .guide-header h1 { max-width: 30ch; }
+
+/* ── Guide pages: the stage. The first screen shows the object on the Tron floor, then the quick picks.
+   Neon stays on the frame; the reading column below stays calm. Rules in docs/DESIGN.md. ── */
+:root { --wrap: min(1180px, calc(100% - 48px)); --stage-blue: #1f8fff; --stage-pale: #9fd8ff; }
+.editorial-header, .editorial-main, .editorial-footer, .guide-nav { width: var(--wrap); }
+[data-page-kind="article"] .editorial-main { width: 100%; }
+.guide > :not(.guide-stage), .related-guides { width: var(--wrap); max-width: none; margin-inline: auto; }
+
+/* Category bar: quieter at rest, so the object and the title lead. Hover and current keep the radio's neon. */
+.guide-nav ul { gap: 6px 8px; padding: 12px 0 10px; }
+.guide-nav a { padding: 5px 12px; border: 1px solid rgba(0, 204, 255, .34); background: rgba(0, 204, 255, .07); color: var(--line-secondary); font-size: .78rem; font-weight: normal; }
+.guide-nav a:hover, .guide-nav a:focus-visible { border-color: var(--neon-pink); }
+.guide-nav a[aria-current="page"] { border-color: var(--neon-green); font-weight: bold; }
+
+.guide-stage { --horizon: 47%; position: relative; isolation: isolate; overflow: hidden; }
+/* Sky: a haze that lights up towards the horizon. */
+.guide-stage::before {
+  content: ''; position: absolute; inset: 0; z-index: -2;
+  background: linear-gradient(to bottom, transparent calc(var(--horizon) - 34%), rgba(31, 143, 255, .17) var(--horizon), rgba(31, 143, 255, .05) calc(var(--horizon) + 9%), transparent calc(var(--horizon) + 26%));
+}
+/* The lit horizon line. */
+.guide-stage::after {
+  content: ''; position: absolute; left: 0; right: 0; top: var(--horizon); height: 1px; z-index: -1;
+  background: linear-gradient(90deg, transparent, rgba(159, 216, 255, .2) 22%, rgba(159, 216, 255, .85) 68%, rgba(159, 216, 255, .25) 94%, transparent);
+  box-shadow: 0 0 18px rgba(31, 143, 255, .55);
+}
+/* Floor: clipped at the horizon, dimmer under the text so the title stays easy to read. */
+.stage-floor {
+  position: absolute; left: 0; right: 0; top: var(--horizon); bottom: 0; z-index: -1; overflow: hidden; perspective: 620px; perspective-origin: 62% 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 26%, #000 62%, transparent), linear-gradient(90deg, rgba(0, 0, 0, .2) 24%, #000 58%);
+  mask-image: linear-gradient(to bottom, transparent, #000 26%, #000 62%, transparent), linear-gradient(90deg, rgba(0, 0, 0, .2) 24%, #000 58%);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+.stage-floor::before {
+  content: ''; position: absolute; left: -140%; right: -140%; top: 0; height: 1500px; transform-origin: 50% 0;
+  background-image: linear-gradient(rgba(31, 143, 255, .46) 1px, transparent 1px), linear-gradient(90deg, rgba(31, 143, 255, .46) 1px, transparent 1px);
+  background-size: 38px 38px;
+  transform: rotateX(78deg) rotateZ(-22deg);
+  animation: stage-floor 6s linear infinite;
+  will-change: transform;
+}
+@keyframes stage-floor { to { transform: rotateX(78deg) rotateZ(-22deg) translateY(38px); } }
+
+.stage-inner { width: var(--wrap); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); align-items: center; gap: clamp(12px, 3vw, 44px); min-height: clamp(400px, 56vh, 600px); padding-block: 8px 88px; }
+.stage-copy .breadcrumbs { padding-block: 0 18px; font-size: .8rem; }
+/* The title is right below: the trail doesn't need to repeat it. */
+.stage-copy .breadcrumbs span[aria-current], .stage-copy .breadcrumbs span:has(+ span[aria-current]) { display: none; }
+.stage-copy h1 { font-size: clamp(2rem, 3.5vw, 3.05rem); line-height: 1.14; letter-spacing: -.03em; margin: 0 0 18px; max-width: 21ch; text-shadow: 0 0 14px rgba(0, 255, 204, .32), 0 0 34px rgba(31, 143, 255, .22); }
+.stage-copy .lead { font-size: clamp(1rem, 1.35vw, 1.1rem); line-height: 1.62; max-width: 52ch; margin-bottom: 14px; }
+.stage-copy .article-meta { margin: 0; }
+.stage-object { position: relative; margin: 0; }
+.stage-object img { width: 100%; max-height: min(58vh, 470px); object-fit: contain; filter: drop-shadow(0 0 22px rgba(31, 143, 255, .34)); animation: stage-float 8s ease-in-out infinite; }
+/* The object lights the floor under it. */
+.stage-object::after {
+  content: ''; position: absolute; left: 6%; right: 6%; bottom: -3%; height: 18%; z-index: -1;
+  background: radial-gradient(closest-side, rgba(31, 143, 255, .5), transparent); animation: stage-glow 8s ease-in-out infinite;
+}
+@keyframes stage-float { 50% { transform: translateY(-7px); } }
+@keyframes stage-glow { 50% { opacity: .68; } }
+
+/* Quick picks: one panel rising over the floor, inside the first screen. */
+.guide > .quick-picks { position: relative; z-index: 1; margin-top: -68px; margin-bottom: clamp(48px, 7vw, 84px); padding: 16px 0 0; border-color: rgba(31, 143, 255, .38); border-radius: 16px; background: #06181e; box-shadow: 0 22px 54px rgba(0, 0, 0, .5), 0 0 34px rgba(31, 143, 255, .12); overflow: hidden; }
+.quick-picks > h2 { display: inline; margin: 0 8px 0 22px; font-size: 1rem; }
+.quick-picks > .article-meta { display: inline; margin: 0; }
+.quick-picks ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 14px; overflow: hidden; }
+.quick-picks li { display: flex; flex-direction: column; gap: 6px; padding: 16px 22px 18px; border-top: 0; box-shadow: -1px 0 0 var(--border), 0 -1px 0 var(--border); }
+.quick-picks .pick-name { font-size: 1.05rem; }
+.quick-picks .pick-note { margin-top: 4px; }
+.quick-picks .affiliate-inline { margin-top: auto; padding-top: 8px; }
+
+/* Reading: text on the left, the object and the contents beside it, so the right side is never empty. */
+.guide-reading { display: grid; grid-template-columns: minmax(0, 72ch) minmax(280px, 1fr); gap: 0 clamp(32px, 5vw, 72px); align-items: start; }
+.guide-reading .guide-body { grid-column: 1; grid-row: 1; max-width: none; counter-reset: part; }
+.guide-body section { counter-increment: part; scroll-margin-top: 20px; margin-bottom: 52px; }
+.guide-body section > h2 { margin-top: 0; }
+.guide-body section > h2::before { content: counter(part, decimal-leading-zero); display: block; margin-bottom: 6px; color: var(--neon-pink); font-size: .8rem; letter-spacing: .1em; }
+.reading-rail { grid-column: 2; grid-row: 1; position: sticky; top: 20px; }
+.rail-art { position: relative; aspect-ratio: 4 / 3; border: 1px solid rgba(31, 143, 255, .34); border-radius: 16px; overflow: hidden; background: #0f1115; box-shadow: 0 0 30px rgba(31, 143, 255, .13); }
+.rail-art img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .7s cubic-bezier(.16, 1, .3, 1); }
+.rail-art img.is-active { opacity: 1; }
+.rail-contents { margin-top: 18px; font-size: .86rem; }
+.rail-contents summary { color: var(--text-muted); cursor: pointer; padding-block: 6px; }
+.rail-contents ol { list-style: none; margin: 6px 0 0; padding: 0; counter-reset: contents; }
+.rail-contents li { counter-increment: contents; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); padding-block: 6px; border-top: 1px solid var(--border); line-height: 1.4; }
+.rail-contents li::before { content: counter(contents, decimal-leading-zero); color: var(--neon-pink); font-size: .78rem; }
+.rail-contents a { color: var(--text-dim); text-decoration: none; }
+.rail-contents a:hover { color: var(--line-primary); }
+.rail-contents a[aria-current] { color: var(--line-primary); }
+@media (min-width: 1000px) { .rail-contents summary { pointer-events: none; list-style: none; } .rail-contents summary::-webkit-details-marker { display: none; } }
+
+/* Products: the object turns from card to card; alternating sides keep the list from reading as a shop grid. */
+.product-selection { margin-block: clamp(48px, 7vw, 84px) 0; }
+.guide .product-recommendation { grid-template-columns: minmax(0, .72fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; padding-block: clamp(28px, 4vw, 44px); }
+.guide .product-recommendation:nth-of-type(even) { grid-template-columns: minmax(0, 1fr) minmax(0, .72fr); }
+.guide .product-recommendation:nth-of-type(even) .product-image { order: 2; }
+.guide .product-image { border-color: rgba(31, 143, 255, .3); border-radius: 16px; background: #0f1115; box-shadow: 0 0 26px rgba(31, 143, 255, .1); transition: box-shadow .3s ease, border-color .3s ease; }
+.guide .product-recommendation:hover .product-image { border-color: rgba(31, 143, 255, .6); box-shadow: 0 0 34px rgba(31, 143, 255, .22); }
+.product-copy { max-width: 62ch; }
+
+/* Questions and closing: hairlines instead of side stripes, two columns on wide screens. */
+.guide-faq { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 8px clamp(32px, 5vw, 64px); }
+.guide-faq > h2 { grid-column: 1 / -1; }
+.guide .faq-item, .es-page .guide .faq-item { max-width: none; margin-bottom: 18px; padding: 16px 0 0; border-left: 0; border-top: 1px solid var(--border); }
+.guide-closing { max-width: none; }
+.guide-closing p, .guide > .affiliate-disclosure p { max-width: 78ch; }
+.guide > .affiliate-disclosure { margin-top: 28px; }
+.related-guides { margin-block: 48px; }
+.related-guides .guide-link { padding-inline: 8px; }
+
+@media (max-width: 999px) {
+  .guide-reading { grid-template-columns: minmax(0, 1fr); }
+  .guide-reading .guide-body, .reading-rail { grid-column: 1; grid-row: auto; }
+  .reading-rail { position: static; margin-bottom: 36px; }
+  .rail-art { display: none; }
+  .rail-contents { margin-top: 0; padding: 4px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-panel); }
+}
+@media (max-width: 860px) {
+  /* Phones and tablets: the object comes first, then the title. */
+  .guide-stage { --horizon: 112px; }
+  .stage-object img { max-height: none; }
+  .stage-inner { grid-template-columns: minmax(0, 1fr); gap: 4px; min-height: 0; padding-block: 4px 84px; }
+  .stage-object { order: -1; width: min(88%, 420px); margin-inline: auto; }
+  .stage-floor { bottom: auto; height: 190px; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 34%, #000 62%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 34%, #000 62%, transparent); -webkit-mask-composite: source-over; mask-composite: add; perspective-origin: 50% 0; }
+  .guide-stage::before { background: linear-gradient(to bottom, transparent 0, rgba(31, 143, 255, .17) var(--horizon), transparent calc(var(--horizon) + 110px)); }
+  .stage-copy h1 { max-width: none; }
+  .guide .product-recommendation, .guide .product-recommendation:nth-of-type(even) { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .guide .product-recommendation:nth-of-type(even) .product-image { order: 0; }
+}
+@media (max-width: 520px) {
+  :root { --wrap: calc(100% - 32px); }
+  .guide-nav { width: 100%; }
+  .guide-nav ul { padding-inline: 16px 40px; }
+  .quick-picks > h2 { display: block; margin: 0 16px 2px; }
+  .quick-picks > .article-meta { display: block; margin: 0 16px; }
+  .quick-picks li { padding: 14px 16px 16px; }
+  .guide .product-image { max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage-floor::before, .stage-object img, .stage-object::after { animation: none; }
+  .rail-art img, .guide .product-image { transition: none; }
+}

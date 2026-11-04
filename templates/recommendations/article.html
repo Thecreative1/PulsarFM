@@ -1,13 +1,21 @@
-    <nav class="breadcrumbs" aria-label="Percurso"><a href="/recomendacoes/">Recomendações</a><span aria-hidden="true">/</span><span>$category</span></nav>
     <article class="guide">
-      <header class="guide-header">
-        <p class="eyebrow">Guia de escuta · Pulsar FM</p>
-        <h1>$title</h1>
-        <p class="lead">$intro</p>
-        <p class="article-meta">Redação PulsarFM · Atualizado a <time datetime="$updated_at">$updated_label</time>$disclosure_note</p>
+      <header class="guide-stage">
+        <div class="stage-floor" aria-hidden="true"></div>
+        <div class="stage-inner">
+          <div class="stage-copy">
+            <nav class="breadcrumbs" aria-label="Percurso"><a href="/recomendacoes/">Recomendações</a><span aria-hidden="true">/</span><span>$category</span></nav>
+            <h1>$title</h1>
+            <p class="lead">$intro</p>
+            <p class="article-meta">Redação PulsarFM · Atualizado a <time datetime="$updated_at">$updated_label</time>$disclosure_note</p>
+          </div>
+          <figure class="stage-object"><img src="$stage_image" width="480" height="360" alt="$stage_alt" fetchpriority="high"></figure>
+        </div>
       </header>
       $quick_picks
-      <div class="guide-body">$sections</div>
+      <div class="guide-reading">
+        $rail
+        <div class="guide-body">$sections</div>
+      </div>
       $products
       $extras
       <section class="guide-closing"><h2>Antes de decidir</h2><p>$closing</p></section>

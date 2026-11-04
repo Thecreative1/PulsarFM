@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from gear_wire import Model, Scene, grid, lathe, plate, rbox, render, rx, ry, rz, tube  # noqa: E402
+from gear_wire import Model, Scene, grid, lathe, plate, rbox, render, render_stage, rx, ry, rz, tube  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 FRONT = rx(math.pi / 2)  # Lathe axis Y -> +Z, facing the viewer.
@@ -225,11 +225,12 @@ def portable_speaker():
 def earbud():
     """Stem earbud, head at the origin, stem down, tip towards +Z."""
     m = Model()
-    m.add(lathe([(0, -17, "s"), (11, -15), (17, -7), (18, 2), (15, 10), (8, 16), (0, 18, "s")], n=72, meridians=16, per=4))
-    m.add(tube(np.linspace([0, 2, 12], [0, 2, 25], 8), a=7.5, n=20, rings=2, long=4, up=(0, 1, 0)))
-    m.add(lathe([(6, 24, "s"), (11.5, 25.5), (12.5, 30), (9, 34.5), (0, 36, "s")], n=48, meridians=6, per=3, hot=True).xf(M=FRONT, t=(0, 2, 0)))
-    stem = np.array([[0, y, 1 + .0014 * y * y] for y in np.linspace(-12, -76, 32)])
-    m.add(tube(stem, a=6.8, b=5.8, n=20, rings=7, long=6, up=(0, 0, 1), scale=np.linspace(1, .88, 32)))
+    head = lathe([(0, -15, "s"), (10, -13.5), (15.5, -6), (16.5, 1), (14, 8), (8, 13), (0, 15, "s")], n=72, meridians=14, per=4)
+    m.add(head.xf(s=(1, 1, 1.32)))
+    m.add(tube(np.linspace([0, 1, 18], [0, 1, 26], 6), a=6.6, n=20, rings=2, long=4, up=(0, 1, 0)))
+    m.add(lathe([(5.5, 24, "s"), (9.5, 25.5), (10.5, 29), (8, 33), (0, 34.5, "s")], n=48, meridians=6, per=3, hot=True).xf(M=FRONT, t=(0, 1, 0)))
+    stem = np.array([[0, y, -7 + .0016 * (y + 8) ** 2] for y in np.linspace(-8, -60, 30)])
+    m.add(tube(stem, a=7.6, b=6.4, n=20, rings=6, long=6, up=(0, 0, 1), scale=np.linspace(1.04, .9, 30)))
     return m
 
 
@@ -425,9 +426,9 @@ def scene_presentes():
 def scene_auriculares():
     sc = Scene(yaw=-16, pitch=16, center=(0, 20, 0))
     sc.add(earbud_case().xf(s=(1.5, 1.5, 1.5)).xf(t=(0, -68, -10)))
-    k = 1.42
-    sc.add(earbud().xf(s=(k, k, k)).xf(M=rz(math.radians(12)) @ ry(math.radians(-56)), t=(-74, 66, 40)))
-    sc.add(earbud().xf(s=(k, k, k)).xf(M=rz(math.radians(-12)) @ ry(math.radians(86)), t=(74, 66, 40)))
+    k = 1.6
+    sc.add(earbud().xf(s=(k, k, k)).xf(M=rz(math.radians(10)) @ ry(math.radians(-62)), t=(-76, 58, 40)))
+    sc.add(earbud().xf(s=(k, k, k)).xf(M=rz(math.radians(-10)) @ ry(math.radians(80)), t=(76, 58, 40)))
     return sc
 
 
@@ -441,6 +442,9 @@ def scene_hero():
     sc.add(headphones().xf(s=(.62, .62, .62)).xf(M=ry(math.radians(-18)), t=(206, floor + 71, 172)))
     return sc
 
+
+VIEWS = ((17, 5), (-21, -4))  # Extra camera angles: change in yaw and pitch.
+VIEWS_FOR = {"acessorios": ((-10, 7), (-21, -4))}  # Seen more from the front, the coil reads as a wavy line.
 
 # name: (scene, title)
 ART = {
@@ -469,9 +473,16 @@ def main():
         else:
             scene, title = ART[name]
             out = ROOT / "img" / "gear" / f"{name}.svg"
-        svg = render(scene(), title)
-        out.write_text(svg, encoding="utf-8", newline="\n")
-        print(f"{name}: {len(svg.encode()) / 1024:.1f} KB, {len(gzip.compress(svg.encode(), 9)) / 1024:.1f} KB gzip")
+        files = {out: render(scene(), title)}
+        if name != "gear-editorial":
+            # Product cards cycle through these views; the stage on top of each guide has no background.
+            for number, (dyaw, dpitch) in enumerate(VIEWS_FOR.get(name, VIEWS), 2):
+                files[out.with_name(f"{name}-{number}.svg")] = render(scene().turn(dyaw, dpitch), title)
+            (out.parent / "stage").mkdir(exist_ok=True)
+            files[out.parent / "stage" / out.name] = render_stage(scene(), title)
+        for path, svg in files.items():
+            path.write_text(svg, encoding="utf-8", newline="\n")
+            print(f"{path.name}: {len(svg.encode()) / 1024:.1f} KB, {len(gzip.compress(svg.encode(), 9)) / 1024:.1f} KB gzip")
 
 
 if __name__ == "__main__":

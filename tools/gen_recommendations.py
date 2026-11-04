@@ -240,11 +240,31 @@ def product_image(catalog, product):
     return DEFAULT_IMAGE, DEFAULT_IMAGE_ALT
 
 
-def render_product(catalog, product, position, today=None, badge=""):
+def gear_view(src, index):
+    """The same object from another angle: cards in a guide turn it, every third one repeats."""
+    match = re.fullmatch(r"(/img/gear/[a-z0-9-]+)\.svg", src)
+    return f"{match[1]}-{index % 3 + 1}.svg" if match and index % 3 else src
+
+
+def stage_image(src):
+    """The object without a background, for the top of a guide."""
+    return src.replace("/img/gear/", "/img/gear/stage/")
+
+
+def reading_rail(heading, parts, illustration):
+    """Beside the text: the object, turning as the reader advances, and the contents of the guide."""
+    views = "".join(f'<img src="{esc(gear_view(illustration, i))}" width="480" height="360" alt="" loading="lazy"'
+                    + (' class="is-active"' if i == 0 else "") + '>' for i in range(3))
+    links = "".join(f'<li><a href="#{esc(anchor)}">{esc(label)}</a></li>' for anchor, label in parts)
+    return (f'<aside class="reading-rail" aria-label="{esc(heading)}"><div class="rail-art" aria-hidden="true">{views}</div>'
+            f'<details class="rail-contents" open><summary>{esc(heading)}</summary><ol>{links}</ol></details></aside>')
+
+
+def render_product(catalog, product, position, today=None, badge="", view=0):
     badge_html = f'<p class="product-badge">{esc(badge)}</p>' if badge else ""
     image, image_alt = product_image(catalog, product)
     return template("product.html", id=esc(product["id"]), badge=badge_html,
-                    image=esc(image), image_alt=esc(image_alt),
+                    image=esc(gear_view(image, view)), image_alt=esc(image_alt),
                     name=esc(product["name"]),
                     merchant=esc(catalog["merchants"][product["merchant"]]["name"]),
                     description=esc(product["description"]), price=render_price(product.get("price"), today),
@@ -411,7 +431,7 @@ def render_article(article, articles, catalog, products):
     linked = list(selected)
     has_affiliates = any(is_affiliate(product) for product in selected)
     for index, section in enumerate(article["sections"], 1):
-        parts = [f'<section><h2>{esc(section["heading"])}</h2>']
+        parts = [f'<section id="parte-{index}"><h2>{esc(section["heading"])}</h2>']
         parts.extend(f'<p>{esc(text)}</p>' for text in section.get("paragraphs", []))
         if section.get("checklist"):
             parts.append('<ul class="guide-checklist">' + "".join(
@@ -433,7 +453,7 @@ def render_article(article, articles, catalog, products):
             raise ValueError("Badge for a product that is not in this article: " + product_id)
     if selected:
         cards = "\n".join(render_product(catalog, product, f"recommendation-{i}",
-                                         badge=badges.get(product["id"], ""))
+                                         badge=badges.get(product["id"], ""), view=i - 1)
                           for i, product in enumerate(selected, 1))
         product_html = ('<section class="product-selection" aria-labelledby="selecao">'
                         '<h2 id="selecao">Produtos para comparar</h2>' +
@@ -456,7 +476,18 @@ def render_article(article, articles, catalog, products):
     for product_id in (article.get("comparison") or {}).get("rowProducts") or []:
         if product_id:
             linked.append(products[product_id])
+    contents = [(f"parte-{i}", section["heading"]) for i, section in enumerate(article["sections"], 1)]
+    if selected:
+        contents.append(("selecao", "Produtos para comparar"))
+    if comparison:
+        contents.append(("comparacao", article["comparison"].get("heading", "Comparação rápida")))
+    if article.get("faq"):
+        contents.append(("faq", "Perguntas frequentes"))
+    illustration = article["illustration"]
+    stage_alt = next((item["alt"] for item in catalog.get("categoryImages", {}).values() if item["src"] == illustration), "")
     content = template("article.html", category=esc(article["category"]), title=esc(article["title"]),
+                       stage_image=esc(stage_image(illustration)), stage_alt=esc(stage_alt),
+                       rail=reading_rail("Neste guia", contents, illustration),
                        intro=esc(article["intro"]), updated_at=updated.isoformat(),
                        updated_label=updated.strftime("%d/%m/%Y"),
                        # Short note up top (before the first store link), full disclosure at the end.

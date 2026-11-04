@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
 from urllib.parse import urlsplit
-from gen_recommendations import esc, json_ld, page as pt_page, read_json, SITE, SLUG, ASIN, https_url
+from gen_recommendations import esc, gear_view, json_ld, page as pt_page, read_json, reading_rail, SITE, SLUG, ASIN, stage_image, https_url
 from market_config import market_config
 from site_i18n import alternates, language_switch
 
@@ -193,40 +193,47 @@ def validate(editorial, catalog):
 def render_article(a, products, originals, categories, articles, settings):
     path = BASE + a["slug"] + "/"
     cat = categories[a["category"]]
-    content = crumbs([("Pulsar FM", "/es/"), ("Recomendaciones", BASE), (cat["name"], category_path(cat)), (a["title"], path)])
     note = "Publicidad: contiene enlaces de afiliado" if settings.get("trackingId") else "Contiene enlaces comerciales directos"
-    content += (f'<article class="guide"><header class="guide-header"><p class="eyebrow">{esc(cat["name"])}</p><h1>{esc(a["title"])}</h1>'
-                f'<p class="article-meta">Actualizado el <time datetime="{a["updatedAt"]}">{date.fromisoformat(a["updatedAt"]).strftime("%d/%m/%Y")}</time>'
-                f' · <a href="#divulgacion">{note}</a></p><p class="lead">{esc(a["intro"])}</p></header>')
+    illustration = a.get("illustration", cat["illustration"])
+    content = ('<article class="guide"><header class="guide-stage"><div class="stage-floor" aria-hidden="true"></div><div class="stage-inner"><div class="stage-copy">'
+               + crumbs([("Pulsar FM", "/es/"), ("Recomendaciones", BASE), (cat["name"], category_path(cat)), (a["title"], path)]) +
+               f'<h1>{esc(a["title"])}</h1><p class="lead">{esc(a["intro"])}</p>'
+               f'<p class="article-meta">Actualizado el <time datetime="{a["updatedAt"]}">{date.fromisoformat(a["updatedAt"]).strftime("%d/%m/%Y")}</time>'
+               f' · <a href="#divulgacion">{note}</a></p></div>'
+               f'<figure class="stage-object"><img src="{esc(stage_image(illustration))}" width="480" height="360" alt="Ilustración en wireframe azul de {esc(cat["name"].lower())}" fetchpriority="high"></figure></div></header>')
     content += '<section class="quick-picks" aria-labelledby="eleccion"><h2 id="eleccion">Elección rápida por uso</h2><ol>'
     for i, pick in enumerate(a["quickPicks"], 1):
         p = products[pick["productId"]]
         content += (f'<li><span class="pick-label">{esc(pick["label"])}</span><span class="pick-copy"><a class="pick-name" href="#product-{p["id"]}">{esc(p.get("localizedName", p["name"]))}</a>'
                     f'<span class="pick-note">{esc(pick["note"])}</span></span>' + product_link(p, originals[p["id"]], a["slug"], f"quick-{i}", inline=True) + '</li>')
-    content += '</ol></section><div class="guide-body">'
-    for section in a["sections"]:
-        content += '<section><h2>' + esc(section["heading"]) + '</h2>' + ''.join('<p>' + esc(p) + '</p>' for p in section.get("paragraphs", []))
+    contents = [(f"parte-{i}", section["heading"]) for i, section in enumerate(a["sections"], 1)]
+    if a.get("sources"):
+        contents.append((f"parte-{len(a['sections']) + 1}", "Fuentes de esta guía"))
+    contents += [("comparacion", "Comparación para decidir"), ("productos", "Productos para comparar"), ("preguntas", "Preguntas frecuentes")]
+    content += '</ol></section><div class="guide-reading">' + reading_rail("En esta guía", contents, illustration) + '<div class="guide-body">'
+    for number, section in enumerate(a["sections"], 1):
+        content += f'<section id="parte-{number}"><h2>' + esc(section["heading"]) + '</h2>' + ''.join('<p>' + esc(p) + '</p>' for p in section.get("paragraphs", []))
         if section.get("checklist"):
             content += '<ul class="guide-checklist">' + ''.join('<li>' + esc(s) + '</li>' for s in section["checklist"]) + '</ul>'
         content += '</section>'
     if a.get("sources"):
-        content += '<section><h2>Fuentes de esta guía</h2><p>' + ' · '.join(f'<a href="{esc(s["url"])}" target="_blank" rel="noopener">{esc(s["label"])}</a>' for s in a["sources"]) + '</p></section>'
-    content += '</div><section class="guide-comparison"><h2>Comparación para decidir</h2><div class="table-scroll" tabindex="0" role="region" aria-label="Comparación de productos"><table><caption class="sr-only">Funciones y límites documentados</caption><thead><tr><th scope="col">Modelo</th><th scope="col">Para quién</th><th scope="col">A favor</th><th scope="col">Qué confirmar</th></tr></thead><tbody>'
+        content += f'<section id="parte-{len(a["sections"]) + 1}"><h2>Fuentes de esta guía</h2><p>' + ' · '.join(f'<a href="{esc(s["url"])}" target="_blank" rel="noopener">{esc(s["label"])}</a>' for s in a["sources"]) + '</p></section>'
+    content += '</div></div><section class="guide-comparison" id="comparacion"><h2>Comparación para decidir</h2><div class="table-scroll" tabindex="0" role="region" aria-label="Comparación de productos"><table><caption class="sr-only">Funciones y límites documentados</caption><thead><tr><th scope="col">Modelo</th><th scope="col">Para quién</th><th scope="col">A favor</th><th scope="col">Qué confirmar</th></tr></thead><tbody>'
     for i, pid in enumerate(a["productIds"], 1):
         p = products[pid]
         content += (f'<tr><th scope="row">{esc(p.get("localizedName", p["name"]))}<span class="table-cta">' + product_link(p, originals[pid], a["slug"], f"table-{i}", inline=True) + '</span></th>'
                     f'<td>{esc(p["profile"])}</td><td>{esc(p["pros"][0])}</td><td>{esc(p["cons"][0])}</td></tr>')
-    content += '</tbody></table></div></section><section class="product-selection"><h2>Productos para comparar</h2><p class="article-meta">No mostramos precios ni disponibilidad: confirma el modelo, el vendedor y las condiciones en Amazon.es. Las imágenes son ilustraciones de categoría, no fotografías de producto.</p>'
+    content += '</tbody></table></div></section><section class="product-selection" id="productos"><h2>Productos para comparar</h2><p class="article-meta">No mostramos precios ni disponibilidad: confirma el modelo, el vendedor y las condiciones en Amazon.es. Las imágenes son ilustraciones de categoría, no fotografías de producto.</p>'
     for i, pid in enumerate(a["productIds"], 1):
         p = products[pid]
-        image = p.get("illustration", categories[p["category"]]["illustration"])
+        image = gear_view(p.get("illustration", categories[p["category"]]["illustration"]), i - 1)
         content += (f'<article class="product-recommendation" id="product-{pid}"><div class="product-image"><img src="{image}" width="480" height="360" loading="lazy" data-product-image alt="Ilustración en wireframe azul de equipo de audio"></div><div class="product-copy">'
                     f'<p class="product-merchant">Amazon.es · Publicidad</p><p class="product-badge">{esc(a.get("badges", {}).get(pid, p["profile"]))}</p><h3>{esc(p.get("localizedName", p["name"]))}</h3><p>{esc(p["description"])}</p><h4>A favor</h4><ul class="product-facts">' + ''.join('<li>' + esc(item) + '</li>' for item in p["pros"]) + '</ul><h4>Limitaciones</h4><ul class="product-facts">' + ''.join('<li>' + esc(item) + '</li>' for item in p["cons"]) + '</ul>'
                     '<p class="product-source">' + ' · '.join(
                         source_link(url, label, settings)
                         for url, label in zip(p.get("sourceUrls") or [p["sourceUrl"]], ["Ficha del catálogo" if p.get("sourceKind") == "catalog" else "Documentación del fabricante", "Más documentación"])) +
                     f' · {"Referencia registrada" if p.get("sourceKind") == "catalog" else "Consultada"} el {date.fromisoformat(p["specsCheckedAt"]).strftime("%d/%m/%Y")}</p>' + (f'<p class="article-meta">{esc(p["sourceNote"])}</p>' if p.get("sourceNote") else "") + product_link(p, originals[pid], a["slug"], f"recommendation-{i}") + '</div></article>')
-    content += '</section><section class="guide-faq"><h2>Preguntas frecuentes</h2>' + ''.join(f'<div class="faq-item"><h3>{esc(item["q"])}</h3><p>{esc(item["a"])}</p></div>' for item in a["faq"]) + '</section>'
+    content += '</section><section class="guide-faq" id="preguntas"><h2>Preguntas frecuentes</h2>' + ''.join(f'<div class="faq-item"><h3>{esc(item["q"])}</h3><p>{esc(item["a"])}</p></div>' for item in a["faq"]) + '</section>'
     content += f'<div class="guide-closing"><p>{esc(a["closing"])}</p></div>' + disclosure(settings.get("trackingId")) + '</article>'
     content += '<section class="related-guides"><h2>Más guías para tu próxima sesión</h2>' + ''.join(guide_link(articles[slug], categories[articles[slug]["category"]]) for slug in a["related"]) + '</section>'
     organization = {"@type": "Organization", "name": "PulsarFM", "url": SITE + "/"}

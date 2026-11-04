@@ -43,7 +43,7 @@ radios-*/index.html   — 8 SEO genre landing pages, PT (GENERATED — do not ha
 en/*-radio/index.html — the same 8 pages in English (GENERATED, same generator)
 tools/gen_genre_pages.py — generator for the genre pages (run: python tools/gen_genre_pages.py)
 data/winamp.json      — copy for the Winamp/Milkdrop landing pages (/winamp-online/, /en/ and /es/ versions, built by gen_genre_pages.py)
-tools/gen_gear_art.py — generates the wireframe art in img/gear/ and img/gear-editorial.svg (renderer: tools/gear_wire.py;
+tools/gen_gear_art.py — generates the wireframe art in img/gear/ (3 views each, plus stage/) and img/gear-editorial.svg (renderer: tools/gear_wire.py;
                         needs numpy and opencv-python). Never hand-edit those SVGs
 tools/indexnow.py     — pings Bing/IndexNow with changed pages; run after a push is live
                         (default: pages changed in the last commit; --all, --since <rev>)
@@ -273,8 +273,10 @@ not only sold second-hand ("Segunda mano"). The Amazon Associates statement
 ("Como Afiliado da Amazon…") must stay in the disclosure, hub and privacy page.
 Tests: `python -m pytest -q tests` + `node --test tests/affiliate-analytics.test.cjs`.
 Design rule for these pages: neon on the frame, calm on the text — see
-`docs/DESIGN.md` before adding any glow. CSS-only changes need no regeneration,
-but `/assets/recommendations.css` is cached hard: cache-bust when testing.
+`docs/DESIGN.md` before adding any glow. Guides open on a stage (object on the Tron
+floor plus quick picks); see "Guide pages: the stage" there. CSS-only changes need no
+regeneration, but `/assets/recommendations.css` is cached hard: bump its `?v=` in
+`templates/recommendations/page.html` when you change it, then rebuild.
 
 
 Spanish editorial navigation mirrors all 13 Portuguese guides in order, selection, illustrations and quick picks; the two existing specialist Spanish guides remain supplementary. The 73 localized products reuse catalog ASINs; never change the original listing verification dates when merely translating. Preserve all existing Spanish URLs. Build-time parity validation in gen_spain.py must stay enabled. Current sitemap: 75 pages including 40 Spanish.

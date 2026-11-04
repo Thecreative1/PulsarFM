@@ -1,6 +1,6 @@
 {
   "base": "https://pulsarfm.eu",
-  "startedAt": "2026-10-12T19:09:08.072Z",
+  "startedAt": "2026-11-04T14:32:46.053Z",
   "cases": [
     {
       "name": "ES-EN-ES-reload-history-genre-guides",
@@ -92,6 +92,18 @@
       "requests": 0
     },
     {
+      "name": "English-URL-wins-stored-PT",
+      "width": 1440,
+      "passed": true,
+      "requests": 0
+    },
+    {
+      "name": "English-URL-explicit-PT",
+      "width": 1440,
+      "passed": true,
+      "requests": 0
+    },
+    {
       "name": "stored-ES-wins-root",
       "width": 1440,
       "passed": true,
@@ -108,6 +120,12 @@
       "width": 1440,
       "passed": true,
       "requests": 0
+    },
+    {
+      "name": "legacy-passive-ES-is-dropped",
+      "width": 1440,
+      "passed": true,
+      "requests": 1
     },
     {
       "name": "invalid-preference-detects-country",
@@ -217,6 +235,18 @@
       "requests": 0
     },
     {
+      "name": "English-URL-wins-stored-PT",
+      "width": 390,
+      "passed": true,
+      "requests": 0
+    },
+    {
+      "name": "English-URL-explicit-PT",
+      "width": 390,
+      "passed": true,
+      "requests": 0
+    },
+    {
       "name": "stored-ES-wins-root",
       "width": 390,
       "passed": true,
@@ -233,6 +263,12 @@
       "width": 390,
       "passed": true,
       "requests": 0
+    },
+    {
+      "name": "legacy-passive-ES-is-dropped",
+      "width": 390,
+      "passed": true,
+      "requests": 1
     },
     {
       "name": "invalid-preference-detects-country",
@@ -261,5 +297,5 @@
     "countryCodeValid": true
   },
   "success": true,
-  "finishedAt": "2026-10-12T19:10:04.120Z"
+  "finishedAt": "2026-11-04T14:33:46.490Z"
 }

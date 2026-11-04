@@ -39,6 +39,8 @@ async function batch(items,kind) {
   const page=await context.newPage();
   page.on('pageerror',error=>results.errors.push(error.message));
   async function checkLayout(label) {
+    // Right after a click the stylesheet may not be parsed yet: images measure at natural size.
+    await page.waitForLoadState('load');
     const dimensions=await page.evaluate(()=>({viewport:innerWidth,width:document.documentElement.scrollWidth}));
     assert.ok(dimensions.width<=dimensions.viewport+1,label+' overflows viewport');
     results.checks.push(label+': layout fits viewport');

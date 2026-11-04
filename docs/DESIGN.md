@@ -29,9 +29,17 @@ Keep calm: article body text, checklists, product cards, the comparison table an
 
 **Exception agreed with the owner (06/10/2026): product illustrations pulse.** Amazon photos can't be used (Associates terms), so each card shows its category illustration from `img/gear/` (auscultadores, colunas, soundbars, gira-discos, home-studio, acessorios — mapped in `categoryImages` in `data/affiliates.json`). They follow the hub illustration's rules: 480×360, same palette and background, a subtle opacity pulse inside the SVG, and `prefers-reduced-motion` turns it off. The card frame, text and CTA stay static.
 
-**Category bar** (`.guide-nav`, under the header on every `/recomendacoes/` page, added 06/10/2026 at the owner's request): the six guides as neon pills (emoji `navIcon` + short `navLabel`), styled exactly like the genre filter buttons on the radio home page: solid cyan, pink glow on hover, neon green with glow for the current guide (it is frame, not reading surface). On desktop the pills wrap onto more rows (like the radio's genre filter) so no guide is ever hidden; below 900px they stay on one row that scrolls sideways with a fade on the right, and `affiliate-analytics.js` centres the current guide on load. No hamburger menu.
+**Category bar** (`.guide-nav`, under the header on every `/recomendacoes/` page, added 06/10/2026 at the owner's request): the guides as neon pills (emoji `navIcon` + short `navLabel`). Outlined and quiet at rest since 04/11/2026, so the object and the title lead; pink glow on hover and neon green with glow for the current guide, like the genre filter on the radio home page (it is frame, not reading surface). On desktop the pills wrap onto more rows (like the radio's genre filter) so no guide is ever hidden; below 900px they stay on one row that scrolls sideways with a fade on the right, and `affiliate-analytics.js` centres the current guide on load. No hamburger menu.
 
-**Quick picks** (`.quick-picks`, after the disclosure): a calm panel (`--bg-panel`, thin border, no glow) with a pink uppercase label, the product name linking to its card and an inline Amazon link. Comparison tables put the store link under the model name in the first column, so it stays visible when the table scrolls sideways.
+**Guide pages: the stage** (04/11/2026, after the owner saw a first screen with empty space and text only). The first thing a visitor sees is the guide's object on the Tron floor, not a wall of text:
+
+- **First screen:** breadcrumb, title, intro and the affiliate note on the left, the object on the right (`img/gear/stage/<name>.svg`, transparent), a full-width CSS floor that moves slowly, and the quick picks rising over it. The affiliate note must stay above the first store link. Below 860px the object comes first.
+- **Reading:** text capped at 72ch on the left. On the right a sticky rail with the object and the contents list: as the reader advances, the object turns between its three views (`assets/guide-page.js`). Below 1000px the art hides and the contents become a closed `details`.
+- **Order:** the text still comes before the product cards. These are guides, not a shop; the quick picks serve whoever already knows what they want.
+- **Products:** cards alternate sides and cycle through the object's three views (`gear_view`), so a list of seven doesn't repeat one drawing.
+- **Motion:** only the floor, a slow float and a glow under the object, all transform/opacity and off under `prefers-reduced-motion`. Nothing moves in the reading column.
+
+**Quick picks** (`.quick-picks`, inside the first screen): one panel with thin dividers, a pink uppercase label, the product name linking to its card and an inline Amazon link. Comparison tables put the store link under the model name in the first column, so it stays visible when the table scrolls sideways.
 
 ## Creating a new illustration
 
@@ -41,6 +49,7 @@ Every guide and product category has its own illustration in `img/gear/`: a 3D w
 - **Tron floor.** Every file gets the same background from `tron_floor` in the renderer: a perspective grid fading into a lit horizon, with a soft glow under the object. The grid turns with the object's `yaw` so it runs along the object's edges (`floor_yaw=0` would point it straight at the horizon). It stays dimmer than the object's mesh.
 - **One subject, generic.** The object fits inside x 64–416 and y 36–306 by itself (`Scene.fit`). Draw the kind of product, never a copy of a real model. Mark only one or two details as `hot` (record label, speaker cone, meter, ribbon): those get the solid blue and the pulse.
 - **Keep the mesh light.** About 30 KB per file at most, which is around 9 KB gzip. Fewer `meridians`, `rings` and grid lines is the way down, and it also helps at small sizes.
+- **Generated together:** each name produces the base file, `-2` and `-3` (other camera angles, `VIEWS`) and `stage/<name>.svg` (no background). Check all of them: an object can look wrong from one angle only.
 - **Motion:** only the opacity pulse on `hot` details, set by the renderer, and it stops under `prefers-reduced-motion`.
 - **Accessibility:** the `<title>` describes the object ("… em wireframe azul"). In product cards the `alt` comes from `categoryImages`; in the hub list the image is decorative (`alt=""`).
 - **Check it alone** in the browser at full size and at 150px (hub thumbnail size) before wiring it up. If the object isn't recognisable at a glance, redraw — early drafts here produced a speaker that read as a robot face and RCA plugs that read as scissors.
