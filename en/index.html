@@ -32,9 +32,11 @@
   <link rel="alternate" hreflang="es-ES" href="https://pulsarfm.eu/es/">
   <link rel="alternate" hreflang="en" href="https://pulsarfm.eu/en/">
   <link rel="alternate" hreflang="x-default" href="https://pulsarfm.eu/">
-  <script src="/assets/radio-locales.js?v=20261104-en-home"></script>
+  <script src="/assets/radio-locales.js?v=20261104-en-local"></script>
   <script src="/assets/radio-i18n.js?v=20261104-en-home"></script>
   <script src="/assets/radio-region.js?v=20261028-lang"></script>
+  <link rel="stylesheet" href="/assets/radio-local.css?v=20261104">
+  <script src="/assets/radio-local.js?v=20261104" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="favicon.ico" type="image/x-icon">
   <link rel="manifest" href="manifest.webmanifest">
@@ -1488,6 +1490,8 @@
 
     <div class="filter-bar" id="filter-buttons"></div>
 
+    <section class="local-panel" id="local-panel" hidden></section>
+
 <div id="radio-groups" class="genre-columns">
   <section class="radio-group" data-genre="rock">
     <div class="group-heading"><h2>🎸 Rock / Alternative</h2></div>
@@ -1755,6 +1759,27 @@
         shareCopied:    "✓ COPIADO",
         favLabel:      "Adicionar aos favoritos",
         favsEmpty:     "☆ Ainda não tens favoritos.<br>Carrega na estrela de uma rádio para a guardares aqui.",
+        local: {
+          title: "Perto de ti",
+          intro: "As rádios da tua zona, no mesmo leitor e com o mesmo Milkdrop. O feixe mostra onde estão: carrega num ponto e toca.",
+          locate: "📍 Usar a minha localização",
+          locating: "À procura de sinal…",
+          nearest: "▶ Tocar a mais próxima",
+          pick: "Escolhe a tua zona",
+          change: "Mudar de zona",
+          from: "A partir de: {zone}",
+          here: "a tua localização",
+          you: "TU",
+          km: "{km} km",
+          denied: "Sem acesso à localização, mas não faz mal: escolhe a tua zona.",
+          unavailable: "Não conseguimos saber onde estás. Escolhe a tua zona.",
+          far: "Por agora só temos rádios de Portugal. Escolhe uma zona para as ouvires.",
+          error: "Não foi possível carregar as rádios locais. Tenta outra vez daqui a pouco.",
+          privacy: "A localização fica neste aparelho: serve só para medir distâncias e não é enviada a ninguém.",
+          more: "Ver mais rádios",
+          radarLabel: "Radar com as rádios mais próximas",
+          dockLabel: "📍 Rádio local"
+        },
         resumeLabel:   "▶ Continuar a ouvir",
         dockNowPlaying: "A tocar",
         dockIdle:       "Escolhe uma estação ↓",
@@ -1765,6 +1790,7 @@
         filters: [
           { genre: "all",       label: "🎧 Todos" },
           { genre: "favs",      label: "⭐ Favoritos" },
+          { genre: "local",     label: "📍 Perto de ti" },
           { genre: "rock",      label: "🎸 Rock" },
           { genre: "jazz",      label: "🎷 Jazz" },
           { genre: "chill",     label: "🌿 Chill" },
@@ -1928,13 +1954,13 @@
       if (favorites.has(url)) favorites.delete(url);
       else favorites.add(url);
       preferenceStorage.setItem("pulsarfm-favs", JSON.stringify([...favorites]));
-      const btn = document.querySelector(`.fav-btn[data-fav-url="${CSS.escape(url)}"]`);
-      if (btn) {
+      document.querySelectorAll(`.fav-btn[data-fav-url="${CSS.escape(url)}"]`).forEach(btn => {
         const faved = favorites.has(url);
         btn.classList.toggle("faved", faved);
         btn.textContent = faved ? "★" : "☆";
         btn.setAttribute("aria-pressed", String(faved));
-      }
+      });
+      if (window.PulsarLocal) window.PulsarLocal.addFavoritesGroup();
       if (activeGenre === "favs") updateFilterState();
     }
 
@@ -1960,6 +1986,7 @@
         group.append(heading, list);
         radioGroups.appendChild(group);
       });
+      if (window.PulsarLocal) window.PulsarLocal.addFavoritesGroup();
     }
 
 function updatePlayerButtons() {
@@ -2055,16 +2082,22 @@ function updatePlayerButtons() {
       if (typeof refreshResumeChip === "function" && !document.getElementById("resume-chip").hidden) {
         document.getElementById("resume-chip").textContent = t.resumeLabel + ": " + (lastPlayed ? lastPlayed.name : "");
       }
+      if (activeGenre === "local" && !t.local) activeGenre = "all";
       renderFilters();
       renderStations();
       updateFilterState();
       updatePlayerButtons();
       setPlayingCard(playingUrl);
       renderSeoBlocks();
+      if (window.PulsarLocal) window.PulsarLocal.refresh();
     }
 
     function updateFilterState() {
       const favsMode = activeGenre === "favs";
+      const localMode = activeGenre === "local";
+      const localPanel = document.getElementById("local-panel");
+      const localOpened = localMode && localPanel.hidden;
+      localPanel.hidden = !localMode;
       radioGroups.classList.toggle("single-genre", activeGenre !== "all");
       document.querySelectorAll(".radio-card").forEach(card => {
         const btn = card.querySelector(".play-button");
@@ -2074,7 +2107,8 @@ function updatePlayerButtons() {
         if (favsMode) {
           group.hidden = ![...group.querySelectorAll(".play-button")].some(b => favorites.has(b.dataset.url));
         } else {
-          group.hidden = activeGenre !== "all" && group.dataset.genre !== activeGenre;
+          // Stars on local stations get their own group, shown only among the favorites.
+          group.hidden = group.dataset.genre === "local-favs" || (activeGenre !== "all" && group.dataset.genre !== activeGenre);
         }
       });
       document.getElementById("favs-empty").hidden = !(favsMode && favorites.size === 0);
@@ -2083,10 +2117,11 @@ function updatePlayerButtons() {
         btn.classList.toggle("active", isActive);
         btn.setAttribute("aria-pressed", String(isActive));
       });
+      if (localOpened && window.PulsarLocal) window.PulsarLocal.open();
     }
 
     function filterRadios(genre) {
-      const valid = genre === "all" || genre === "favs" ||
+      const valid = genre === "all" || genre === "favs" || (genre === "local" && !!translations[currentLang].local) ||
         Object.prototype.hasOwnProperty.call(translations[currentLang].genreNames, genre);
       activeGenre = valid ? genre : "all";
       updateFilterState();
@@ -2109,6 +2144,7 @@ function updatePlayerButtons() {
         const btn = card.querySelector(".play-button");
         card.classList.toggle("playing", btn && btn.dataset.url === url);
       });
+      if (window.PulsarLocal) window.PulsarLocal.markPlaying();
       updateDockNowPlaying();
     }
 
@@ -2116,11 +2152,12 @@ function updatePlayerButtons() {
     function updateDockNowPlaying() {
       const t = translations[currentLang];
       const found = playingUrl && Object.entries(radios).flatMap(([genre, stations]) =>
-        stations.filter(([, u]) => u === playingUrl).map(([name]) => ({ name, genre })))[0];
+        stations.filter(([, u]) => u === playingUrl).map(([name]) => ({ name, genre })))[0]
+        || (playingUrl && lastPlayed && lastPlayed.url === playingUrl ? { name: lastPlayed.name, genre: null } : null);
       document.body.classList.toggle("is-playing", !!found);
       document.getElementById("dock-np-label").textContent = t.dockNowPlaying;
       document.getElementById("dock-station").textContent  = found ? found.name : t.dockIdle;
-      document.getElementById("dock-genre").textContent    = found ? t.genreNames[found.genre] : "";
+      document.getElementById("dock-genre").textContent    = found ? (found.genre ? t.genreNames[found.genre] : (t.local ? t.local.dockLabel : "")) : "";
       document.getElementById("dock-clock-label").textContent = t.dockClock;
       document.getElementById("dock-tagline").textContent     = t.dockTagline;
       mdIdle.querySelector(".md-idle-title").textContent = t.mdIdleTitle;
@@ -2157,8 +2194,8 @@ function updatePlayerButtons() {
     function playStation(url, name) {
       if (!playerReady || !webampInstance) return;
       webampInstance.setTracksToPlay([{ url, metaData: { artist: name, title: translations[currentLang].liveLabel } }]);
-      setPlayingCard(url);
       lastPlayed = { url, name };
+      setPlayingCard(url);
       preferenceStorage.setItem("pulsarfm-last", JSON.stringify(lastPlayed));
       document.getElementById("resume-chip").hidden = true;
     }
@@ -2181,8 +2218,11 @@ function updatePlayerButtons() {
       if (!button) return;
       filterRadios(button.dataset.genre);
       button.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
-      if (window.innerWidth < 820) {
-        setTimeout(() => radioGroups.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
+      // The radar is the point of this view, so it always comes into sight.
+      const isLocal = button.dataset.genre === "local";
+      if (isLocal || window.innerWidth < 820) {
+        const target = isLocal ? document.getElementById("local-panel") : radioGroups;
+        setTimeout(() => target.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
       }
     });
 
@@ -2282,9 +2322,9 @@ function updatePlayerButtons() {
 
     // ── Genre deep links (?genre=rock, ?genre=favs or #rock) ──
     const urlGenre = new URLSearchParams(location.search).get("genre") || location.hash.slice(1);
-    if (urlGenre && (urlGenre === "favs" || Object.prototype.hasOwnProperty.call(radios, urlGenre))) {
+    if (urlGenre && (urlGenre === "favs" || urlGenre === "local" || Object.prototype.hasOwnProperty.call(radios, urlGenre))) {
       filterRadios(urlGenre);
-      setTimeout(() => radioGroups.scrollIntoView({ behavior: "smooth", block: "start" }), 500);
+      setTimeout(() => (urlGenre === "local" ? document.getElementById("local-panel") : radioGroups).scrollIntoView({ behavior: "smooth", block: "start" }), 500);
     }
 
     // ── Sleep timer (cycles OFF → 15 → 30 → 60 min, then pauses the player) ──

@@ -39,6 +39,10 @@
         "label": "⭐ Favorites"
       },
       {
+        "genre": "local",
+        "label": "📍 Near you"
+      },
+      {
         "genre": "rock",
         "label": "🎸 Rock"
       },
@@ -142,6 +146,27 @@
     ],
     "footer1": "Visualizer based on <a href=\"https://github.com/jberg/butterchurn\" target=\"_blank\" rel=\"noopener\">Butterchurn</a> · Player based on <a href=\"https://github.com/captbaritone/webamp\" target=\"_blank\" rel=\"noopener\">Webamp</a>",
     "footer2": "Pulsar FM is free. <em>Neon nights, Winamp vibes, weird internet.</em> · If you dig it, <a href=\"https://ko-fi.com/pfm80\" target=\"_blank\" rel=\"noopener\" style=\"opacity:0.8;\">buy me a beer 🍺</a>",
-    "logoAlt": "Pulsar FM logo"
+    "logoAlt": "Pulsar FM logo",
+    "local": {
+      "title": "Near you",
+      "intro": "The stations around you, in the same player with the same Milkdrop. The beam shows where they are: press a light and it plays. For now, stations in Portugal.",
+      "locate": "📍 Use my location",
+      "locating": "Looking for a signal…",
+      "nearest": "▶ Play the nearest",
+      "pick": "Pick your area",
+      "change": "Change area",
+      "from": "Measured from: {zone}",
+      "here": "your location",
+      "you": "YOU",
+      "km": "{km} km",
+      "denied": "No access to your location, no problem: pick your area.",
+      "unavailable": "We couldn't work out where you are. Pick your area.",
+      "far": "For now we only have stations in Portugal. Pick an area to hear them.",
+      "error": "The local stations couldn't load. Try again in a moment.",
+      "privacy": "Your location stays on this device: it only measures distances and is never sent anywhere.",
+      "more": "More stations",
+      "radarLabel": "Radar with the nearest stations",
+      "dockLabel": "📍 Local station"
+    }
   }
 }

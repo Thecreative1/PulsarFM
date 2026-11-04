@@ -42,6 +42,9 @@ privacidade.html      — privacy policy (GDPR), standalone neon page
 radios-*/index.html   — 8 SEO genre landing pages, PT (GENERATED — do not hand-edit)
 en/*-radio/index.html — the same 8 pages in English (GENERATED, same generator)
 tools/gen_genre_pages.py — generator for the genre pages (run: python tools/gen_genre_pages.py)
+assets/radio-local.js, radio-local.css — the "Perto de ti" radar view (see below)
+data/local-stations.json — the local stations for it, one reviewed entry per station
+tools/check-local-streams.cjs — do the local stations still play? Run monthly
 data/winamp.json      — copy for the Winamp/Milkdrop landing pages (/winamp-online/, /en/ and /es/ versions, built by gen_genre_pages.py)
 tools/gen_gear_art.py — generates the wireframe art in img/gear/ (3 views each, plus stage/) and img/gear-editorial.svg (renderer: tools/gear_wire.py;
                         needs numpy and opencv-python). Never hand-edit those SVGs
@@ -143,6 +146,25 @@ Butterchurn + presets also from unpkg. Pinned versions — don't bump casually.
    og:description, JSON-LD description, `manifest.webmanifest`.
 6. Bump `<lastmod>` in `sitemap.xml`.
 
+## Perto de ti (local stations)
+
+A virtual filter (`?genre=local`, PT and EN only) with a radar: a beam sweeps around the listener and each station's
+light sits at its real distance and direction. Press a light or a card and it plays in the same Webamp, with Milkdrop.
+These stations live only in `data/local-stations.json`, loaded on demand: they are NOT in `radios`, the 64-station grid
+stays untouched and its per-genre rule doesn't apply.
+
+- **Location stays on the device.** `navigator.geolocation` runs only after a click on "Usar a minha localização".
+  Coordinates measure distances locally, are never sent and never stored; only the district name is saved
+  (`pulsarfm-zone`). The privacy pages say so: keep them true. Never replace this with an IP lookup: Country.is is
+  approved for the country only.
+- **Adding a station:** the rules for streams above apply, plus: the stream's `icy-name` must match the station (the
+  directory is often wrong, and a stream can turn out to be another station's), and the town must be confirmed by the
+  station's site or by ERC. Leave a station out rather than guess. Directory `http://centova.radio.com.pt:9xxx/` entries
+  often have a working `https://centova.radio.com.pt/proxy/xxx?mp=/stream`.
+- **Rádio Santiago (Guimarães), the owner's first choice, is not in:** its only stream is `http://eu6.fastcast4u.com:5002/stream`,
+  plain HTTP, which browsers block on an HTTPS page (checked 2026-11-04). It goes in the moment the station offers HTTPS with CORS.
+- Stations with a star but outside the 64 appear in a `local-favs` group, only in the favorites view.
+
 ## Layout rules learned the hard way
 
 - Genre grid: `grid-template-columns: repeat(N, minmax(0, 1fr))` — the
@@ -198,7 +220,7 @@ and the genre-page FAQs.
 `pulsarfm-lang-v`=2 marks the new format, older values are dropped once by `radio-region.js`) ·
 `pulsarfm-market` (pt|es; EN return market) · `pulsarfm-skin` (skin file path) ·
 `pulsarfm-floating` (bool) · `pulsarfm-consent` (granted|denied) ·
-`pulsarfm-favs` (JSON array of stream URLs) · `pulsarfm-last` (JSON {url,name})
+`pulsarfm-zone` (district name for Perto de ti, never coordinates) · `pulsarfm-favs` (JSON array of stream URLs) · `pulsarfm-last` (JSON {url,name})
 
 ## GDPR / monetization (the reason this site exists)
 
@@ -234,7 +256,7 @@ station) · SKINS drawer (20 .wsz, persisted, kept on screen) · dock/float play
 TRIP mode (fullscreen visualizer) · SLEEP timer (15/30/60 min → pause) ·
 resume-last-station chip · SHARE button (Web Share API + clipboard fallback) ·
 PT/EN switch · consent banner · PWA manifest · 8 SEO genre pages (PT + EN) ·
-static English home `/en/` · Winamp/Milkdrop landing page (PT/EN/ES) ·
+static English home `/en/` · Winamp/Milkdrop landing page (PT/EN/ES) · Perto de ti radar (88 local stations) ·
 `?genre=` deep links with URL sync · dock bezel + side wings (now playing,
 clock; ≥1180px) · idle Milkdrop overlay (`.md-idle`, injected next to the
 Butterchurn canvas and re-attached by a MutationObserver; click = resume

@@ -1,0 +1,88 @@
+import json
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def read(path):
+    return (ROOT / path).read_text(encoding='utf-8')
+
+
+class LocalStationsDataTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = json.loads(read('data/local-stations.json'))
+
+    def test_every_stream_is_https(self):
+        for station in self.data['stations']:
+            with self.subTest(station=station['name']):
+                self.assertTrue(station['url'].startswith('https://'))
+
+    def test_stations_are_complete_and_inside_portugal(self):
+        districts = {district['name'] for district in self.data['districts']}
+        for station in self.data['stations']:
+            with self.subTest(station=station['name']):
+                self.assertTrue(station['name'] and station['town'])
+                self.assertIn(station['district'], districts)
+                if station['district'] == 'Açores':
+                    self.assertTrue(36.5 < station['lat'] < 40 and -32 < station['lon'] < -24.5)
+                elif station['district'] == 'Madeira':
+                    self.assertTrue(32.3 < station['lat'] < 33.2 and -17.5 < station['lon'] < -16)
+                else:
+                    self.assertTrue(36.8 < station['lat'] < 42.3 and -9.6 < station['lon'] < -6.1)
+
+    def test_no_stream_or_name_appears_twice(self):
+        urls = [station['url'] for station in self.data['stations']]
+        names = [station['name'] for station in self.data['stations']]
+        self.assertEqual(len(urls), len(set(urls)))
+        self.assertEqual(len(names), len(set(names)))
+
+    def test_every_zone_has_at_least_one_station(self):
+        used = {station['district'] for station in self.data['stations']}
+        self.assertEqual(used, {district['name'] for district in self.data['districts']})
+        self.assertEqual(len(used), 20)
+
+    def test_local_stations_do_not_touch_the_64_grid(self):
+        html = read('index.html')
+        radios = re.search(r'const radios = (.*?);\s*const translations', html, re.S)[1]
+        self.assertEqual(html.count('class="radio-card"'), 64)
+        for station in self.data['stations']:
+            self.assertNotIn(station['url'], radios)
+
+
+class LocalViewTests(unittest.TestCase):
+    def test_view_is_offered_in_portuguese_and_english_only(self):
+        self.assertIn('genre: "local"', read('index.html'))
+        english = json.loads(read('data/radio.en.json'))['translation']
+        self.assertTrue(any(item['genre'] == 'local' for item in english['filters']))
+        self.assertIn('local', english)
+        spanish = json.loads(read('data/radio.es.json'))['translation']
+        self.assertFalse(any(item['genre'] == 'local' for item in spanish['filters']))
+
+    def test_every_edition_ships_the_panel_and_scripts(self):
+        for page in ('index.html', 'en/index.html', 'es/index.html'):
+            with self.subTest(page=page):
+                html = read(page)
+                self.assertIn('id="local-panel"', html)
+                self.assertIn('/assets/radio-local.js', html)
+                self.assertIn('/assets/radio-local.css', html)
+
+    def test_location_is_only_asked_on_a_click_and_never_stored_or_sent(self):
+        script = read('assets/radio-local.js')
+        self.assertEqual(script.count('getCurrentPosition'), 1)
+        self.assertIn("if (action.dataset.action === 'locate') locate();", script)
+        self.assertEqual(script.count('setItem('), 1)
+        self.assertIn('preferenceStorage.setItem(ZONE_KEY, zone.name)', script)
+        self.assertEqual(script.count('fetch('), 1)
+        self.assertIn('fetch(DATA_URL)', script)
+
+    def test_privacy_policies_explain_the_location(self):
+        self.assertIn('Perto de ti', read('privacidade.html'))
+        self.assertIn('pulsarfm-zone', read('privacidade.html'))
+        self.assertIn('Perto de ti', read('es/privacidad/index.html'))
+
+
+if __name__ == '__main__':
+    unittest.main()

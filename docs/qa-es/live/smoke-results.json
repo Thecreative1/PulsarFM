@@ -1,16 +1,10 @@
 {
-  "startedAt": "2026-11-04T14:35:42.042Z",
+  "startedAt": "2026-11-04T15:14:45.691Z",
   "base": "https://pulsarfm.eu",
-  "release": "18fdbf6",
+  "release": "0118f84",
   "pages": [
     {
       "route": "/radios-rock/",
-      "status": 200,
-      "cacheControl": "max-age=600",
-      "matchesLocal": true
-    },
-    {
-      "route": "/radios-jazz/",
       "status": 200,
       "cacheControl": "max-age=600",
       "matchesLocal": true
@@ -28,13 +22,19 @@
       "matchesLocal": true
     },
     {
-      "route": "/radios-pop/",
+      "route": "/radios-jazz/",
       "status": 200,
       "cacheControl": "max-age=600",
       "matchesLocal": true
     },
     {
       "route": "/radios-psytrance/",
+      "status": 200,
+      "cacheControl": "max-age=600",
+      "matchesLocal": true
+    },
+    {
+      "route": "/radios-pop/",
       "status": 200,
       "cacheControl": "max-age=600",
       "matchesLocal": true
@@ -52,12 +52,6 @@
       "matchesLocal": true
     },
     {
-      "route": "/en/jazz-radio/",
-      "status": 200,
-      "cacheControl": "max-age=600",
-      "matchesLocal": true
-    },
-    {
       "route": "/radios-synthwave/",
       "status": 200,
       "cacheControl": "max-age=600",
@@ -70,25 +64,13 @@
       "matchesLocal": true
     },
     {
+      "route": "/en/jazz-radio/",
+      "status": 200,
+      "cacheControl": "max-age=600",
+      "matchesLocal": true
+    },
+    {
       "route": "/en/chill-radio/",
-      "status": 200,
-      "cacheControl": "max-age=600",
-      "matchesLocal": true
-    },
-    {
-      "route": "/en/electronic-radio/",
-      "status": 200,
-      "cacheControl": "max-age=600",
-      "matchesLocal": true
-    },
-    {
-      "route": "/en/pop-radio/",
-      "status": 200,
-      "cacheControl": "max-age=600",
-      "matchesLocal": true
-    },
-    {
-      "route": "/en/psytrance-radio/",
       "status": 200,
       "cacheControl": "max-age=600",
       "matchesLocal": true
@@ -100,7 +82,19 @@
       "matchesLocal": true
     },
     {
-      "route": "/en/synthwave-radio/",
+      "route": "/en/psytrance-radio/",
+      "status": 200,
+      "cacheControl": "max-age=600",
+      "matchesLocal": true
+    },
+    {
+      "route": "/en/pop-radio/",
+      "status": 200,
+      "cacheControl": "max-age=600",
+      "matchesLocal": true
+    },
+    {
+      "route": "/en/electronic-radio/",
       "status": 200,
       "cacheControl": "max-age=600",
       "matchesLocal": true
@@ -112,7 +106,7 @@
       "matchesLocal": true
     },
     {
-      "route": "/recomendacoes/presentes-para-quem-gosta-de-musica/",
+      "route": "/en/synthwave-radio/",
       "status": 200,
       "cacheControl": "max-age=600",
       "matchesLocal": true
@@ -124,7 +118,7 @@
       "matchesLocal": true
     },
     {
-      "route": "/recomendacoes/auscultadores-para-criancas/",
+      "route": "/recomendacoes/presentes-para-quem-gosta-de-musica/",
       "status": 200,
       "cacheControl": "max-age=600",
       "matchesLocal": true
@@ -148,13 +142,7 @@
       "matchesLocal": true
     },
     {
-      "route": "/recomendacoes/gira-discos/",
-      "status": 200,
-      "cacheControl": "max-age=600",
-      "matchesLocal": true
-    },
-    {
-      "route": "/recomendacoes/auscultadores-para-televisao/",
+      "route": "/recomendacoes/auscultadores-para-criancas/",
       "status": 200,
       "cacheControl": "max-age=600",
       "matchesLocal": true
@@ -166,13 +154,19 @@
       "matchesLocal": true
     },
     {
+      "route": "/recomendacoes/gira-discos/",
+      "status": 200,
+      "cacheControl": "max-age=600",
+      "matchesLocal": true
+    },
+    {
       "route": "/recomendacoes/colunas-para-pc/",
       "status": 200,
       "cacheControl": "max-age=600",
       "matchesLocal": true
     },
     {
-      "route": "/recomendacoes/tecnologia-acessorios/",
+      "route": "/recomendacoes/auscultadores-para-televisao/",
       "status": 200,
       "cacheControl": "max-age=600",
       "matchesLocal": true
@@ -196,7 +190,7 @@
       "matchesLocal": true
     },
     {
-      "route": "/es/",
+      "route": "/recomendacoes/tecnologia-acessorios/",
       "status": 200,
       "cacheControl": "max-age=600",
       "matchesLocal": true
@@ -214,19 +208,13 @@
       "matchesLocal": true
     },
     {
+      "route": "/es/",
+      "status": 200,
+      "cacheControl": "max-age=600",
+      "matchesLocal": true
+    },
+    {
       "route": "/en/",
-      "status": 200,
-      "cacheControl": "max-age=600",
-      "matchesLocal": true
-    },
-    {
-      "route": "/es/radio-chill/",
-      "status": 200,
-      "cacheControl": "max-age=600",
-      "matchesLocal": true
-    },
-    {
-      "route": "/es/radio-electronica/",
       "status": 200,
       "cacheControl": "max-age=600",
       "matchesLocal": true
@@ -244,7 +232,13 @@
       "matchesLocal": true
     },
     {
-      "route": "/es/radio-rock/",
+      "route": "/es/radio-electronica/",
+      "status": 200,
+      "cacheControl": "max-age=600",
+      "matchesLocal": true
+    },
+    {
+      "route": "/es/radio-chill/",
       "status": 200,
       "cacheControl": "max-age=600",
       "matchesLocal": true
@@ -256,7 +250,7 @@
       "matchesLocal": true
     },
     {
-      "route": "/es/radio-pop/",
+      "route": "/es/radio-rock/",
       "status": 200,
       "cacheControl": "max-age=600",
       "matchesLocal": true
@@ -268,7 +262,7 @@
       "matchesLocal": true
     },
     {
-      "route": "/es/recomendaciones/altavoces-para-pc/",
+      "route": "/es/radio-pop/",
       "status": 200,
       "cacheControl": "max-age=600",
       "matchesLocal": true
@@ -292,7 +286,7 @@
       "matchesLocal": true
     },
     {
-      "route": "/es/recomendaciones/auriculares-diadema/",
+      "route": "/es/recomendaciones/altavoces-para-pc/",
       "status": 200,
       "cacheControl": "max-age=600",
       "matchesLocal": true
@@ -304,19 +298,25 @@
       "matchesLocal": true
     },
     {
-      "route": "/es/recomendaciones/auriculares-bluetooth-calidad-precio/",
-      "status": 200,
-      "cacheControl": "max-age=600",
-      "matchesLocal": true
-    },
-    {
       "route": "/es/recomendaciones/auriculares-para-ninos/",
       "status": 200,
       "cacheControl": "max-age=600",
       "matchesLocal": true
     },
     {
-      "route": "/es/recomendaciones/barras-de-sonido/",
+      "route": "/es/recomendaciones/auriculares-bluetooth-calidad-precio/",
+      "status": 200,
+      "cacheControl": "max-age=600",
+      "matchesLocal": true
+    },
+    {
+      "route": "/es/recomendaciones/auriculares-diadema/",
+      "status": 200,
+      "cacheControl": "max-age=600",
+      "matchesLocal": true
+    },
+    {
+      "route": "/es/recomendaciones/categorias/accesorios-audio/",
       "status": 200,
       "cacheControl": "max-age=600",
       "matchesLocal": true
@@ -334,19 +334,7 @@
       "matchesLocal": true
     },
     {
-      "route": "/es/recomendaciones/categorias/accesorios-audio/",
-      "status": 200,
-      "cacheControl": "max-age=600",
-      "matchesLocal": true
-    },
-    {
-      "route": "/es/recomendaciones/categorias/auriculares-cascos/",
-      "status": 200,
-      "cacheControl": "max-age=600",
-      "matchesLocal": true
-    },
-    {
-      "route": "/es/recomendaciones/categorias/barras-sonido/",
+      "route": "/es/recomendaciones/barras-de-sonido/",
       "status": 200,
       "cacheControl": "max-age=600",
       "matchesLocal": true
@@ -364,7 +352,19 @@
       "matchesLocal": true
     },
     {
-      "route": "/es/recomendaciones/categorias/para-ninos/",
+      "route": "/es/recomendaciones/categorias/barras-sonido/",
+      "status": 200,
+      "cacheControl": "max-age=600",
+      "matchesLocal": true
+    },
+    {
+      "route": "/es/recomendaciones/categorias/auriculares-cascos/",
+      "status": 200,
+      "cacheControl": "max-age=600",
+      "matchesLocal": true
+    },
+    {
+      "route": "/es/recomendaciones/categorias/home-studio/",
       "status": 200,
       "cacheControl": "max-age=600",
       "matchesLocal": true
@@ -376,7 +376,7 @@
       "matchesLocal": true
     },
     {
-      "route": "/es/recomendaciones/categorias/home-studio/",
+      "route": "/es/recomendaciones/categorias/para-ninos/",
       "status": 200,
       "cacheControl": "max-age=600",
       "matchesLocal": true
@@ -394,12 +394,6 @@
       "matchesLocal": true
     },
     {
-      "route": "/es/recomendaciones/categorias/tocadiscos/",
-      "status": 200,
-      "cacheControl": "max-age=600",
-      "matchesLocal": true
-    },
-    {
       "route": "/es/recomendaciones/equipos-hi-fi-empezar/",
       "status": 200,
       "cacheControl": "max-age=600",
@@ -412,13 +406,7 @@
       "matchesLocal": true
     },
     {
-      "route": "/es/recomendaciones/regalos-para-amantes-musica/",
-      "status": 200,
-      "cacheControl": "max-age=600",
-      "matchesLocal": true
-    },
-    {
-      "route": "/es/recomendaciones/",
+      "route": "/es/recomendaciones/categorias/tocadiscos/",
       "status": 200,
       "cacheControl": "max-age=600",
       "matchesLocal": true
@@ -430,13 +418,25 @@
       "matchesLocal": true
     },
     {
+      "route": "/es/recomendaciones/regalos-para-amantes-musica/",
+      "status": 200,
+      "cacheControl": "max-age=600",
+      "matchesLocal": true
+    },
+    {
       "route": "/es/recomendaciones/microfonos-usb-podcast-streaming/",
       "status": 200,
       "cacheControl": "max-age=600",
       "matchesLocal": true
     },
     {
-      "route": "/es/recomendaciones/tocadiscos-para-empezar/",
+      "route": "/es/recomendaciones/",
+      "status": 200,
+      "cacheControl": "max-age=600",
+      "matchesLocal": true
+    },
+    {
+      "route": "/winamp-online/",
       "status": 200,
       "cacheControl": "max-age=600",
       "matchesLocal": true
@@ -448,7 +448,7 @@
       "matchesLocal": true
     },
     {
-      "route": "/winamp-online/",
+      "route": "/es/recomendaciones/tocadiscos-para-empezar/",
       "status": 200,
       "cacheControl": "max-age=600",
       "matchesLocal": true
@@ -456,7 +456,13 @@
   ],
   "assets": [
     {
-      "route": "/assets/radio-es.css",
+      "route": "/assets/radio-region.js",
+      "status": 200,
+      "cacheControl": "max-age=600",
+      "matchesLocal": true
+    },
+    {
+      "route": "/assets/radio-locales.js",
       "status": 200,
       "cacheControl": "max-age=600",
       "matchesLocal": true
@@ -468,13 +474,13 @@
       "matchesLocal": true
     },
     {
-      "route": "/assets/radio-region.js",
+      "route": "/assets/radio-es.css",
       "status": 200,
       "cacheControl": "max-age=600",
       "matchesLocal": true
     },
     {
-      "route": "/assets/radio-locales.js",
+      "route": "/assets/site-language.js",
       "status": 200,
       "cacheControl": "max-age=600",
       "matchesLocal": true
@@ -493,12 +499,6 @@
     },
     {
       "route": "/sitemap.xml",
-      "status": 200,
-      "cacheControl": "max-age=600",
-      "matchesLocal": true
-    },
-    {
-      "route": "/assets/site-language.js",
       "status": 200,
       "cacheControl": "max-age=600",
       "matchesLocal": true
@@ -552,7 +552,7 @@
   "errors": [],
   "audio": {
     "decoded": true,
-    "currentTime": 0.166479,
+    "currentTime": 0.160018,
     "readyState": 4,
     "station": "Radio Paradise - Rock Mix"
   },
@@ -574,5 +574,5 @@
     }
   ],
   "success": true,
-  "finishedAt": "2026-11-04T14:35:59.685Z"
+  "finishedAt": "2026-11-04T15:15:03.515Z"
 }
