@@ -15,7 +15,7 @@ from site_i18n import alternates, language_switch
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "/es/recomendaciones/"
 # Bump when the radio pages or shared navigation change; every build rewrites the sitemap dates.
-SITEMAP_LASTMOD = "2026-11-04"
+SITEMAP_LASTMOD = "2026-11-11"
 AMAZON_STATEMENT = "En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables."
 
 
@@ -287,7 +287,7 @@ HOME_EDITIONS = {
         "dock": ("Sonando", "Elige una emisora ↓", "Hora local", "64 emisoras · 24/7"),
     },
     "en": {
-        "html": "en", "path": "/en/", "og": "en_GB", "og_alt": "en_US", "list": "Online radio by genre", "fit": "",
+        "html": "en", "path": "/en/", "og": "en_GB", "og_alt": "pt_PT", "list": "Online radio by genre", "fit": "",
         "keywords": "free online radio, live radio, Winamp online, Milkdrop visualizer, rock radio, jazz radio, electronic radio, synthwave radio",
         "recommendations_label": "PulsarFM recommendations (new tab)", "gear_label": "Gear: audio equipment guides (new tab)",
         "dock": ("Now playing", "Pick a station ↓", "Local time", "64 stations · 24/7"),
@@ -309,7 +309,7 @@ def render_home(language="es"):
     for original, label in t.get("stationLabels", {}).items():
         body = body.replace('<h3>' + esc(original) + '</h3>', '<h3>' + esc(label) + '</h3>')
     head = head.replace('<html lang="pt">', f'<html lang="{e["html"]}">').replace('<html lang="pt-PT">', f'<html lang="{e["html"]}">')
-    head = head.replace("radio-locales.js?v=20261104b-local", f"radio-locales.js?v=20261104b-{language}-local").replace("radio-i18n.js?v=20261104-en", f"radio-i18n.js?v=20261104-{language}-home")
+    head = head.replace("radio-locales.js?v=20261111-local", f"radio-locales.js?v=20261111-{language}-local").replace("radio-i18n.js?v=20261111", f"radio-i18n.js?v=20261111-{language}-home")
     head = head.replace('<head>', '<head>\n  ' + e["fit"] + f'<!-- Generated from index.html and data/radio.{language}.json by tools/gen_spain.py. -->')
     head = re.sub(r'<title>.*?</title>', '<title>' + esc(t["pageTitle"]) + '</title>', head)
     head = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m[1] + esc(t["metaDesc"]), head)
@@ -340,6 +340,8 @@ def render_home(language="es"):
         body = body.replace('data-radio-language="es" lang="es-ES"', 'data-radio-language="es" aria-current="page" lang="es-ES"')
         body = body.replace('href="recomendacoes/"', 'href="/es/recomendaciones/"').replace('href="privacidade.html"', 'href="/es/privacidad/"')
     body = body.replace('aria-label="Recomendações PulsarFM (nova aba)"', f'aria-label="{esc(e["recommendations_label"])}"').replace('aria-label="Gear: guias de equipamento de som (nova aba)"', f'aria-label="{esc(e["gear_label"])}"')
+    if language == "en":
+        body = body.replace('<nav class="market-switch" aria-label="Idioma">', '<nav class="market-switch" aria-label="Language">')
     body = body.replace('🎧 Ouvir agora', esc(t["playBtn"])).replace('⌛ A carregar player', esc(t["loadingBtn"]))
     for genre, name in t["genreNames"].items():
         body = re.sub(r'(<section class="radio-group" data-genre="' + genre + r'">\s*<div class="group-heading">\s*<h2>).*?(</h2>)', lambda m: m[1] + esc(name) + m[2], body, flags=re.S)

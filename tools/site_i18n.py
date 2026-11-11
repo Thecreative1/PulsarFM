@@ -14,7 +14,7 @@ def alternates(path):
     pair = equivalent(path)
     if not pair:
         return ""
-    return "\n".join(f'<link rel="alternate" hreflang="{lang}" href="{SITE}{escape(pair[key], quote=True)}">' for key, lang in (("pt", "pt-PT"), ("es", "es-ES")))
+    return "\n".join(f'<link rel="alternate" hreflang="{lang}" href="{SITE}{escape(pair[key], quote=True)}">' for key, lang in (("pt", "pt-PT"), ("es", "es-ES"), ("pt", "x-default")))
 
 def language_switch(path, language="pt"):
     pair = equivalent(path) or {"pt": "/recomendacoes/", "es": "/es/recomendaciones/"}

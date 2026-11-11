@@ -20,8 +20,8 @@
     "shareListening": "🎧 Listening to {station} on Pulsar FM — retro radio with the Winamp visualizer",
     "shareDefault": "Pulsar FM — retro online radio with the Winamp visualizer. Neon nights included.",
     "shareCopied": "✓ COPIED",
-    "favLabel": "Add to favorites",
-    "favsEmpty": "☆ No favorites yet.<br>Tap the star on any station to keep it here.",
+    "favLabel": "Add to favourites",
+    "favsEmpty": "☆ No favourites yet.<br>Tap the star on any station to keep it here.",
     "resumeLabel": "▶ Continue listening",
     "dockNowPlaying": "Now playing",
     "dockIdle": "Pick a station ↓",
@@ -36,7 +36,7 @@
       },
       {
         "genre": "favs",
-        "label": "⭐ Favorites"
+        "label": "⭐ Favourites"
       },
       {
         "genre": "local",
@@ -147,6 +147,9 @@
     "footer1": "Visualizer based on <a href=\"https://github.com/jberg/butterchurn\" target=\"_blank\" rel=\"noopener\">Butterchurn</a> · Player based on <a href=\"https://github.com/captbaritone/webamp\" target=\"_blank\" rel=\"noopener\">Webamp</a>",
     "footer2": "Pulsar FM is free. <em>Neon nights, Winamp vibes, weird internet.</em> · If you dig it, <a href=\"https://ko-fi.com/pfm80\" target=\"_blank\" rel=\"noopener\" style=\"opacity:0.8;\">buy me a beer 🍺</a>",
     "logoAlt": "Pulsar FM logo",
+    "stationLabels": {
+      "Frisky Radio EUA": "Frisky Radio USA"
+    },
     "local": {
       "title": "Near you",
       "intro": "The stations around you, in the same player with the same Milkdrop. The beam shows where they are: press a light and it plays. For now, stations in Portugal.",

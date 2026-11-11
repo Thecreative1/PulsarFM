@@ -9,9 +9,10 @@
   };
   // Localize presentation only; station names/URLs used by playback stay intact.
   let stationCopyObserver;
-  const applySpanishStationCopy = () => {
-    if (document.documentElement.lang !== 'es-ES') return;
-    for (const [original, label] of Object.entries(i18n.es.stationLabels || {})) {
+  const applyStationCopy = () => {
+    const lang = { 'es-ES': 'es', en: 'en' }[document.documentElement.lang];
+    if (!lang) return;
+    for (const [original, label] of Object.entries(i18n[lang].stationLabels || {})) {
       for (const node of document.querySelectorAll('#radio-groups h3, #dock-station, #resume-chip')) {
         if (node.textContent.includes(original)) node.textContent = node.textContent.replace(original, label);
       }
@@ -32,14 +33,16 @@
         style.href = '/assets/radio-es.css?v=20261012-es-linguistica';
         document.head.appendChild(style);
       }
+    }
+    if (lang !== 'pt') {
       if (!stationCopyObserver) {
-        stationCopyObserver = new MutationObserver(applySpanishStationCopy);
+        stationCopyObserver = new MutationObserver(applyStationCopy);
         for (const id of ['radio-groups', 'dock-station', 'resume-chip']) {
           const node = document.getElementById(id);
           if (node) stationCopyObserver.observe(node, { childList: true, subtree: true });
         }
       }
-      applySpanishStationCopy();
+      applyStationCopy();
     }
     const t = i18n.controls[lang];
     for (const [id, key] of [['scan-btn','scan'], ['skin-btn','skin'], ['trip-btn','trip'], ['share-btn','share']]) {

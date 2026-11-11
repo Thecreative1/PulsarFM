@@ -39,6 +39,8 @@ here was hit at least once — do not reintroduce them.
 ```
 index.html            — the whole app: CSS + HTML + JS in one file
 privacidade.html      — privacy policy (GDPR), standalone neon page
+404.html              — neon "sem sinal" page GitHub Pages serves for unknown addresses (noindex, not in the
+                        sitemap, no trackers; every URL in it must be absolute)
 radios-*/index.html   — 8 SEO genre landing pages, PT (GENERATED — do not hand-edit)
 en/*-radio/index.html — the same 8 pages in English (GENERATED, same generator)
 tools/gen_genre_pages.py — generator for the genre pages (run: python tools/gen_genre_pages.py)

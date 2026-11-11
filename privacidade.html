@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-PT">
 <head>
   <!-- Google tag (gtag.js) with Consent Mode v2 — default: everything denied -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-YRD1BYXB78"></script>
@@ -35,6 +35,15 @@
   <meta name="robots" content="index, follow" />
   <link rel="alternate" hreflang="pt-PT" href="https://pulsarfm.eu/privacidade.html">
   <link rel="alternate" hreflang="es-ES" href="https://pulsarfm.eu/es/privacidad/">
+  <link rel="alternate" hreflang="x-default" href="https://pulsarfm.eu/privacidade.html">
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pulsarfm.eu/privacidade.html" />
+  <meta property="og:title" content="Privacidade &amp; Cookies | Pulsar FM" />
+  <meta property="og:description" content="Política de privacidade e cookies do Pulsar FM — o que guardamos, o que não guardamos, e como controlas tudo." />
+  <meta property="og:image" content="https://pulsarfm.eu/img/pulsar-og.jpg" />
+  <meta property="og:site_name" content="Pulsar FM" />
+  <meta property="og:locale" content="pt_PT" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#031317" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -176,7 +185,7 @@
   <main>
     <nav aria-label="Idioma"><a href="/privacidade.html" lang="pt-PT" aria-current="page">PT</a> | <a href="/es/privacidad/" lang="es-ES">ES</a></nav>
     <h1>Privacidade &amp; Cookies</h1>
-    <p class="updated">Última atualização: 4 de novembro de 2026</p>
+    <p class="updated">Última atualização: 11 de novembro de 2026</p>
 
     <p>O <strong>Pulsar FM</strong> (pulsarfm.eu) é um projeto independente de rádio online. Levamos a tua privacidade a sério — aqui está, sem rodeios, o que acontece aos teus dados.</p>
 
@@ -196,17 +205,20 @@
       <li><code>pulsarfm-market</code> — versão PT ou ES à qual regressar depois de inglês</li>
       <li><code>pulsarfm-skin</code> — skin do Winamp escolhida</li>
       <li><code>pulsarfm-floating</code> — modo do player (dock/float)</li>
+      <li><code>pulsarfm-favs</code> — as estações que marcaste com a estrela</li>
+      <li><code>pulsarfm-last</code> — a última estação que ouviste, para o botão «Continuar a ouvir»</li>
       <li><code>pulsarfm-consent</code> — a tua escolha de cookies</li>
     </ul>
 
     <h2>🌍 Idioma inicial por país</h2>
-    <p>Na primeira visita ao início, sem idioma explícito nem preferência guardada, o navegador consulta <a href="https://country.is/" target="_blank" rel="noopener">Country.is</a> através de <code>api.country.is</code>. O serviço recebe o IP ao responder ao pedido. A PulsarFM lê apenas o código do país, sem guardar o IP nem o acrescentar ao Google Analytics. Se o país for Espanha, abre ES; se a consulta falhar ou demorar mais de dois segundos, mantém PT. Não pede localização GPS nem coordenadas. A escolha manual tem sempre prioridade e a rádio continua disponível se o serviço falhar.</p>
+    <p>Na primeira visita ao início, sem idioma explícito nem preferência guardada, o navegador consulta <a href="https://country.is/" target="_blank" rel="noopener">Country.is</a> através de <code>api.country.is</code>. O serviço recebe o IP ao responder ao pedido. O Pulsar FM lê apenas o código do país, sem guardar o IP nem o acrescentar ao Google Analytics. Se o país for Espanha, abre ES; se a consulta falhar ou demorar mais de dois segundos, mantém PT. Não pede localização GPS nem coordenadas. A escolha manual tem sempre prioridade e a rádio continua disponível se o serviço falhar.</p>
 
     <h2>📍 Perto de ti</h2>
-    <p>Na vista «Perto de ti», podes escolher a tua zona numa lista ou usar a localização do teu dispositivo. A localização só é pedida se carregares em «Usar a minha localização», e o navegador pede-te autorização primeiro. As coordenadas são usadas no teu dispositivo para calcular as distâncias às rádios: não são enviadas à Pulsar FM nem a terceiros e não ficam guardadas. Guardamos apenas o nome do distrito em <code>localStorage</code> (<code>pulsarfm-zone</code>), para abrir a mesma zona da próxima vez. Podes apagá-lo limpando os dados do site no navegador.</p>
+    <p>Na vista «Perto de ti», podes escolher a tua zona numa lista ou usar a localização do teu dispositivo. A localização só é pedida se carregares em «Usar a minha localização», e o navegador pede-te autorização primeiro. As coordenadas são usadas no teu dispositivo para calcular as distâncias às rádios: não são enviadas ao Pulsar FM nem a terceiros e não ficam guardadas. Guardamos apenas o nome do distrito em <code>localStorage</code> (<code>pulsarfm-zone</code>), para abrir a mesma zona da próxima vez. Podes apagá-lo limpando os dados do site no navegador.</p>
 
     <h2>📻 Streams de rádio</h2>
     <p>Quando carregas em «Ouvir agora», o teu browser liga-se <strong>diretamente ao servidor da estação de rádio</strong> (SomaFM, Radio Paradise, etc.). Esse servidor vê o teu endereço IP — como em qualquer rádio online. Nós não intermediamos nem registamos nada disso.</p>
+    <p>O player e o visualizador são carregados a partir do <a href="https://unpkg.com/" target="_blank" rel="noopener">unpkg</a> e o tipo de letra a partir do Google Fonts. Estes serviços recebem os pedidos necessários para servir esses ficheiros, o que inclui o teu endereço IP.</p>
 
     <h2>🍺 Ko-fi</h2>
     <p>O botão de apoio leva-te para o <a href="https://ko-fi.com/pfm80" target="_blank" rel="noopener">Ko-fi</a>, um serviço externo com a sua própria <a href="https://more.ko-fi.com/privacy" target="_blank" rel="noopener">política de privacidade</a>.</p>
@@ -223,7 +235,7 @@
     <a class="back-link" href="/?lang=pt">← VOLTAR AO PULSAR FM</a><button class="reset-btn" id="reset-consent">REPOR COOKIES</button>
 
     <div class="en-note">
-      <strong>EN:</strong> Pulsar FM uses Google Analytics 4 with Consent Mode v2 — everything is denied by default until you accept the cookie banner. Preferences (language, skin, player mode, consent choice) are stored in your browser's localStorage only and never sent to us. Radio streams connect your browser directly to each station's server. Questions or GDPR requests: <a href="mailto:flavio.martins@gmail.com">flavio.martins@gmail.com</a>.
+      <strong>EN:</strong> Pulsar FM uses Google Analytics 4 with Consent Mode v2 — everything is denied by default until you accept the cookie banner. Preferences (language, skin, player mode, favourites, last station, consent choice) are stored in your browser's localStorage only and never sent to us. Radio streams connect your browser directly to each station's server. Questions or GDPR requests: <a href="mailto:flavio.martins@gmail.com">flavio.martins@gmail.com</a>.
     </div>
   </main>
 

@@ -28,12 +28,12 @@ const report={base,startedAt:new Date().toISOString(),checks:[],errors:[],pages:
  assert.equal(await page.evaluate(()=>playingUrl),originalUrl);
  await page.locator('#lang-switcher').click();
  assert.equal(await page.locator('.hero-logo').getAttribute('alt'),'Pulsar FM logo');
- assert.match(await page.locator('#dock-station').innerText(),/Frisky Radio EUA/);
+ assert.match(await page.locator('#dock-station').innerText(),/Frisky Radio USA/);
  await page.locator('[data-radio-language="pt"]').click();
  assert.match(await page.locator('#dock-station').innerText(),/Frisky Radio EUA/);
  await page.locator('[data-radio-language="es"]').click();
  await page.waitForFunction(()=>document.querySelector('#dock-station').textContent.includes('Frisky Radio (EE. UU.)'));
- report.checks.push('ES display alias and logo spelling; PT/EN restored; raw station identity and URL unchanged');
+ report.checks.push('ES and EN display aliases and logo spelling; PT restored; raw station identity and URL unchanged');
  for(const width of [1440,390,360,320]){
   await page.setViewportSize({width,height:width>1000?1000:844});await page.evaluate(()=>scrollTo(0,0));
   const geometry=await page.evaluate(()=>{

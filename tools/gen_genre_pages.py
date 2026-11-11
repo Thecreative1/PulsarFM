@@ -750,6 +750,7 @@ def page(slug, lang="pt"):
   <meta property="og:description" content="{desc}" />
   <meta property="og:image" content="https://pulsarfm.eu/img/pulsar-og.jpg" />
   <meta property="og:site_name" content="Pulsar FM" />
+  <meta name="twitter:card" content="summary_large_image" />
   {og_locale}
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -878,6 +879,7 @@ def winamp_page(lang):
   <meta property="og:description" content="{desc}" />
   <meta property="og:image" content="{base}img/pulsar-player.jpg" />
   <meta property="og:site_name" content="Pulsar FM" />
+  <meta name="twitter:card" content="summary_large_image" />
   {og_locale}
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
