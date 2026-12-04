@@ -221,11 +221,35 @@
       height: auto;
       margin: 0 auto 8px;
       display: block;
+      /* Rounded tile: sits with the round pulse rings; the logo's text stays clear of the corners. */
+      border-radius: 38%;
+      position: relative;
+      z-index: 1;
+      /* --beat (0..1) is set by the logo pulse while music plays; 0 = the resting glow. */
+      transform: scale(calc(1 + var(--beat, 0) * .045));
       filter:
-        drop-shadow(0 0 14px rgba(0, 255, 204, 0.55))
-        drop-shadow(0 0 28px rgba(255, 45, 155, 0.30))
+        drop-shadow(0 0 calc(14px + var(--beat, 0) * 14px) rgba(0, 255, 204, calc(.55 + var(--beat, 0) * .35)))
+        drop-shadow(0 0 calc(28px + var(--beat, 0) * 22px) rgba(255, 45, 155, calc(.30 + var(--beat, 0) * .45)))
         drop-shadow(0 0 42px rgba(192, 68, 255, 0.18));
     }
+
+    /* ── Logo pulse: the logo beats with the station playing (startLogoPulse) ── */
+    .hero { position: relative; }
+    .hero > :not(.pulse-layer) { position: relative; z-index: 1; }
+    .hero picture { display: block; width: fit-content; margin: 0 auto; }
+    /* halo behind the logo that follows the loudness */
+    .hero picture::before { content: ""; position: absolute; inset: -18%; border-radius: 50%; z-index: 0; pointer-events: none;
+      background: radial-gradient(circle, rgba(255, 45, 155, .28) 0%, rgba(192, 68, 255, .12) 40%, transparent 68%);
+      opacity: calc(var(--level, 0) * .9); transform: scale(calc(.9 + var(--level, 0) * .2)); }
+    /* rings leave the logo on each kick; clipped to the hero (which sits below the
+       docked player) and faded before its top edge, so they never cross the Milkdrop */
+    .pulse-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 90px); mask-image: linear-gradient(to bottom, transparent 0, #000 90px); }
+    .pulse-ring { position: absolute; left: var(--cx); top: var(--cy); width: var(--w); aspect-ratio: 1; pointer-events: none;
+      border: 2px solid var(--neon-pink); border-radius: 50%; box-shadow: 0 0 12px var(--neon-pink), inset 0 0 12px rgba(255, 45, 155, .5);
+      transform: translate(-50%, -50%) scale(.85); opacity: 0; animation: pulseRing 1.1s cubic-bezier(.2, .6, .3, 1) forwards; }
+    .pulse-ring.alt { border-color: var(--line-primary); box-shadow: 0 0 12px var(--line-primary), inset 0 0 12px rgba(0, 255, 204, .4); }
+    @keyframes pulseRing { 0% { opacity: .75; transform: translate(-50%, -50%) scale(.85); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.7); } }
 
     .eyebrow {
       margin: 0 0 6px;
@@ -2294,6 +2318,72 @@ function updatePlayerButtons() {
       document.getElementById("resume-chip").hidden = true;
     }
 
+    // ── Logo pulse ──
+    // The hero logo beats with the station playing: on each kick a ring leaves it, and a halo follows the
+    // loudness. It reads Webamp's own analyser (the one Milkdrop uses) and changes none of its settings.
+    // Kicks are sudden rises in the bass, compared with the spectrum ~33 ms earlier, so club tracks whose
+    // bass stays near the top still pulse and the speed is the same on 60 Hz and 144 Hz screens.
+    // Still when nothing plays, off screen, or with reduced motion.
+    function startLogoPulse() {
+      const pic = document.querySelector(".hero picture");
+      const media = webampInstance && webampInstance.media;
+      if (!pic || !media || typeof media.getAnalyser !== "function") return;
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const layer = document.createElement("span");
+      layer.className = "pulse-layer";
+      layer.setAttribute("aria-hidden", "true");
+      pic.parentNode.insertBefore(layer, pic);
+      const dock = document.getElementById("winamp");
+      let data = null, prev = null, prevT = 0, last = 0, avg = 0, beat = 0, level = 0, lastBeat = 0, alt = false;
+      let visible = true, running = false;
+      const ring = () => {
+        const H = layer.getBoundingClientRect(), L = pic.querySelector(".hero-logo").getBoundingClientRect();
+        // Never over the player: no ring once the hero has scrolled up to the docked Winamp.
+        if (!document.body.classList.contains("player-floating") && H.top < dock.getBoundingClientRect().bottom) return;
+        layer.style.setProperty("--cx", (L.left + L.width / 2 - H.left) + "px");
+        layer.style.setProperty("--cy", (L.top + L.height / 2 - H.top) + "px");
+        layer.style.setProperty("--w", L.width + "px");
+        const r = document.createElement("span");
+        r.className = "pulse-ring" + ((alt = !alt) ? "" : " alt");
+        layer.appendChild(r);
+        r.addEventListener("animationend", () => r.remove());
+      };
+      const frame = now => {
+        const k = Math.min(4, (now - (last || now)) / 16.7 || 1);
+        last = now;
+        if (playingUrl && !document.hidden) {
+          const an = media.getAnalyser();
+          if (!data || data.length !== an.frequencyBinCount) data = new Uint8Array(an.frequencyBinCount);
+          an.getByteFrequencyData(data);
+          let flux = 0;
+          if (prev) for (let i = 1; i <= 8; i++) flux += Math.max(0, data[i] - prev[i]);
+          if (now - prevT >= 33) { prev = data.slice(0, 10); prevT = now; }
+          let all = 0;
+          for (let i = 1; i < 120; i++) all += data[i];
+          level += (Math.max(0, Math.min(1, (all / (119 * 255) - .3) * 2.2)) - level) * (1 - Math.pow(.92, k));
+          avg += (flux - avg) * (1 - Math.pow(.94, k));
+          if (flux > avg * 2.4 && flux > 40 && now - lastBeat > 330) {
+            lastBeat = now;
+            beat = Math.min(1, beat + .9);
+            ring();
+          }
+          beat *= Math.pow(.88, k);
+        } else {
+          beat *= Math.pow(.9, k);
+          level *= Math.pow(.95, k);
+        }
+        pic.style.setProperty("--beat", beat.toFixed(3));
+        pic.style.setProperty("--level", Math.min(1, level).toFixed(3));
+        // Keep going while on screen; when nothing plays, stop once the glow has settled.
+        if (visible && (playingUrl || beat > .002 || level > .002)) requestAnimationFrame(frame);
+        else { running = false; last = 0; }
+      };
+      const wake = () => { if (!running && visible) { running = true; requestAnimationFrame(frame); } };
+      new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; wake(); }).observe(pic);
+      webampInstance.onTrackDidChange(wake);
+      document.addEventListener("click", () => setTimeout(wake, 50));
+    }
+
     // ── Resume last station chip ──
     const resumeChip = document.getElementById("resume-chip");
 
@@ -2635,6 +2725,7 @@ function updatePlayerButtons() {
         layoutPlayerWindows();
         refreshResumeChip();
         attachMilkdropIdle();
+        startLogoPulse();
         // Butterchurn creates its canvas asynchronously; marquee updates make
         // this fire often, but the isConnected check keeps it a no-op
         new MutationObserver(attachMilkdropIdle)
