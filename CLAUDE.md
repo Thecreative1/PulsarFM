@@ -32,7 +32,14 @@ here was hit at least once — do not reintroduce them.
 6. **Deploy = push to `main`.** GitHub Pages builds in ~1–2 min, but the CDN
    caches pages for 10 min AND browsers cache aggressively. When the owner
    says "still broken" right after a deploy, suspect cache first — tell him to
-   hard-refresh (Ctrl+Shift+R) before debugging anything.
+   hard-refresh (Ctrl+Shift+R) before debugging anything. But first check
+   the commit actually left this computer: `git status -sb` showing
+   `[ahead N]` means nothing is live yet (2026-12-04: "I don't see the new
+   photos" was an unpushed commit). `tools/indexnow.py` refuses to run in that state.
+7. **Show before changing.** A new idea for a page (layout, feature, visual) is
+   first shown as a local preview only: a copy under `proto/` (git-ignored,
+   served at `http://localhost:4173/proto/...`), with the real files untouched.
+   The owner looks at it and decides; only then is it built into the site.
 
 ## File map
 
@@ -295,7 +302,9 @@ a new product with a photo needs its targets, a test enforces it). Design: `docs
 "Product photo stage"; rules and setup: `docs/AFILIADOS.md` "Fotografias dos produtos". Products
 without an API photo keep the per-category 3D wireframe illustrations in `img/gear/`, mapped by
 `categoryImages`; their dark blue palette, chosen by the owner, is the deliberate exception to rule 4.
-The privacy pages say the browser loads these photos from Amazon: keep that true.
+The privacy pages say the browser loads these photos from Amazon: keep that true. Some ASINs answer
+`ItemNotAccessible` in the API (Amazon hides them; 9 on 2026-12-04, Sony/Samsung/Sennheiser among them):
+they keep the wireframe. The owner decided not to swap an ASIN to a third-party listing just to get a photo.
 `bestFor`/`pros`/`cons` are data-only. Spanish editorial copy is in `data/recommendations.es.json`; published ASINs come from the existing catalog and manufacturer sources must accompany the localized facts. The Spanish generator adds visible pros/cons and comparison tables; no static Amazon prices. Guides have `seoTitle`/`metaDescription`
 (title tag only; H1 stays `title`), `quickPicks`, `related` and
 `comparison.rowProducts` — see `docs/AFILIADOS.md`.

@@ -8,6 +8,8 @@ Run AFTER the push is live on GitHub Pages (~1-2 min), from the repo root:
   python tools/indexnow.py --all           # every URL in sitemap.xml
   python tools/indexnow.py https://pulsarfm.eu/recomendacoes/soundbars/
 
+It refuses while there are commits not pushed yet (--force skips that check).
+
 The key file (<KEY>.txt at the site root) must stay deployed, or Bing rejects
 the submissions. Only submit pages that really changed: spamming unchanged URLs
 gets the key ignored.
@@ -60,7 +62,20 @@ def submit(urls):
         return e.code
 
 
+def unpushed():
+    """Commits on this computer that GitHub does not have yet: their pages are not live."""
+    out = subprocess.run(["git", "rev-list", "--count", "@{upstream}..HEAD"],
+                         cwd=ROOT, capture_output=True, text=True)
+    return int(out.stdout.strip() or 0) if out.returncode == 0 else 0
+
+
 def main(args):
+    ahead = unpushed()
+    if ahead and "--force" not in args:
+        # 2026-12-04: run before the push, so Bing was told about pages still showing the old version.
+        print("%d commit(s) not pushed yet: the site still has the old pages. Push, wait 1-2 min, then run this again." % ahead)
+        return 1
+    args = [a for a in args if a != "--force"]
     if "--all" in args:
         urls = sitemap_urls()
     elif "--since" in args:
