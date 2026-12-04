@@ -153,8 +153,8 @@
       ],
       "sourceUrl": "https://www.sony.es/headphones/products/wh-ch520",
       "specsCheckedAt": "2026-10-12",
-      "listingReference": "https://www.amazon.es/dp/B0BTJD6LCL/",
-      "listingCheckedAt": "2026-10-06",
+      "listingReference": "https://www.amazon.es/dp/B0BTJ9WHL9/",
+      "listingCheckedAt": "2026-12-04",
       "sourceUrls": [
         "https://www.sony.es/headphones/products/wh-ch520",
         "https://www.sony.es/electronics/support/wireless-headphones-bluetooth-headphones/wh-ch520/specifications"
@@ -217,8 +217,8 @@
       ],
       "sourceUrl": "https://www.jbl.com/FLIP-7.html",
       "specsCheckedAt": "2026-10-12",
-      "listingReference": "https://www.amazon.es/dp/B0DXKMXPXW/",
-      "listingCheckedAt": "2026-10-06",
+      "listingReference": "https://www.amazon.es/dp/B0DXKQY8XT/",
+      "listingCheckedAt": "2026-12-04",
       "illustration": "/img/gear/colunas.svg"
     },
     {
@@ -282,25 +282,26 @@
       "illustration": "/img/gear/gira-discos.svg"
     },
     {
-      "id": "focusrite-scarlett-solo-4",
-      "name": "Focusrite Scarlett Solo (4.ª geração)",
+      "id": "focusrite-scarlett-solo-studio-4",
+      "name": "Focusrite Scarlett Solo Studio (4.ª geração)",
       "category": "home-studio",
       "profile": "Voz por XLR e instrumento",
-      "description": "Interfaz USB con una entrada de micrófono XLR y una entrada de instrumento o línea según Focusrite. Interesa para grabar una voz y una guitarra. No es una compra necesaria si empiezas únicamente con un micrófono USB.",
+      "description": "Pack de Focusrite con la interfaz Scarlett Solo de 4.ª generación, micrófono de condensador CM25 MkIII, cable XLR de 3 m y auriculares cerrados SH-450. La interfaz tiene una entrada de micrófono XLR y otra de instrumento o línea. Si ya tienes micrófono y auriculares, te basta con la interfaz sola.",
       "pros": [
         "Una entrada de micrófono XLR y otra de instrumento",
-        "Monitorización directa"
+        "Micrófono y auriculares incluidos"
       ],
       "cons": [
         "Solo una entrada de micrófono",
-        "No conecta dos micrófonos XLR simultáneamente"
+        "Repite piezas si ya tienes micrófono y auriculares"
       ],
-      "sourceUrl": "https://focusrite.com/products/scarlett-solo",
-      "specsCheckedAt": "2026-10-12",
-      "listingReference": "https://www.amazon.es/dp/B0C5JSHP7M/",
-      "listingCheckedAt": "2026-10-06",
-      "localizedName": "Focusrite Scarlett Solo (4.ª generación)",
-      "illustration": "/img/gear/home-studio.svg"
+      "sourceUrl": "https://focusrite.com/products/scarlett-solo-studio",
+      "specsCheckedAt": "2026-12-04",
+      "listingReference": "https://www.amazon.es/dp/B0C5JPJJ2M/",
+      "listingCheckedAt": "2026-12-04",
+      "localizedName": "Focusrite Scarlett Solo Studio (4.ª generación)",
+      "illustration": "/img/gear/home-studio.svg",
+      "sourceKind": "manufacturer"
     },
     {
       "id": "audio-technica-ath-m20x",
@@ -579,25 +580,25 @@
       "illustration": "/img/gear/soundbars.svg"
     },
     {
-      "id": "bose-tv-speaker",
-      "name": "Bose TV Speaker",
+      "id": "bose-tv-speaker-2",
+      "name": "Bose TV Speaker (2nd Gen)",
       "category": "barras-sonido",
       "profile": "Escuchar los diálogos",
-      "description": "Bose combina un modo de diálogo con conexiones HDMI ARC, óptica y Bluetooth. Es una barra única; el módulo de graves compatible se compra aparte. Mide el hueco bajo la pantalla antes de elegir.",
+      "description": "Bose describe un tweeter central dedicado a la voz y un modo de diálogo que separa las voces del resto. Conecta por HDMI ARC (cable incluido) u óptica (cable aparte) y admite Bluetooth. Con unos 5,7 cm de alto, cabe bajo casi cualquier televisor.",
       "pros": [
         "Modo de diálogo",
-        "HDMI ARC y óptica",
-        "Bluetooth"
+        "Barra baja",
+        "Cable HDMI incluido"
       ],
       "cons": [
-        "Módulo de graves aparte",
-        "No es un sistema surround con altavoces traseros"
+        "Sin Wi-Fi ni app",
+        "Cable óptico aparte"
       ],
-      "sourceUrl": "https://assets.bose.com/content/dam/Bose_DAM/Web/consumer_electronics/global/products/speakers/bose_tv_speaker/pdf/852004_og_tv-speaker_es.pdf",
+      "sourceUrl": "https://www.bose.co.uk/p/home-theater/bose-tv-speaker-2nd-gen/TVSPKR2-SOUNDBAR.html",
       "sourceKind": "manufacturer",
-      "specsCheckedAt": "2026-10-12",
-      "listingReference": "https://www.amazon.es/dp/B086KKZYP1/",
-      "listingCheckedAt": "2026-10-06",
+      "specsCheckedAt": "2026-12-04",
+      "listingReference": "https://www.amazon.es/dp/B0HC7JV5DX/",
+      "listingCheckedAt": "2026-12-04",
       "illustration": "/img/gear/soundbars.svg"
     },
     {
@@ -605,7 +606,7 @@
       "name": "Sony HT-S40R",
       "category": "barras-sonido",
       "profile": "Un conjunto surround 5.1",
-      "description": "El conjunto incluye barra, subwoofer y altavoces traseros conectados a un amplificador inalámbrico. Ese amplificador necesita corriente y cables hacia los altavoces: «inalámbrico» no significa una habitación sin cables.",
+      "description": "El conjunto incluye barra, subwoofer y altavoces traseros conectados a un amplificador inalámbrico. Ese amplificador necesita corriente y cables hacia los altavoces: «inalámbrico» no significa una habitación sin cables. Este anuncio se vende en pack con un cable óptico Amazon Basics de 1 m.",
       "pros": [
         "Altavoces traseros incluidos",
         "Sistema 5.1"
@@ -617,8 +618,8 @@
       "sourceUrl": "https://www.sony.es/electronics/support/sound-bars-home-theater-systems-sound-bars-surround-speakers/ht-s40r",
       "sourceKind": "manufacturer",
       "specsCheckedAt": "2026-10-12",
-      "listingReference": "https://www.amazon.es/dp/B08Z4H7L2L/",
-      "listingCheckedAt": "2026-10-06",
+      "listingReference": "https://www.amazon.es/dp/B0BGGXFBCH/",
+      "listingCheckedAt": "2026-12-04",
       "illustration": "/img/gear/soundbars.svg"
     },
     {
@@ -687,25 +688,25 @@
       "illustration": "/img/gear/gira-discos.svg"
     },
     {
-      "id": "jbl-spinner-bt",
-      "name": "JBL Spinner BT",
+      "id": "project-e1-2-bt",
+      "name": "Pro-Ject E1.2 BT",
       "category": "tocadiscos",
       "profile": "Vinilo manual con salida inalámbrica",
-      "description": "Tocadiscos por correa con brazo manual, previo phono conmutable y transmisión Bluetooth. JBL indica aptX HD; para usarlo, el receptor también debe admitir ese códec. La conexión analógica sigue disponible.",
+      "description": "Tocadiscos por correa sin automatismos, con plato de aluminio, cápsula Pick it MM E montada, previo phono integrado y transmisor Bluetooth 5.4 con aptX HD, según Pro-Ject. Para aprovechar aptX HD, el receptor también debe admitir ese códec.",
       "pros": [
-        "Previo phono conmutable",
-        "Salida analógica",
-        "Bluetooth aptX HD compatible"
+        "Previo phono integrado",
+        "Bluetooth aptX HD compatible",
+        "Cápsula montada y ajustada"
       ],
       "cons": [
         "Colocación manual del brazo",
         "Altavoces aparte"
       ],
-      "sourceUrl": "https://www.jbl.es/SPINNER-BT.html",
+      "sourceUrl": "https://www.project-audio.com/wp-content/uploads/2025/07/E1.2-BT-EN.pdf",
       "sourceKind": "manufacturer",
-      "specsCheckedAt": "2026-10-12",
-      "listingReference": "https://www.amazon.es/dp/B0CQT1MSTR/",
-      "listingCheckedAt": "2026-10-06",
+      "specsCheckedAt": "2026-12-04",
+      "listingReference": "https://www.amazon.es/dp/B0HFS9CLC8/",
+      "listingCheckedAt": "2026-12-04",
       "illustration": "/img/gear/gira-discos.svg"
     },
     {
@@ -928,46 +929,46 @@
       "illustration": "/img/gear/presentes.svg"
     },
     {
-      "id": "soundcore-liberty-4-nc",
-      "name": "Soundcore Liberty 4 NC",
+      "id": "soundcore-liberty-5",
+      "name": "Soundcore Liberty 5",
       "category": "auriculares-cascos",
       "profile": "Auriculares de bolsillo con ANC",
-      "description": "Auriculares intraaurales con cancelación adaptativa y ajustes desde la app. Soundcore documenta LDAC y distintas opciones de ecualización. La comodidad y el sellado dependen de las almohadillas, no solo de la ficha.",
+      "description": "Auriculares intraaurales con cancelación de ruido y conexión a dos dispositivos. Soundcore indica hasta 8 h con ANC (32 h con el estuche) y compatibilidad con LDAC. La comodidad y el sellado dependen de las almohadillas, no solo de la ficha.",
       "pros": [
-        "Cancelación adaptativa",
-        "App con ajustes",
+        "Cancelación de ruido",
+        "Dos dispositivos a la vez",
         "LDAC compatible"
       ],
       "cons": [
         "Requieren buen sellado",
         "LDAC depende del dispositivo"
       ],
-      "sourceUrl": "https://www.soundcore.com/liberty-4-nc",
+      "sourceUrl": "https://service.soundcore.com/article-description/soundcore-Liberty-5-Earbuds-FAQ",
       "sourceKind": "manufacturer",
-      "specsCheckedAt": "2026-10-12",
-      "listingReference": "https://www.amazon.es/dp/B0BZV4QFP8/",
-      "listingCheckedAt": "2026-10-06",
+      "specsCheckedAt": "2026-12-04",
+      "listingReference": "https://www.amazon.es/dp/B0DT4F2NM9/",
+      "listingCheckedAt": "2026-12-04",
       "illustration": "/img/gear/auriculares.svg"
     },
     {
-      "id": "apple-airpods-4",
-      "name": "Apple AirPods 4",
+      "id": "apple-airpods-5",
+      "name": "Apple AirPods 5",
       "category": "auriculares-cascos",
       "profile": "Un iPhone y formato abierto",
-      "description": "AirPods 4 sin cancelación activa en esta variante. Su formato abierto no utiliza puntas de silicona. Las funciones de integración dependen de los dispositivos Apple; con Android se usan como auriculares Bluetooth con menos funciones.",
+      "description": "Según Apple, los AirPods 5 incorporan cancelación activa de ruido ya en el modelo base, con formato abierto, chip H2 y resistencia IP57. Las funciones de integración dependen de los dispositivos Apple; con Android se usan como auriculares Bluetooth con menos funciones.",
       "pros": [
         "Integración con Apple",
-        "Formato abierto"
+        "ANC en formato abierto"
       ],
       "cons": [
-        "Esta variante no tiene ANC",
-        "Funciones reducidas con Android"
+        "Funciones reducidas con Android",
+        "El formato abierto aísla menos"
       ],
-      "sourceUrl": "https://www.apple.com/shop/buy-airpods/airpods-4/without-active-noise-cancellation",
+      "sourceUrl": "https://www.apple.com/airpods-5/",
       "sourceKind": "manufacturer",
-      "specsCheckedAt": "2026-10-12",
-      "listingReference": "https://www.amazon.es/dp/B0DGHWD7CT/",
-      "listingCheckedAt": "2026-10-06",
+      "specsCheckedAt": "2026-12-04",
+      "listingReference": "https://www.amazon.es/dp/B0HJB6SQS3/",
+      "listingCheckedAt": "2026-12-04",
       "illustration": "/img/gear/auriculares.svg"
     },
     {
@@ -1571,8 +1572,8 @@
       "sourceUrl": "https://oss.boyamic.com/uploads/files/20250307/20250307094848525.pdf",
       "sourceKind": "manufacturer",
       "specsCheckedAt": "2026-10-12",
-      "listingReference": "https://www.amazon.es/dp/B00MPDYGBE/",
-      "listingCheckedAt": "2026-10-06",
+      "listingReference": "https://www.amazon.es/dp/B00MRMU2HU/",
+      "listingCheckedAt": "2026-12-04",
       "illustration": "/img/gear/microfones.svg"
     },
     {
@@ -2071,14 +2072,14 @@
         {
           "heading": "¿iPhone, Samsung u otro Android?",
           "paragraphs": [
-            "AirPods 4 y Galaxy Buds3 tienen funciones ligadas a sus ecosistemas. Con otro móvil pueden reproducir Bluetooth sin ofrecer las mismas opciones.",
-            "En AirPods 4 existen variantes con y sin ANC; la del catálogo es la que no incorpora cancelación activa."
+            "AirPods 5 y Galaxy Buds3 tienen funciones ligadas a sus ecosistemas. Con otro móvil pueden reproducir Bluetooth sin ofrecer las mismas opciones.",
+            "Según Apple, los AirPods 5 incluyen cancelación activa ya en el modelo base; la versión con estuche de carga inalámbrica añade más autonomía."
           ]
         },
         {
           "heading": "Cancelación de ruido en auriculares",
           "paragraphs": [
-            "P20i cubre la escucha básica sin ANC. Liberty 4 NC, WF-C710N y WF-1000XM5 añaden cancelación y ajustes distintos.",
+            "P20i cubre la escucha básica sin ANC. Liberty 5, WF-C710N y WF-1000XM5 añaden cancelación y ajustes distintos.",
             "Compara el conjunto: ajuste, controles y compatibilidad de la app. Una promesa de aislamiento no describe cómo quedarán en tus oídos."
           ]
         },
@@ -2100,7 +2101,7 @@
       "faq": [
         {
           "q": "¿Qué auriculares Bluetooth comparar por calidad-precio?",
-          "a": "P20i resuelve la escucha sin ANC; Liberty 4 NC y WF-C710N añaden cancelación. Compara el precio del día y las funciones que realmente puedes usar con tu móvil."
+          "a": "P20i resuelve la escucha sin ANC; Liberty 5 y WF-C710N añaden cancelación. Compara el precio del día y las funciones que realmente puedes usar con tu móvil."
         },
         {
           "q": "¿Auriculares de bolsillo o cascos de diadema?",
@@ -2120,9 +2121,9 @@
       "metaDescription": "Siete opciones de bolsillo, de formato abierto y de conducción ósea: ajuste, móvil, ANC y uso diario.",
       "productIds": [
         "soundcore-p20i",
-        "soundcore-liberty-4-nc",
+        "soundcore-liberty-5",
         "sony-wf-c710n",
-        "apple-airpods-4",
+        "apple-airpods-5",
         "samsung-galaxy-buds3",
         "shokz-openrun",
         "sony-wf-1000xm5"
@@ -2151,9 +2152,9 @@
       ],
       "badges": {
         "soundcore-p20i": "Uso básico de bolsillo",
-        "soundcore-liberty-4-nc": "Auriculares de bolsillo con ANC",
+        "soundcore-liberty-5": "Auriculares de bolsillo con ANC",
         "sony-wf-c710n": "Desplazamientos y formato compacto",
-        "apple-airpods-4": "Un iPhone y formato abierto",
+        "apple-airpods-5": "Un iPhone y formato abierto",
         "samsung-galaxy-buds3": "Un móvil Galaxy",
         "shokz-openrun": "Deporte con el oído abierto",
         "sony-wf-1000xm5": "Viajes con auriculares de bolsillo"
@@ -2169,9 +2170,9 @@
         ],
         "rowProducts": [
           "soundcore-p20i",
-          "soundcore-liberty-4-nc",
+          "soundcore-liberty-5",
           "sony-wf-c710n",
-          "apple-airpods-4",
+          "apple-airpods-5",
           "samsung-galaxy-buds3",
           "shokz-openrun",
           "sony-wf-1000xm5"
@@ -2184,9 +2185,9 @@
             "No son la opción para priorizar ANC"
           ],
           [
-            "Soundcore Liberty 4 NC",
+            "Soundcore Liberty 5",
             "Auriculares de bolsillo con ANC",
-            "Cancelación adaptativa",
+            "Cancelación de ruido",
             "Requieren buen sellado"
           ],
           [
@@ -2196,10 +2197,10 @@
             "La cancelación no elimina todos los sonidos"
           ],
           [
-            "Apple AirPods 4",
+            "Apple AirPods 5",
             "Un iPhone y formato abierto",
             "Integración con Apple",
-            "Esta variante no tiene ANC"
+            "Funciones reducidas con Android"
           ],
           [
             "Samsung Galaxy Buds3",
@@ -2227,7 +2228,7 @@
         "regalos-para-amantes-musica"
       ],
       "publishedAt": "2026-10-12",
-      "updatedAt": "2026-10-12"
+      "updatedAt": "2026-12-04"
     },
     {
       "slug": "auriculares-para-ninos",
@@ -2754,7 +2755,7 @@
         {
           "heading": "Escucha lo que sueles ver",
           "paragraphs": [
-            "Para diálogos, compara los modos de voz de una barra sencilla. Bose TV Speaker se centra en ese uso; HW-B400F ocupa menos espacio que un sistema con subwoofer.",
+            "Para diálogos, compara los modos de voz de una barra sencilla. Bose TV Speaker (2nd Gen) se centra en ese uso; HW-B400F ocupa menos espacio que un sistema con subwoofer.",
             "HW-B46CF añade subwoofer y HT-S40R un conjunto con altavoces traseros. Beam Gen 2 combina TV y reproducción por Wi-Fi; confirma la segunda generación y los formatos compatibles.",
             "Dolby Atmos depende también del contenido, de la TV y de cómo sale el audio. El logotipo de la barra no crea un formato que la fuente no está enviando."
           ]
@@ -2763,7 +2764,7 @@
       "faq": [
         {
           "q": "¿Qué barra elegir para entender los diálogos?",
-          "a": "Compara modos de voz, colocación y ajuste de volumen. Bose TV Speaker es una opción orientada a diálogos; ninguna barra garantiza resolver cualquier mezcla de audio."
+          "a": "Compara modos de voz, colocación y ajuste de volumen. Bose TV Speaker (2nd Gen) es una opción orientada a diálogos; ninguna barra garantiza resolver cualquier mezcla de audio."
         },
         {
           "q": "¿HDMI ARC o salida óptica?",
@@ -2788,7 +2789,7 @@
       "productIds": [
         "samsung-hw-b400f",
         "samsung-hw-b46cf",
-        "bose-tv-speaker",
+        "bose-tv-speaker-2",
         "sony-ht-s40r",
         "sonos-beam-gen-2"
       ],
@@ -2812,7 +2813,7 @@
       "badges": {
         "samsung-hw-b400f": "Una primera barra de sonido",
         "samsung-hw-b46cf": "Películas con subwoofer",
-        "bose-tv-speaker": "Escuchar los diálogos",
+        "bose-tv-speaker-2": "Escuchar los diálogos",
         "sony-ht-s40r": "Un conjunto surround 5.1",
         "sonos-beam-gen-2": "TV y música por Wi-Fi"
       },
@@ -2828,7 +2829,7 @@
         "rowProducts": [
           "samsung-hw-b400f",
           "samsung-hw-b46cf",
-          "bose-tv-speaker",
+          "bose-tv-speaker-2",
           "sony-ht-s40r",
           "sonos-beam-gen-2"
         ],
@@ -2846,10 +2847,10 @@
             "El subwoofer ocupa espacio"
           ],
           [
-            "Bose TV Speaker",
+            "Bose TV Speaker (2nd Gen)",
             "Escuchar los diálogos",
             "Modo de diálogo",
-            "Módulo de graves aparte"
+            "Sin Wi-Fi ni app"
           ],
           [
             "Sony HT-S40R",
@@ -2871,7 +2872,7 @@
         "altavoces-bluetooth-casa"
       ],
       "publishedAt": "2026-10-12",
-      "updatedAt": "2026-10-12"
+      "updatedAt": "2026-12-04"
     },
     {
       "slug": "auriculares-para-television",
@@ -3066,7 +3067,7 @@
           "heading": "¿Manual o automático?",
           "paragraphs": [
             "En un automático, el mecanismo coloca y retira el brazo. En un modelo manual lo haces tú y puede haber ajustes de fuerza de apoyo y antiskating. La parada automática no siempre significa retorno automático del brazo.",
-            "LP60X y PS-LX3BT proponen manejo automático. LS-300 incluye altavoces y receptor Bluetooth; ese receptor no transmite vinilos a auriculares. LP120X y Spinner BT piden una colocación manual del brazo.",
+            "LP60X y PS-LX3BT proponen manejo automático. LS-300 incluye altavoces y receptor Bluetooth; ese receptor no transmite vinilos a auriculares. LP120X y E1.2 BT piden una colocación manual del brazo.",
             "La salida USB del LP120X permite digitalizar con un ordenador y software; no es una entrada para reproducir archivos desde una memoria USB."
           ]
         }
@@ -3097,7 +3098,7 @@
         "lenco-ls300",
         "sony-ps-lx3bt",
         "audio-technica-at-lp120x",
-        "jbl-spinner-bt"
+        "project-e1-2-bt"
       ],
       "quickPicks": [
         {
@@ -3121,7 +3122,7 @@
         "lenco-ls300": "Empezar con altavoces incluidos",
         "sony-ps-lx3bt": "Vinilo automático con Bluetooth",
         "audio-technica-at-lp120x": "Control manual y digitalización",
-        "jbl-spinner-bt": "Vinilo manual con salida inalámbrica"
+        "project-e1-2-bt": "Vinilo manual con salida inalámbrica"
       },
       "comparison": {
         "heading": "Comparación rápida",
@@ -3137,7 +3138,7 @@
           "lenco-ls300",
           "sony-ps-lx3bt",
           "audio-technica-at-lp120x",
-          "jbl-spinner-bt"
+          "project-e1-2-bt"
         ],
         "rows": [
           [
@@ -3165,9 +3166,9 @@
             "Exige ajustes y manejo manual"
           ],
           [
-            "JBL Spinner BT",
+            "Pro-Ject E1.2 BT",
             "Vinilo manual con salida inalámbrica",
-            "Previo phono conmutable",
+            "Previo phono integrado",
             "Colocación manual del brazo"
           ]
         ],
@@ -3178,7 +3179,7 @@
         "altavoces-bluetooth-casa"
       ],
       "publishedAt": "2026-10-12",
-      "updatedAt": "2026-10-12"
+      "updatedAt": "2026-12-04"
     },
     {
       "slug": "amplificador-para-tocadiscos",
@@ -3418,7 +3419,7 @@
       "metaDescription": "Voz, guitarra y primeras demos: micrófono, interfaz, monitorización y accesorios para un conjunto pequeño.",
       "productIds": [
         "samson-q2u",
-        "focusrite-scarlett-solo-4",
+        "focusrite-scarlett-solo-studio-4",
         "audio-technica-ath-m20x",
         "audio-technica-ath-m50xbt2",
         "presonus-eris-3-5",
@@ -3432,7 +3433,7 @@
           "note": "Empezar por USB y conservar XLR"
         },
         {
-          "productId": "focusrite-scarlett-solo-4",
+          "productId": "focusrite-scarlett-solo-studio-4",
           "label": "Interfaz",
           "note": "Voz por XLR e instrumento"
         },
@@ -3444,7 +3445,7 @@
       ],
       "badges": {
         "samson-q2u": "Empezar por USB y conservar XLR",
-        "focusrite-scarlett-solo-4": "Voz por XLR e instrumento",
+        "focusrite-scarlett-solo-studio-4": "Voz por XLR e instrumento",
         "audio-technica-ath-m20x": "Monitorización con cable",
         "audio-technica-ath-m50xbt2": "Escucha y grabación con cable",
         "presonus-eris-3-5": "Un escritorio de grabación",
@@ -3462,7 +3463,7 @@
         ],
         "rowProducts": [
           "samson-q2u",
-          "focusrite-scarlett-solo-4",
+          "focusrite-scarlett-solo-studio-4",
           "audio-technica-ath-m20x",
           "audio-technica-ath-m50xbt2",
           "presonus-eris-3-5",
@@ -3477,9 +3478,9 @@
             "Los accesorios y el conector USB deben confirmarse en la oferta concreta"
           ],
           [
-            "Focusrite Scarlett Solo (4.ª generación)",
+            "Focusrite Scarlett Solo Studio (4.ª generación)",
             "Voz por XLR e instrumento",
-            "Una entrada de micrófono XLR y otra de instrumento",
+            "Interfaz, micrófono y auriculares",
             "Solo una entrada de micrófono"
           ],
           [
@@ -3520,7 +3521,7 @@
         "auriculares-diadema"
       ],
       "publishedAt": "2026-10-12",
-      "updatedAt": "2026-10-12"
+      "updatedAt": "2026-12-04"
     },
     {
       "slug": "microfonos-usb-podcast-streaming",

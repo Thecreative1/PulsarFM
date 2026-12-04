@@ -27,7 +27,7 @@ Neon allowed on the page frame (all in `assets/recommendations.css`, "Brand edge
 
 Keep calm: article body text, checklists, product cards, the comparison table and FAQs — no glow, no animation. Transitions respect `prefers-reduced-motion`.
 
-**Exception agreed with the owner (06/10/2026): product illustrations pulse.** Amazon photos can't be used (Associates terms), so each card shows its category illustration from `img/gear/` (auscultadores, colunas, soundbars, gira-discos, home-studio, acessorios — mapped in `categoryImages` in `data/affiliates.json`). They follow the hub illustration's rules: 480×360, same palette and background, a subtle opacity pulse inside the SVG, and `prefers-reduced-motion` turns it off. The card frame, text and CTA stay static.
+**Exception agreed with the owner (06/10/2026): product illustrations pulse.** Since 04/12/2026 a card shows the real product photo when Amazon's API provides one (see "Product photo stage" below); otherwise it shows its category illustration from `img/gear/` (auscultadores, colunas, soundbars, gira-discos, home-studio, acessorios — mapped in `categoryImages` in `data/affiliates.json`). They follow the hub illustration's rules: 480×360, same palette and background, a subtle opacity pulse inside the SVG, and `prefers-reduced-motion` turns it off. The card frame, text and CTA stay static.
 
 **Category bar** (`.guide-nav`, under the header on every `/recomendacoes/` page, added 06/10/2026 at the owner's request): the guides as neon pills (emoji `navIcon` + short `navLabel`). Outlined and quiet at rest since 04/11/2026, so the object and the title lead; pink glow on hover and neon green with glow for the current guide, like the genre filter on the radio home page (it is frame, not reading surface). On desktop the pills wrap onto more rows (like the radio's genre filter) so no guide is ever hidden; below 900px they stay on one row that scrolls sideways with a fade on the right, and `affiliate-analytics.js` centres the current guide on load. No hamburger menu.
 
@@ -54,3 +54,19 @@ Every guide and product category has its own illustration in `img/gear/`: a 3D w
 - **Accessibility:** the `<title>` describes the object ("… em wireframe azul"). In product cards the `alt` comes from `categoryImages`; in the hub list the image is decorative (`alt=""`).
 - **Check it alone** in the browser at full size and at 150px (hub thumbnail size) before wiring it up. If the object isn't recognisable at a glance, redraw — early drafts here produced a speaker that read as a robot face and RCA plugs that read as scissors.
 - Wire it up: `categoryImages` in `data/affiliates.json` (product cards) and `illustration` on the article (hub list). The generator fails if a guide's illustration file is missing or a published product's category has no illustration.
+
+## Product photo stage
+
+Built with the owner over a long prototype session on 04/12/2026 (they wanted a "wow" that is still PulsarFM, not a shop). Guide headers, the hub and the category art keep the wireframes; product cards show the real Amazon photo on the same Tron floor. Code: `tools/product_stage.py` (markup), `assets/recommendations.css` ("Product photo stage" block), `assets/product-stage.js` (motion). Data and Amazon rules: `docs/AFILIADOS.md`, "Fotografias dos produtos".
+
+What a card shows (desktop, stage at least ~440px wide):
+
+- **The screen:** a white panel shaped like the photo (`--ar`), floating in 3D (`translateZ`, resting `rotateY ±12deg` that alternates by card side) with a lit edge behind it and a slow 8s sway. The photo sits inside with a 6% margin, `object-fit: contain`, never cropped, filtered or recoloured. It powers on like a CRT when the card is well into view.
+- **The code column:** the product's real data typed as JSON beside the photo (`$ pulsar --scan <ASIN>`, the comparison columns, source and check date, `> sinal ok_`). It sits on the side opposite the photo and is never behind it. After typing it dims to background.
+- **Callouts:** up to three spec labels from the comparison table: one above the photo, the shortest beside it, one below (with two: above and below). Each has a target on the product; never put a label over the photo.
+- **Lines, owner's rules:** at rest it stays calm: every 3.6s one callout flashes and its line blinks on and fades. With the mouse over the card it tilts with the cursor and the scanner runs: one callout lit at a time, the others dimmed, its line drawing itself to the part, every 2.8s; hovering a callout picks it. Inside the photo the line turns darker blue (`#1f8fff`) so it reads on white. One line at a time, never all three: three at once was judged too heavy.
+- **Credit:** a small HUD chip `SRC · Imagem: Amazon.es` (ES: `Imagen`) with a live dot, a light sweep and signal bars, under the code. It must always say the image is Amazon's.
+
+Narrow stages (phones, and the two-column layout between 861 and 1199px, where the stage is only ~335–435px): the photo on top, callouts in a row under it, no code and no lines. Without JavaScript everything is simply shown (the script adds `.stage-js` before hiding anything). `prefers-reduced-motion`: no tilt, sway, CRT, typing or flashes; hovering a callout still shows its line, static. Off-screen cards are not drawn.
+
+Lessons from the prototype: a centred photo hides the code, so the photo sits off-centre and the code gets its own column; a list of labels on one side felt static, labels pointing at different spots felt alive; lines across the whole photo, or all lines at once, are visually heavy.

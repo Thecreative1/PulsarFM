@@ -73,7 +73,7 @@
       "status": "published",
       "linkType": "affiliate",
       "merchant": "amazon-es",
-      "asin": "B0BTJD6LCL",
+      "asin": "B0BTJ9WHL9",
       "name": "Sony WH-CH520",
       "category": "Auscultadores",
       "description": "A porta de entrada sem fios: leves, on-ear e com até 50 horas de autonomia segundo a Sony. Não têm cancelamento de ruído e as almofadas apoiam-se sobre a orelha, o que nem todas as pessoas acham confortável em sessões muito longas.",
@@ -90,8 +90,8 @@
       "price": null,
       "source": {
         "type": "manual",
-        "checkedAt": "2026-10-06",
-        "referenceUrl": "https://www.amazon.es/dp/B0BTJD6LCL/"
+        "checkedAt": "2026-12-04",
+        "referenceUrl": "https://www.amazon.es/dp/B0BTJ9WHL9/"
       }
     },
     {
@@ -225,7 +225,7 @@
       "status": "published",
       "linkType": "affiliate",
       "merchant": "amazon-es",
-      "asin": "B0DXKMXPXW",
+      "asin": "B0DXKQY8XT",
       "name": "JBL Flip 7",
       "category": "Colunas Bluetooth",
       "description": "O formato garrafa de sempre, agora com IP68 contra água e pó. A JBL indica até 16 horas com o Playtime Boost ligado, e liga-se a outras colunas JBL compatíveis com Auracast. É o meio-termo sensato entre levar no bolso e encher um jardim de som.",
@@ -241,8 +241,8 @@
       "price": null,
       "source": {
         "type": "manual",
-        "checkedAt": "2026-10-06",
-        "referenceUrl": "https://www.amazon.es/dp/B0DXKMXPXW/"
+        "checkedAt": "2026-12-04",
+        "referenceUrl": "https://www.amazon.es/dp/B0DXKQY8XT/"
       }
     },
     {
@@ -345,28 +345,29 @@
       }
     },
     {
-      "id": "bose-tv-speaker",
+      "id": "bose-tv-speaker-2",
       "status": "published",
       "linkType": "affiliate",
       "merchant": "amazon-es",
-      "asin": "B086KKZYP1",
-      "name": "Bose TV Speaker",
+      "asin": "B0HC7JV5DX",
+      "name": "Bose TV Speaker (2nd Gen)",
       "category": "Soundbars",
-      "description": "Pensada para uma coisa: perceber o que os atores dizem. Barra única com HDMI ARC, ótico (cabo incluído), entrada auxiliar e Bluetooth, com pouco mais de 5 cm de altura. Aceita um subwoofer Bose opcional, vendido à parte, se um dia os graves fizerem falta.",
+      "description": "Pensada para uma coisa: perceber o que os atores dizem. Segundo a Bose, tem um tweeter central dedicado à voz e um modo de diálogo que separa as vozes do resto. Liga por HDMI ARC (cabo incluído) ou por ótico (cabo à parte) e recebe música por Bluetooth. Fica-se pelos 5,7 cm de altura, o que cabe debaixo de quase qualquer televisor.",
       "bestFor": "Perceber os diálogos",
       "pros": [
-        "Diálogos claros",
+        "Modo de diálogo",
         "Barra baixa",
-        "Cabo ótico incluído"
+        "Cabo HDMI incluído"
       ],
       "cons": [
-        "Subwoofer só opcional, vendido à parte"
+        "Sem Wi-Fi nem app",
+        "Cabo ótico vendido à parte"
       ],
       "price": null,
       "source": {
         "type": "manual",
-        "checkedAt": "2026-10-06",
-        "referenceUrl": "https://www.amazon.es/dp/B086KKZYP1/"
+        "checkedAt": "2026-12-04",
+        "referenceUrl": "https://www.amazon.es/dp/B0HC7JV5DX/"
       }
     },
     {
@@ -374,10 +375,10 @@
       "status": "published",
       "linkType": "affiliate",
       "merchant": "amazon-es",
-      "asin": "B08Z4H7L2L",
+      "asin": "B0BGGXFBCH",
       "name": "Sony HT-S40R",
       "category": "Soundbars",
-      "description": "Som surround sem passar cabos até ao sofá: as colunas traseiras ligam sem fios a um pequeno amplificador, que precisa de uma tomada perto delas. Inclui barra, subwoofer com fios e cabo HDMI. HDMI ARC, ótico, Bluetooth e USB, com modo noturno e modo de voz.",
+      "description": "Som surround sem passar cabos até ao sofá: as colunas traseiras ligam sem fios a um pequeno amplificador, que precisa de uma tomada perto delas. Inclui barra, subwoofer com fios e cabo HDMI. HDMI ARC, ótico, Bluetooth e USB, com modo noturno e modo de voz. Esta listagem vem em pacote com um cabo ótico Amazon Basics de 1 m.",
       "bestFor": "Surround 5.1 real",
       "pros": [
         "Traseiras sem fios",
@@ -390,8 +391,8 @@
       "price": null,
       "source": {
         "type": "manual",
-        "checkedAt": "2026-10-06",
-        "referenceUrl": "https://www.amazon.es/dp/B08Z4H7L2L/"
+        "checkedAt": "2026-12-04",
+        "referenceUrl": "https://www.amazon.es/dp/B0BGGXFBCH/"
       }
     },
     {
@@ -527,17 +528,17 @@
       }
     },
     {
-      "id": "jbl-spinner-bt",
+      "id": "project-e1-2-bt",
       "status": "published",
       "linkType": "affiliate",
       "merchant": "amazon-es",
-      "asin": "B0CQT1MSTR",
-      "name": "JBL Spinner BT",
+      "asin": "B0HFS9CLC8",
+      "name": "Pro-Ject E1.2 BT",
       "category": "Gira-discos",
-      "description": "Para quem gosta do ritual: manual, de correia, com prato e braço em alumínio. Tem pré-amplificador phono integrado e saídas analógicas para o sistema que já tens, mais Bluetooth com aptX HD para quando o cabo não chega.",
+      "description": "Para quem gosta do ritual: sem automatismos, de correia, com prato de alumínio e a cápsula Pick it MM E já afinada. Segundo a Pro-Ject, traz pré-amplificador phono integrado, cabos phono e um transmissor Bluetooth 5.4 com aptX HD, para mandar o vinil para colunas ou auscultadores sem fios.",
       "bestFor": "Quem gosta do ritual manual",
       "pros": [
-        "Prato e braço em alumínio",
+        "Prato em alumínio",
         "Pré-amplificador integrado",
         "Bluetooth aptX HD"
       ],
@@ -547,8 +548,8 @@
       "price": null,
       "source": {
         "type": "manual",
-        "checkedAt": "2026-10-06",
-        "referenceUrl": "https://www.amazon.es/dp/B0CQT1MSTR/"
+        "checkedAt": "2026-12-04",
+        "referenceUrl": "https://www.amazon.es/dp/B0HFS9CLC8/"
       }
     },
     {
@@ -577,28 +578,29 @@
       }
     },
     {
-      "id": "focusrite-scarlett-solo-4",
+      "id": "focusrite-scarlett-solo-studio-4",
       "status": "published",
       "linkType": "affiliate",
       "merchant": "amazon-es",
-      "asin": "B0C5JSHP7M",
-      "name": "Focusrite Scarlett Solo (4.ª geração)",
+      "asin": "B0C5JPJJ2M",
+      "name": "Focusrite Scarlett Solo Studio (4.ª geração)",
       "category": "Home Studio",
-      "description": "A interface de entrada mais comum nos home studios: uma entrada de microfone XLR e uma de instrumento, para gravar voz e guitarra, com USB-C e saídas para monitores e auscultadores. Se precisares de dois microfones ao mesmo tempo, salta para a Scarlett 2i2.",
-      "bestFor": "Gravar voz e guitarra",
+      "description": "A Scarlett Solo de 4.ª geração em pacote. Segundo a Focusrite, a caixa traz a interface, um microfone condensador CM25 MkIII com filtro anti-pop, cabo XLR de 3 m e auscultadores fechados SH-450. A interface tem uma entrada de microfone XLR e uma de instrumento, USB-C e saídas para monitores e auscultadores. Se já tens microfone e auscultadores, estás a pagar duas vezes; se precisares de dois microfones ao mesmo tempo, salta para a Scarlett 2i2.",
+      "bestFor": "Gravar voz e guitarra, começar do zero",
       "pros": [
         "Entrada XLR e de instrumento",
-        "USB-C",
-        "Saídas para monitores e auscultadores"
+        "Microfone e auscultadores incluídos",
+        "USB-C"
       ],
       "cons": [
-        "Só um microfone de cada vez"
+        "Só um microfone de cada vez",
+        "Repete peças se já tens microfone e auscultadores"
       ],
       "price": null,
       "source": {
         "type": "manual",
-        "checkedAt": "2026-10-06",
-        "referenceUrl": "https://www.amazon.es/dp/B0C5JSHP7M/"
+        "checkedAt": "2026-12-04",
+        "referenceUrl": "https://www.amazon.es/dp/B0C5JPJJ2M/"
       }
     },
     {
@@ -947,18 +949,19 @@
       }
     },
     {
-      "id": "soundcore-liberty-4-nc",
+      "id": "soundcore-liberty-5",
       "status": "published",
       "linkType": "affiliate",
       "merchant": "amazon-es",
-      "asin": "B0BZV4QFP8",
-      "name": "Soundcore Liberty 4 NC",
+      "asin": "B0DT4F2NM9",
+      "name": "Soundcore Liberty 5",
       "category": "Auriculares",
-      "description": "Cancelamento de ruído adaptativo por um preço de gama baixa. Segundo a Soundcore, reduz até 98,5% do ruído e ajusta-se em tempo real ao ouvido e ao ambiente. É a escolha para quem quer silêncio no metro sem pagar a marca.",
+      "description": "Cancelamento de ruído por um preço de gama baixa. Segundo a Soundcore, dão até 8 horas com o cancelamento ligado (32 com a caixa), ligam-se a dois aparelhos ao mesmo tempo e suportam LDAC. É a escolha para quem quer silêncio no metro sem pagar a marca.",
       "bestFor": "Cancelamento de ruído com orçamento curto",
       "pros": [
-        "Cancelamento adaptativo",
-        "Bom preço"
+        "Cancelamento de ruído",
+        "Ligação a dois aparelhos",
+        "Boa autonomia"
       ],
       "cons": [
         "Marca menos conhecida do que Sony ou Apple"
@@ -966,8 +969,8 @@
       "price": null,
       "source": {
         "type": "manual",
-        "checkedAt": "2026-10-06",
-        "referenceUrl": "https://www.amazon.es/dp/B0BZV4QFP8/"
+        "checkedAt": "2026-12-04",
+        "referenceUrl": "https://www.amazon.es/dp/B0DT4F2NM9/"
       }
     },
     {
@@ -996,28 +999,28 @@
       }
     },
     {
-      "id": "apple-airpods-4",
+      "id": "apple-airpods-5",
       "status": "published",
       "linkType": "affiliate",
       "merchant": "amazon-es",
-      "asin": "B0DGHWD7CT",
-      "name": "Apple AirPods 4",
+      "asin": "B0HJB6SQS3",
+      "name": "Apple AirPods 5",
       "category": "Auriculares",
-      "description": "Os auriculares óbvios para quem tem iPhone: emparelham num toque e passam sozinhos de um aparelho Apple para outro. Formato aberto, sem pontas de silicone, com chip H2 e áudio espacial personalizado. Esta versão não tem cancelamento de ruído; há uma variante com, mais cara.",
+      "description": "Os auriculares óbvios para quem tem iPhone: emparelham num toque e passam sozinhos de um aparelho Apple para outro. Formato aberto, chip H2 e, segundo a Apple, cancelamento ativo de ruído já no modelo base, com até 4 horas por carga (20 com a caixa) e resistência IP57. Esta é a versão com caixa USB-C; a de carregamento sem fios custa mais.",
       "bestFor": "Quem tem iPhone",
       "pros": [
         "Integração com iPhone",
-        "Formato aberto, leve"
+        "Cancelamento de ruído num formato aberto"
       ],
       "cons": [
-        "Sem cancelamento de ruído nesta versão",
-        "Com Android perdem funções"
+        "Com Android perdem funções",
+        "O formato aberto isola menos do que pontas de silicone"
       ],
       "price": null,
       "source": {
         "type": "manual",
-        "checkedAt": "2026-10-06",
-        "referenceUrl": "https://www.amazon.es/dp/B0DGHWD7CT/"
+        "checkedAt": "2026-12-04",
+        "referenceUrl": "https://www.amazon.es/dp/B0HJB6SQS3/"
       }
     },
     {
@@ -1745,7 +1748,7 @@
       "status": "published",
       "linkType": "affiliate",
       "merchant": "amazon-es",
-      "asin": "B00MPDYGBE",
+      "asin": "B00MRMU2HU",
       "name": "BOYA BY-M1",
       "category": "Microfones",
       "description": "O microfone de lapela mais usado por quem está a começar: prende-se à roupa, capta em todas as direções e tem 6 metros de cabo com jack de 3,5 mm de 4 polos, para telemóvel ou câmara. Num telemóvel sem jack precisa de adaptador. Funciona com uma pilha LR44, incluída.",
@@ -1763,8 +1766,8 @@
       "price": null,
       "source": {
         "type": "manual",
-        "checkedAt": "2026-10-06",
-        "referenceUrl": "https://www.amazon.es/dp/B00MPDYGBE/"
+        "checkedAt": "2026-12-04",
+        "referenceUrl": "https://www.amazon.es/dp/B00MRMU2HU/"
       }
     },
     {

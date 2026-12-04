@@ -1,0 +1,677 @@
+{
+  "note": "Where each spec callout points on the product photo: per product id and comparison column, [x, y] as fractions of the photo (0,0 top left). Picked by eye on the photos from data/product-images.json; check again if Amazon changes a product's main photo. A column without a point shows its callout without a line.",
+  "products": {
+    "sony-wh-ch520": {
+      "Formato": [
+        0.3,
+        0.65
+      ],
+      "Cancelamento de ruído": [
+        0.55,
+        0.55
+      ],
+      "Autonomia (fabricante)": [
+        0.6,
+        0.15
+      ]
+    },
+    "sony-wh-ch720n": {
+      "Formato": [
+        0.3,
+        0.6
+      ],
+      "Cancelamento de ruído": [
+        0.65,
+        0.55
+      ],
+      "Autonomia (fabricante)": [
+        0.5,
+        0.12
+      ]
+    },
+    "soundcore-space-one": {
+      "Formato": [
+        0.3,
+        0.65
+      ],
+      "Cancelamento de ruído": [
+        0.6,
+        0.5
+      ],
+      "Autonomia (fabricante)": [
+        0.45,
+        0.12
+      ]
+    },
+    "sony-wh-1000xm5": {
+      "Formato": [
+        0.3,
+        0.65
+      ],
+      "Cancelamento de ruído": [
+        0.7,
+        0.65
+      ],
+      "Autonomia (fabricante)": [
+        0.5,
+        0.2
+      ]
+    },
+    "soundcore-p20i": {
+      "Formato": [
+        0.3,
+        0.15
+      ],
+      "Cancelamento de ruído": [
+        0.65,
+        0.22
+      ]
+    },
+    "soundcore-liberty-5": {
+      "Formato": [
+        0.25,
+        0.45
+      ],
+      "Cancelamento de ruído": [
+        0.65,
+        0.65
+      ]
+    },
+    "apple-airpods-5": {
+      "Formato": [
+        0.3,
+        0.4
+      ],
+      "Cancelamento de ruído": [
+        0.7,
+        0.35
+      ]
+    },
+    "shokz-openrun": {
+      "Formato": [
+        0.25,
+        0.5
+      ],
+      "Cancelamento de ruído": [
+        0.8,
+        0.42
+      ]
+    },
+    "earfun-kids-com-fio": {
+      "Ligação": [
+        0.1,
+        0.15
+      ],
+      "Volume": [
+        0.65,
+        0.6
+      ]
+    },
+    "jbl-junior-320": {
+      "Ligação": [
+        0.7,
+        0.75
+      ],
+      "Volume": [
+        0.45,
+        0.55
+      ]
+    },
+    "belkin-soundform-mini": {
+      "Ligação": [
+        0.45,
+        0.62
+      ],
+      "Volume": [
+        0.75,
+        0.3
+      ]
+    },
+    "philips-tak4200": {
+      "Ligação": [
+        0.3,
+        0.85
+      ],
+      "Volume": [
+        0.4,
+        0.15
+      ]
+    },
+    "jbl-junior-320-bt": {
+      "Ligação": [
+        0.6,
+        0.8
+      ],
+      "Volume": [
+        0.45,
+        0.15
+      ]
+    },
+    "alpine-muffy-baby": {
+      "Ligação": [
+        0.2,
+        0.72
+      ],
+      "Volume": [
+        0.35,
+        0.55
+      ]
+    },
+    "jbl-go-5": {
+      "Bateria": [
+        0.5,
+        0.55
+      ],
+      "Autonomia (fabricante)": [
+        0.45,
+        0.85
+      ],
+      "Proteção": [
+        0.85,
+        0.25
+      ]
+    },
+    "jbl-flip-7": {
+      "Bateria": [
+        0.3,
+        0.5
+      ],
+      "Autonomia (fabricante)": [
+        0.3,
+        0.8
+      ],
+      "Proteção": [
+        0.3,
+        0.15
+      ]
+    },
+    "marshall-emberton-iii": {
+      "Bateria": [
+        0.3,
+        0.6
+      ],
+      "Autonomia (fabricante)": [
+        0.7,
+        0.55
+      ],
+      "Proteção": [
+        0.2,
+        0.35
+      ]
+    },
+    "marshall-acton-iv": {
+      "Bateria": [
+        0.5,
+        0.55
+      ]
+    },
+    "logitech-z150": {
+      "Configuração": [
+        0.2,
+        0.45
+      ],
+      "Ligações": [
+        0.7,
+        0.65
+      ]
+    },
+    "creative-pebble-v3": {
+      "Configuração": [
+        0.25,
+        0.35
+      ],
+      "Ligações": [
+        0.6,
+        0.4
+      ]
+    },
+    "creative-pebble-plus": {
+      "Configuração": [
+        0.5,
+        0.3
+      ],
+      "Ligações": [
+        0.75,
+        0.55
+      ]
+    },
+    "creative-pebble-x": {
+      "Configuração": [
+        0.25,
+        0.55
+      ],
+      "Ligações": [
+        0.65,
+        0.5
+      ]
+    },
+    "logitech-z407": {
+      "Configuração": [
+        0.65,
+        0.3
+      ],
+      "Ligações": [
+        0.75,
+        0.75
+      ]
+    },
+    "edifier-r1280db": {
+      "Configuração": [
+        0.6,
+        0.45
+      ],
+      "Ligações": [
+        0.3,
+        0.45
+      ]
+    },
+    "edifier-m60": {
+      "Configuração": [
+        0.3,
+        0.5
+      ],
+      "Ligações": [
+        0.65,
+        0.55
+      ]
+    },
+    "audioengine-a2-plus": {
+      "Configuração": [
+        0.35,
+        0.4
+      ],
+      "Ligações": [
+        0.7,
+        0.45
+      ]
+    },
+    "samsung-hw-b46cf": {
+      "Configuração": [
+        0.25,
+        0.52
+      ],
+      "Subwoofer": [
+        0.78,
+        0.25
+      ],
+      "Ligações": [
+        0.85,
+        0.72
+      ]
+    },
+    "bose-tv-speaker-2": {
+      "Configuração": [
+        0.5,
+        0.55
+      ],
+      "Subwoofer": [
+        0.3,
+        0.7
+      ],
+      "Ligações": [
+        0.85,
+        0.38
+      ]
+    },
+    "sony-ht-s40r": {
+      "Configuração": [
+        0.45,
+        0.45
+      ],
+      "Subwoofer": [
+        0.25,
+        0.4
+      ],
+      "Ligações": [
+        0.7,
+        0.5
+      ]
+    },
+    "sonos-beam-gen-2": {
+      "Configuração": [
+        0.55,
+        0.38
+      ],
+      "Subwoofer": [
+        0.25,
+        0.42
+      ],
+      "Ligações": [
+        0.85,
+        0.42
+      ]
+    },
+    "sennheiser-rs-175": {
+      "Ligação": [
+        0.6,
+        0.8
+      ],
+      "Destaque": [
+        0.4,
+        0.45
+      ]
+    },
+    "audio-technica-at-lp60x": {
+      "Funcionamento": [
+        0.8,
+        0.45
+      ],
+      "Colunas incluídas": [
+        0.3,
+        0.85
+      ],
+      "Sem fios": [
+        0.75,
+        0.85
+      ]
+    },
+    "lenco-ls300": {
+      "Funcionamento": [
+        0.5,
+        0.55
+      ],
+      "Colunas incluídas": [
+        0.1,
+        0.6
+      ],
+      "Sem fios": [
+        0.9,
+        0.6
+      ]
+    },
+    "sony-ps-lx3bt": {
+      "Funcionamento": [
+        0.5,
+        0.4
+      ],
+      "Colunas incluídas": [
+        0.45,
+        0.65
+      ],
+      "Sem fios": [
+        0.8,
+        0.6
+      ]
+    },
+    "audio-technica-at-lp120x": {
+      "Funcionamento": [
+        0.4,
+        0.45
+      ],
+      "Colunas incluídas": [
+        0.3,
+        0.7
+      ],
+      "Sem fios": [
+        0.85,
+        0.55
+      ]
+    },
+    "project-e1-2-bt": {
+      "Funcionamento": [
+        0.4,
+        0.4
+      ],
+      "Colunas incluídas": [
+        0.35,
+        0.62
+      ],
+      "Sem fios": [
+        0.8,
+        0.45
+      ]
+    },
+    "behringer-pp400": {
+      "Tipo": [
+        0.55,
+        0.55
+      ],
+      "Liga-se a": [
+        0.65,
+        0.2
+      ]
+    },
+    "fosi-audio-box-x2": {
+      "Tipo": [
+        0.5,
+        0.25
+      ],
+      "Liga-se a": [
+        0.45,
+        0.6
+      ]
+    },
+    "pro-ject-phono-box-e": {
+      "Tipo": [
+        0.4,
+        0.45
+      ],
+      "Liga-se a": [
+        0.8,
+        0.6
+      ]
+    },
+    "fosi-audio-bt20a": {
+      "Tipo": [
+        0.6,
+        0.65
+      ],
+      "Liga-se a": [
+        0.12,
+        0.25
+      ]
+    },
+    "edifier-p12": {
+      "Tipo": [
+        0.3,
+        0.4
+      ],
+      "Liga-se a": [
+        0.65,
+        0.45
+      ]
+    },
+    "denon-pma-600ne": {
+      "Tipo": [
+        0.5,
+        0.5
+      ],
+      "Liga-se a": [
+        0.75,
+        0.5
+      ]
+    },
+    "samson-q2u": {
+      "Função": [
+        0.15,
+        0.35
+      ],
+      "Ligação": [
+        0.85,
+        0.6
+      ],
+      "Tipo": [
+        0.15,
+        0.15
+      ],
+      "Liga-se a": [
+        0.75,
+        0.55
+      ]
+    },
+    "audio-technica-ath-m50xbt2": {
+      "Formato": [
+        0.65,
+        0.65
+      ],
+      "Cancelamento de ruído": [
+        0.25,
+        0.55
+      ],
+      "Autonomia (fabricante)": [
+        0.45,
+        0.08
+      ],
+      "Função": [
+        0.65,
+        0.65
+      ],
+      "Ligação": [
+        0.25,
+        0.55
+      ]
+    },
+    "focusrite-scarlett-solo-studio-4": {
+      "Função": [
+        0.35,
+        0.62
+      ],
+      "Ligação": [
+        0.85,
+        0.65
+      ]
+    },
+    "audio-technica-ath-m20x": {
+      "Função": [
+        0.6,
+        0.7
+      ],
+      "Ligação": [
+        0.55,
+        0.95
+      ]
+    },
+    "presonus-eris-3-5": {
+      "Função": [
+        0.3,
+        0.5
+      ],
+      "Ligação": [
+        0.75,
+        0.55
+      ]
+    },
+    "rode-psa1": {
+      "Função": [
+        0.5,
+        0.35
+      ],
+      "Ligação": [
+        0.45,
+        0.85
+      ]
+    },
+    "adam-hall-pad-eco-2": {
+      "Função": [
+        0.5,
+        0.5
+      ]
+    },
+    "boya-by-m1": {
+      "Tipo": [
+        0.35,
+        0.3
+      ],
+      "Liga-se a": [
+        0.65,
+        0.5
+      ]
+    },
+    "dji-mic-mini": {
+      "Tipo": [
+        0.25,
+        0.5
+      ],
+      "Liga-se a": [
+        0.5,
+        0.45
+      ]
+    },
+    "rode-videomicro-ii": {
+      "Tipo": [
+        0.4,
+        0.35
+      ],
+      "Liga-se a": [
+        0.65,
+        0.75
+      ]
+    },
+    "fifine-usb-condensador": {
+      "Tipo": [
+        0.4,
+        0.2
+      ],
+      "Liga-se a": [
+        0.1,
+        0.8
+      ]
+    },
+    "rode-podmic-usb": {
+      "Tipo": [
+        0.4,
+        0.25
+      ],
+      "Liga-se a": [
+        0.6,
+        0.75
+      ]
+    },
+    "shure-mv7-plus": {
+      "Tipo": [
+        0.35,
+        0.7
+      ],
+      "Liga-se a": [
+        0.8,
+        0.45
+      ]
+    },
+    "apple-usb-c-jack-35": {
+      "Para que serve": [
+        0.55,
+        0.7
+      ],
+      "Ligações": [
+        0.55,
+        0.15
+      ]
+    },
+    "ugreen-bluetooth-2-em-1": {
+      "Para que serve": [
+        0.3,
+        0.65
+      ],
+      "Ligações": [
+        0.7,
+        0.15
+      ]
+    },
+    "ugreen-jack-rca-1m": {
+      "Para que serve": [
+        0.3,
+        0.35
+      ],
+      "Ligações": [
+        0.75,
+        0.2
+      ]
+    },
+    "fiio-ka11": {
+      "Para que serve": [
+        0.6,
+        0.55
+      ],
+      "Ligações": [
+        0.15,
+        0.45
+      ]
+    },
+    "new-bee-suporte-auscultadores": {
+      "Para que serve": [
+        0.6,
+        0.75
+      ]
+    }
+  }
+}

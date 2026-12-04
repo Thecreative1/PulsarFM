@@ -18,7 +18,7 @@ O catálogo PT atual tem 73 produtos em 13 guias, todos com `linkType: "affiliat
 
 Não mostramos preços: mudam constantemente e não há integração automática (PA-API). O CTA é «Ver preço na Amazon». Não apresentamos produtos como testes da redação.
 
-**Imagens:** as regras do programa só permitem imagens da Amazon obtidas pela PA-API ou por links fornecidos pela própria Amazon, alojadas nos servidores dela. Não descarregar nem copiar fotografias da Amazon. Enquanto não houver acesso à PA-API (exige vendas qualificadas), os cartões usam a ilustração animada da categoria (`img/gear/*.svg`, mapeada em `categoryImages` no `data/affiliates.json` pelo campo `category` do produto), sem campo `image` no produto. Uma categoria sem ilustração cai para `img/gear-editorial.svg`. Se um dia houver uma imagem autorizada, basta preencher `image` e `imageAlt`. Atenção: uma imagem servida pela Amazon liga o browser do visitante aos servidores dela; atualizar a política de privacidade nesse momento.
+**Imagens:** desde 04/12/2026 os cartões mostram a fotografia do produto vinda da Amazon, só pelos endereços que a Creators API devolve e servida pelos servidores da Amazon (`m.media-amazon.com`). Nunca descarregar, copiar, recortar nem filtrar fotografias da Amazon. Um produto sem fotografia da API fica com a ilustração animada da categoria (`img/gear/*.svg`, mapeada em `categoryImages` pelo campo `category`). Como e porquê em «Fotografias dos produtos», mais abaixo.
 
 O site continua estático e compatível com GitHub Pages. O HTML é gerado antes da publicação: conteúdo, links e divulgação existem sem JavaScript.
 
@@ -42,6 +42,13 @@ O site continua estático e compatível com GitHub Pages. O HTML é gerado antes
 | `img/gear-editorial.svg` | Ilustração do topo do hub (e reserva se faltar a da categoria) |
 | `img/gear/*.svg` | Ilustrações néon animadas por categoria: cartões de produto e lista do hub |
 | `tools/gen_recommendations.py` | Validação e geração das sete páginas estáticas e sitemap |
+| `tools/refresh_product_images.py` | Pede à Creators API os endereços das fotografias e escreve `data/product-images.json` (corre todos os dias no GitHub) |
+| `tools/product_stage.py` | Monta o «palco» do cartão com fotografia, etiquetas e código, para PT e ES |
+| `data/product-images.json` | Endereço e tamanho da fotografia de cada ASIN. Gerado, não editar |
+| `data/product-anchors.json` | Para onde aponta cada etiqueta na fotografia (produto + coluna da tabela) |
+| `data/product-specs.es.json` | Espanhol das colunas e células das tabelas comparativas, para as etiquetas ES |
+| `assets/product-stage.js` | Animação do palco: ligar, flash, scanner com o rato, inclinação |
+| `.github/workflows/refresh-product-images.yml` | Atualização diária das fotografias (precisa dos secrets da Amazon) |
 | `tools/import_awin_feed.py` | Adaptador CSV da Awin (inativo, ver abaixo) |
 | `tools/preview_recommendations.py` | Demonstração local com produto fictício e analytics simulado |
 | `tests/test_affiliates.py`, `tests/affiliate-analytics.test.cjs` | Validação de links, HTML, importação e tracking |
@@ -86,6 +93,8 @@ Em `data/affiliates.json`, dentro de `products`:
    ```powershell
    python tools/gen_recommendations.py
    ```
+
+6. Fotografia: correr `python tools/refresh_product_images.py` e depois `python tools/build_site.py`. Se o produto ganhou fotografia, marcar os alvos das etiquetas em `data/product-anchors.json` (ver «Fotografias dos produtos»). Uma célula nova da tabela comparativa precisa da tradução em `data/product-specs.es.json`, senão a geração ES falha.
 
 Um produto em rascunho não aparece no HTML. Referências a IDs inexistentes fazem a geração falhar, em vez de desaparecerem em silêncio.
 
@@ -254,3 +263,31 @@ Fluxo manual GA4: registar as dimensões de âmbito Evento (market, language, ar
 ## Estrutura espanhola alinhada com PT (12/10/2026)
 
 A edição ES tem 13 guias principais na mesma ordem dos 13 guias PT, 73 produtos localizados e dois guias complementares. O menu liga diretamente aos guias. As 13 categorias incluem as sete rotas originais preservadas. Alterações à seleção portuguesa exigem adaptar o guia ES correspondente; o gerador valida ordem, produtos, ilustração, ícone, escolhas rápidas e cobertura da comparação. Ver docs/CONVERSAO-ESTRUTURA-ES.md.
+
+## Verificação pela Creators API (04/12/2026)
+
+Desde 04/12/2026 há acesso à Amazon Creators API (credencial v3.2, Europa). As chaves ficam nas variáveis de ambiente do utilizador do Windows (`AMAZON_CREDENTIAL_ID`, `AMAZON_CREDENTIAL_SECRET`, `AMAZON_CREDENTIAL_VERSION`), nunca no repositório. A API dá dados de produto (título, disponibilidade, vendedor, imagens); não dá cliques nem vendas, que só existem no painel do Associates.
+
+«ItemNotAccessible» não quer dizer que o produto acabou: na verificação de 04/12/2026, os 9 ASIN com essa resposta estavam todos em stock na amazon.es. Confirmar sempre no site antes de trocar. Quando a listagem desaparece, procurar primeiro o mesmo modelo noutra cor ou noutro vendedor, o que mantém o texto.
+
+Trocas de 04/12/2026: Bose TV Speaker → Bose TV Speaker (2nd Gen); AirPods 4 → AirPods 5; Soundcore Liberty 4 NC → Liberty 5; JBL Spinner BT → Pro-Ject E1.2 BT; Scarlett Solo (só em segunda mão) → Scarlett Solo Studio; nova listagem do mesmo modelo para Sony HT-S40R, Sony WH-CH520, JBL Flip 7 e BOYA BY-M1. O Sony PS-LX3BT ficou, com envio em 1 a 2 meses: rever na próxima verificação.
+
+## Fotografias dos produtos (04/12/2026)
+
+Os cartões dos guias PT e ES mostram a fotografia real do produto num «palco» néon: o ecrã com a fotografia flutua em 3D sobre o chão Tron, ao lado o código com os dados do produto, e três etiquetas com características que apontam para a peça certa (a ligação HDMI para a ponta da barra, o subwoofer para o subwoofer). Desenho e animação em `docs/DESIGN.md`, «Product photo stage».
+
+**Regras da Amazon, não negociáveis:**
+
+- A fotografia vem **só** do endereço devolvido pela Creators API (`images.primary.large`) e é servida pelos servidores da Amazon (`m.media-amazon.com`). Nunca descarregar, copiar ou alojar no site.
+- Mostrada tal como vem: sem recortar, sem filtros, sem remover o fundo branco. A fotografia fica dentro do ecrã branco com margem (`object-fit: contain`).
+- Os endereços mudam, por isso são atualizados todos os dias pelo GitHub Action `.github/workflows/refresh-product-images.yml`. Só faz commit quando um endereço mudou. Se a API falhar, nada muda e ficam as fotografias da véspera.
+- A decisão de as linhas das etiquetas entrarem na fotografia foi do dono (04/12/2026). Se a Amazon alguma vez reclamar, basta parar as linhas na borda: em `assets/product-stage.js`, desenhar só até ao ponto `E` (entrada no ecrã) em vez de `A`.
+- A política de privacidade (PT e ES) diz que o browser descarrega as fotografias dos servidores da Amazon. Manter verdadeiro.
+
+**Configurar o GitHub Action (uma vez):** no repositório, Settings > Secrets and variables > Actions, criar `AMAZON_CREDENTIAL_ID` e `AMAZON_CREDENTIAL_SECRET` com os valores da Creators API. Testar em Actions > Refresh product photos > Run workflow.
+
+**Dados das etiquetas, sempre reais:** as etiquetas e o código vêm da linha do produto na tabela comparativa do guia PT (`comparison.rows` em `data/recommendations.json`; as colunas «Modelo», «Ideal para», «Para quem», «Quando faz falta» e «Confirma antes» não entram). O ES traduz as mesmas células com `data/product-specs.es.json`. O guia de presentes não tem colunas técnicas, por isso os cartões mostram fotografia e código, sem etiquetas.
+
+**Alvos das linhas** (`data/product-anchors.json`): por produto e por coluna, `[x, y]` em frações da fotografia (0,0 = canto superior esquerdo). Escolhidos a olho sobre cada fotografia. Para marcar um produto novo, abrir a fotografia, imaginar uma grelha de 10×10 e escolher a peça que a etiqueta descreve (ligações: onde ficam as entradas ou o cabo; subwoofer: o subwoofer; formato: a concha ou o auricular). Preferir pontos do lado de onde a linha vem, para não atravessar o produto. Se a Amazon mudar a fotografia principal, rever os pontos. Um teste falha se uma etiqueta ficar sem alvo.
+
+**Produtos sem fotografia:** a 04/12/2026, 64 de 73 tinham fotografia. Os 9 com «ItemNotAccessible» na API (Samsung HW-B400F, Sony WF-C710N, Samsung Galaxy Buds3, Sony WF-1000XM5, Philips SHC5200, Energy Sistem SoundReel, Sennheiser RS 120-W, Avantree Ensemble, Sennheiser RS 5200) ficam com a ilustração. Se passarem a ser acessíveis, aparecem sozinhos na atualização seguinte, mas precisam de alvos.

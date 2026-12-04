@@ -1,0 +1,55 @@
+# Every day, ask Amazon's Creators API for the current product photo addresses and rebuild the guides if they changed.
+# Amazon only allows its product images through the URLs its API returns, and those change, so this keeps them current.
+# Needs two repository secrets (Settings > Secrets and variables > Actions): AMAZON_CREDENTIAL_ID and AMAZON_CREDENTIAL_SECRET.
+# If the API fails, nothing is committed and the site keeps yesterday's photos. Details in docs/AFILIADOS.md.
+name: Refresh product photos
+
+on:
+  schedule:
+    - cron: "17 5 * * *"   # 05:17 UTC daily
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-product-images
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch photo addresses from the Creators API
+        env:
+          AMAZON_CREDENTIAL_ID: ${{ secrets.AMAZON_CREDENTIAL_ID }}
+          AMAZON_CREDENTIAL_SECRET: ${{ secrets.AMAZON_CREDENTIAL_SECRET }}
+        run: python -X utf8 tools/refresh_product_images.py
+
+      - name: Stop if nothing changed
+        id: changed
+        run: |
+          if git diff --quiet -- data/product-images.json; then echo "photos=no" >> "$GITHUB_OUTPUT"; else echo "photos=yes" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Rebuild and check the site
+        if: steps.changed.outputs.photos == 'yes'
+        run: |
+          python -X utf8 tools/build_site.py
+          python -X utf8 tools/check_site.py
+          python -m pip install --quiet pytest
+          python -m pytest -q tests
+
+      - name: Commit and push
+        if: steps.changed.outputs.photos == 'yes'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: refresh product photos from the Creators API"
+          git push

@@ -5,6 +5,7 @@ No affiliate account credentials, network access or JS build pipeline required.
 """
 from market_config import market_config
 from site_i18n import alternates, language_switch
+import product_stage
 from datetime import date
 from decimal import Decimal, InvalidOperation
 from html import escape
@@ -23,7 +24,8 @@ PRICE_MAX_AGE_DAYS = 7
 # The only Amazon Associates tag allowed on PulsarFM (never another site's tag).
 AMAZON_TRACKING_ID = "pulsarfm-21"
 ASIN = re.compile(r"[A-Z0-9]{10}\Z")
-# Amazon images need PA-API or Amazon-provided links; until then cards use the local illustration.
+# Amazon photos come only through its API (data/product-images.json); without one, cards use the local illustration.
+STAGE = product_stage.load()
 DEFAULT_IMAGE = "/img/gear-editorial.svg"
 DEFAULT_IMAGE_ALT = "Ilustração de equipamento de áudio nas cores néon da PulsarFM"
 NETWORKS = ("awin", "amazon")
@@ -260,14 +262,18 @@ def reading_rail(heading, parts, illustration):
             f'<details class="rail-contents" open><summary>{esc(heading)}</summary><ol>{links}</ol></details></aside>')
 
 
-def render_product(catalog, product, position, today=None, badge="", view=0):
+def render_product(catalog, product, position, today=None, badge="", view=0, fields=()):
     badge_html = f'<p class="product-badge">{esc(badge)}</p>' if badge else ""
     image, image_alt = product_image(catalog, product)
-    return template("product.html", id=esc(product["id"]), badge=badge_html,
-                    image=esc(gear_view(image, view)), image_alt=esc(image_alt),
-                    # Only our own art stands on the floor; a real product photo would keep its own background.
-                    art_class=" art-stage" if gear_view(image) != image else "",
-                    floor=ART_FLOOR if gear_view(image) != image else "",
+    # Amazon's own photo when its API gave one (tools/product_stage.py); otherwise our wireframe on the floor.
+    stage = (product_stage.media(STAGE, product["id"], product["asin"], product["name"], [(c, c, v) for c, v in fields],
+                                 product.get("source", {}).get("checkedAt", ""), "pt", ART_FLOOR)
+             if product.get("asin") and product.get("merchant") == "amazon-es" else None)
+    art = gear_view(image) != image  # only our own art stands on the floor
+    media = stage or (f'<div class="product-image{" art-stage" if art else ""}">{ART_FLOOR if art else ""}'
+                      f'<img src="{esc(gear_view(image, view))}" alt="{esc(image_alt)}" width="480" height="360" '
+                      'loading="lazy" decoding="async" data-product-image></div>')
+    return template("product.html", id=esc(product["id"]), badge=badge_html, media=media,
                     name=esc(product["name"]),
                     merchant=esc(catalog["merchants"][product["merchant"]]["name"]),
                     description=esc(product["description"]), price=render_price(product.get("price"), today),
@@ -455,8 +461,10 @@ def render_article(article, articles, catalog, products):
         if product_id not in article["productIds"]:
             raise ValueError("Badge for a product that is not in this article: " + product_id)
     if selected:
+        specs, _ = product_stage.spec_rows(articles)
         cards = "\n".join(render_product(catalog, product, f"recommendation-{i}",
-                                         badge=badges.get(product["id"], ""), view=i - 1)
+                                         badge=badges.get(product["id"], ""), view=i - 1,
+                                         fields=specs.get((article["slug"], product["id"]), []))
                           for i, product in enumerate(selected, 1))
         product_html = ('<section class="product-selection" aria-labelledby="selecao">'
                         '<h2 id="selecao">Produtos para comparar</h2>' +
