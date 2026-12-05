@@ -2456,7 +2456,10 @@ function updatePlayerButtons() {
     });
 
     // Skin picker
+    // PulsarFM is our own skin, drawn by tools/gen_skin.py, and the default. Base 2.91 is the classic look.
+    const DEFAULT_SKIN = "skins/pulsarfm.wsz";
     const skins = [
+      { label: "PulsarFM",      file: DEFAULT_SKIN },
       { label: "Base 2.91",     file: "skins/base-2.91.wsz" },
       { label: "NapsterAmp",    file: "skins/NapsterAmp.wsz" },
       { label: "Midnight Rain", file: "skins/Midnight_Rain.wsz" },
@@ -2482,7 +2485,7 @@ function updatePlayerButtons() {
 
     const skinBtn    = document.getElementById("skin-btn");
     const skinDrawer = document.getElementById("skin-drawer");
-    let activeSkin   = preferenceStorage.getItem("pulsarfm-skin") || null;
+    let activeSkin   = preferenceStorage.getItem("pulsarfm-skin") || DEFAULT_SKIN;
 
     skins.forEach(({ label, file }) => {
       const pill = document.createElement("button");
@@ -2505,7 +2508,7 @@ function updatePlayerButtons() {
       const isOpen = skinDrawer.classList.contains("open");
       if (!isOpen) {
         const r = skinBtn.getBoundingClientRect();
-        // Keep the drawer on screen (20 skins make it wide on small phones)
+        // Keep the drawer on screen (21 skins make it wide on small phones)
         const maxLeft = document.documentElement.clientWidth - skinDrawer.offsetWidth - 12;
         skinDrawer.style.top  = (r.bottom + 6) + "px";
         skinDrawer.style.left = Math.max(12, Math.min(r.left, maxLeft)) + "px";
@@ -2609,6 +2612,7 @@ function updatePlayerButtons() {
     }
 
     const webamp = new Webamp({
+      initialSkin: { url: activeSkin },
       initialTracks: [],
       enableMediaSession: true,
       enableHotkeys: true,
@@ -2648,7 +2652,6 @@ function updatePlayerButtons() {
         // this fire often, but the isConnected check keeps it a no-op
         new MutationObserver(attachMilkdropIdle)
           .observe(document.getElementById("webamp"), { childList: true, subtree: true });
-        if (activeSkin) webamp.setSkinFromUrl(activeSkin);
 
         // Re-dock the windows when the viewport changes (rotation, resize)
         let layoutResizeTimer;
