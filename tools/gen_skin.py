@@ -176,7 +176,7 @@ def titlebar_bmp():
     # shade mode backgrounds
     for y, act in ((29, True), (42, False)):
         d.rectangle([27, y, 301, y + 13], fill=(14, 10, 34) if act else (10, 10, 22))
-        text(d, 33, y + 4, "PULSAR", WHITE if act else (110, 110, 140))
+        text(d, 27 + 19, y + 4, "PULSAR FM", WHITE if act else (110, 110, 140))   # clear of the options button at x6
         for bx, kind in ((6, "options"), (244, "min"), (254, "unshade"), (264, "close")):
             tb_button(d, 27 + bx, y + 3, kind, dim=not act)
         d.line([27, y + 13, 301, y + 13], fill=PURPLE_D)
@@ -386,6 +386,7 @@ def eq_ex_bmp():
     for y, act in ((0, True), (15, False)):
         d.rectangle([0, y, 274, y + 13], fill=(14, 10, 34) if act else (10, 10, 22))
         text(d, 6, y + 4, "EQ", WHITE if act else (110, 110, 140))
+        tb_button(d, 254, y + 3, "unshade", dim=not act); tb_button(d, 264, y + 3, "close", dim=not act)
         d.line([0, y + 13, 274, y + 13], fill=PURPLE_D)
     for x0 in (1, 4, 7, 11, 14, 17):
         d.rectangle([x0, 30, x0 + 2, 36], fill=CYAN)
