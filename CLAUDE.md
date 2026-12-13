@@ -51,6 +51,7 @@ privacidade.html      — privacy policy (GDPR), standalone neon page
 radios-*/index.html   — 8 SEO genre landing pages, PT (GENERATED — do not hand-edit)
 en/*-radio/index.html — the same 8 pages in English (GENERATED, same generator)
 tools/gen_genre_pages.py — generator for the genre pages (run: python tools/gen_genre_pages.py)
+assets/site-stats.js  — cookie-free GoatCounter totals, every page except 404 and the PT privacy page (see GDPR section)
 assets/radio-local.js, radio-local.css — the "Perto de ti" radar view (see below)
 data/local-stations.json — the local stations for it, one reviewed entry per station
 tools/check-local-streams.cjs — do the local stations still play? Run monthly
@@ -248,7 +249,8 @@ and the genre-page FAQs.
   visitors land on them first; `assets/affiliate-analytics.js` handles the
   answer outside the home); a stored choice is honored everywhere. Never add a tracker outside this mechanism.
   One exception, asked for by the owner (2026-12-13): `assets/site-stats.js`, cookie-free GoatCounter totals. On since
-  then with code `pulsarfm`, never another project's code; not counted after a refusal. The privacy pages must mention it
+  then with code `pulsarfm`, never another project's code; not counted after a refusal.
+  Ad blockers stop it, the owner's Chrome included (2026-12-13): "my visit doesn't show" is usually that, not a bug. The privacy pages must mention it
   exactly while `GOATCOUNTER_CODE` is set (a test checks). Details: `docs/AFILIADOS.md`, "GoatCounter".
 - The AdSense slot is **commented out** in `index.html` (search "Ad slot") with
   instructions — it needs the owner's approved `ca-pub` ID. The neon-framed

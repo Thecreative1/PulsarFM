@@ -47,6 +47,9 @@ O site continua estático e compatível com GitHub Pages. O HTML é gerado antes
 | `data/product-images.json` | Endereço e tamanho da fotografia de cada ASIN. Gerado, não editar |
 | `data/product-anchors.json` | Para onde aponta cada etiqueta na fotografia (produto + coluna da tabela) |
 | `data/product-specs.es.json` | Espanhol das colunas e células das tabelas comparativas, para as etiquetas ES |
+| `assets/site-stats.js` | Contador sem cookies (GoatCounter): visitas e cliques para a Amazon |
+| `tools/check_product_stock.py` | Lista por guia os produtos que a API não dá como novos e em stock. Só lê |
+| `tests/test_amazon_links.py`, `tests/site-stats.test.cjs` | Todos os links Amazon publicados têm ID e medição; regras do contador |
 | `assets/product-stage.js` | Animação do palco: ligar, flash, scanner com o rato, inclinação |
 | `.github/workflows/refresh-product-images.yml` | Atualização diária das fotografias (precisa dos secrets da Amazon) |
 | `tools/import_awin_feed.py` | Adaptador CSV da Awin (inativo, ver abaixo) |
@@ -232,7 +235,7 @@ O evento mede cliques; as vendas e comissões são confirmadas no painel de Afil
 
 ```powershell
 python -m pytest -q tests
-node --test tests/affiliate-analytics.test.cjs
+node --test tests/affiliate-analytics.test.cjs tests/site-stats.test.cjs
 ```
 
 Os testes garantem, entre outras coisas, que todos os links de afiliado das páginas publicadas apontam para `www.amazon.es` com `tag=pulsarfm-21` e mais nenhum parâmetro, que outro tracking ID falha a geração, que `pros`/`cons`/`bestFor` não chegam ao HTML e que o texto «sem comissão» não volta a aparecer.
@@ -301,6 +304,8 @@ Os cartões dos guias PT e ES mostram a fotografia real do produto num «palco»
 - As duas políticas de privacidade descrevem o que o GoatCounter recolhe. Se mudares as opções de recolha no painel, muda também `privacidade.html` e `render_privacy()` em `tools/gen_spain.py`. Um teste falha se o contador estiver ligado e as políticas não o mencionarem.
 - Ao alterar o ficheiro, mudar o `?v=` em `index.html`, `templates/recommendations/page.html` e `tools/gen_genre_pages.py`, e correr `python tools/build_site.py`.
 - Em `localhost` não conta nada.
+- **Bloqueadores de anúncios travam o GoatCounter.** No Chrome do dono está bloqueado (13/12/2026): as visitas dele não aparecem, e as de outros leitores com bloqueador também não. Os números são um mínimo.
+- Testar depois de publicar: abrir um guia num telemóvel ou browser sem bloqueador, carregar num link Amazon e ver o painel. Um browser automático não serve, porque o GoatCounter ignora robôs.
 
 Cada clique fica como `amazon/<página>/<posição>/<ASIN>`, por exemplo `amazon/recomendacoes/soundbars/quick-1/B0F1D7Y1YG`. Taxa de cliques de um guia = esses eventos a dividir pelas visitas da página.
 
