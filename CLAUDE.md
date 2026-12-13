@@ -56,6 +56,8 @@ data/local-stations.json — the local stations for it, one reviewed entry per s
 tools/check-local-streams.cjs — do the local stations still play? Run monthly
 tools/refresh_product_images.py — asks the Amazon Creators API for product photo URLs → data/product-images.json
                         (daily via .github/workflows/refresh-product-images.yml; needs the AMAZON_CREDENTIAL_* secrets)
+tools/check_product_stock.py — read-only: which published products the API doesn't show as new and in stock, per guide
+docs/negocio/         — audit, metrics, SEO and money plans. Git-ignored ON PURPOSE: the repo is public and the site serves docs/
 tools/product_stage.py, assets/product-stage.js — the product photo stage on guide cards (PT + ES)
 data/product-anchors.json — where each spec callout points on a product photo; data/product-specs.es.json — ES words for them
 data/winamp.json      — copy for the Winamp/Milkdrop landing pages (/winamp-online/, /en/ and /es/ versions, built by gen_genre_pages.py)
@@ -245,6 +247,9 @@ and the genre-page FAQs.
   every page. The home, guides, genre and Winamp pages all ask for consent (search
   visitors land on them first; `assets/affiliate-analytics.js` handles the
   answer outside the home); a stored choice is honored everywhere. Never add a tracker outside this mechanism.
+  One exception, asked for by the owner (2026-12-13): `assets/site-stats.js`, cookie-free GoatCounter totals. On since
+  then with code `pulsarfm`, never another project's code; not counted after a refusal. The privacy pages must mention it
+  exactly while `GOATCOUNTER_CODE` is set (a test checks). Details: `docs/AFILIADOS.md`, "GoatCounter".
 - The AdSense slot is **commented out** in `index.html` (search "Ad slot") with
   instructions — it needs the owner's approved `ca-pub` ID. The neon-framed
   `.ad-slot` CSS is ready. One slot between the radio grid and SEO blocks;
@@ -320,7 +325,9 @@ fix the data, don't loosen the check.
 Before adding a product, verify on amazon.es that the ASIN is in stock and
 not only sold second-hand ("Segunda mano"). The Amazon Associates statement
 ("Como Afiliado da Amazon…") must stay in the disclosure, hub and privacy page.
-Tests: `python -m pytest -q tests` + `node --test tests/affiliate-analytics.test.cjs`.
+**Amazon's report hides low volumes:** 30 days can show 0 while 68 days show 31 clicks (2026-12-13). Judge PulsarFM on
+long ranges (max 90 days) with both tags ticked before calling anything broken.
+Tests: `python -m pytest -q tests` + `node --test tests/affiliate-analytics.test.cjs tests/site-stats.test.cjs`.
 Design rule for these pages: neon on the frame, calm on the text — see
 `docs/DESIGN.md` before adding any glow. Guides open on a stage (object on the Tron
 floor plus quick picks); see "Guide pages: the stage" there. CSS-only changes need no

@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 # Downloaded feeds can contain private download URLs. Keep them out of GitHub Pages.
 private-feeds/
+# Business numbers. This repository is public and GitHub Pages also serves docs/, so these stay on this computer.
+docs/negocio/

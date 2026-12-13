@@ -733,6 +733,7 @@ def page(slug, lang="pt"):
 {GA}
   <script src="/assets/site-language.js?v=20261028-lang" defer></script>
   <script src="/assets/affiliate-analytics.js" defer></script>
+  <script src="/assets/site-stats.js?v=20261213" defer></script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -862,6 +863,7 @@ def winamp_page(lang):
 {GA}
   <script src="/assets/site-language.js?v=20261028-lang" defer></script>
   <script src="/assets/affiliate-analytics.js" defer></script>
+  <script src="/assets/site-stats.js?v=20261213" defer></script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">

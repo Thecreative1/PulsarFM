@@ -210,7 +210,7 @@ Com consentimento de análise (chave `pulsarfm-consent`, a mesma da homepage), c
 | `destination_url` | `https://www.amazon.es/dp/B0BTJD6LCL/?tag=pulsarfm-21` |
 | `position` | `recommendation-1` (cartão) ou `inline-3-1` (link no texto) |
 
-Sem consentimento não há evento: o link abre na mesma. Não existe nenhum outro analytics nem script da Amazon.
+Sem consentimento não há evento: o link abre na mesma. Não existe nenhum script da Amazon. O contador sem cookies está descrito em «GoatCounter».
 
 ### Validar no GA4
 
@@ -291,3 +291,23 @@ Os cartões dos guias PT e ES mostram a fotografia real do produto num «palco»
 **Alvos das linhas** (`data/product-anchors.json`): por produto e por coluna, `[x, y]` em frações da fotografia (0,0 = canto superior esquerdo). Escolhidos a olho sobre cada fotografia. Para marcar um produto novo, abrir a fotografia, imaginar uma grelha de 10×10 e escolher a peça que a etiqueta descreve (ligações: onde ficam as entradas ou o cabo; subwoofer: o subwoofer; formato: a concha ou o auricular). Preferir pontos do lado de onde a linha vem, para não atravessar o produto. Se a Amazon mudar a fotografia principal, rever os pontos. Um teste falha se uma etiqueta ficar sem alvo.
 
 **Produtos sem fotografia:** a 04/12/2026, 64 de 73 tinham fotografia. Os 9 com «ItemNotAccessible» na API (Samsung HW-B400F, Sony WF-C710N, Samsung Galaxy Buds3, Sony WF-1000XM5, Philips SHC5200, Energy Sistem SoundReel, Sennheiser RS 120-W, Avantree Ensemble, Sennheiser RS 5200) ficam com a ilustração. Decisão do dono (04/12/2026): não trocar o ASIN só para ter fotografia. As únicas listagens do mesmo modelo acessíveis pela API eram de vendedores terceiros, com pouco stock ou anúncio vazio, e um link pior não compensa uma foto. Se passarem a ser acessíveis, aparecem sozinhos na atualização seguinte, mas precisam de alvos.
+
+## GoatCounter (contagem sem cookies, 13/12/2026)
+
+`assets/site-stats.js` conta visitas e cliques para a Amazon sem cookies. O GA4 continua igual e só mede quem aceita. Quem recusa no banner não é contado em nenhum dos dois.
+
+- Painel: `https://pulsarfm.goatcounter.com`, com a mesma sessão da OndeCortar e do Mundo Dela. Os dados são separados e o painel é privado.
+- O código em `GOATCOUNTER_CODE` é `pulsarfm`. Nunca usar o de outro projeto. Vazio desliga tudo.
+- As duas políticas de privacidade descrevem o que o GoatCounter recolhe. Se mudares as opções de recolha no painel, muda também `privacidade.html` e `render_privacy()` em `tools/gen_spain.py`. Um teste falha se o contador estiver ligado e as políticas não o mencionarem.
+- Ao alterar o ficheiro, mudar o `?v=` em `index.html`, `templates/recommendations/page.html` e `tools/gen_genre_pages.py`, e correr `python tools/build_site.py`.
+- Em `localhost` não conta nada.
+
+Cada clique fica como `amazon/<página>/<posição>/<ASIN>`, por exemplo `amazon/recomendacoes/soundbars/quick-1/B0F1D7Y1YG`. Taxa de cliques de um guia = esses eventos a dividir pelas visitas da página.
+
+## Ler o relatório da Amazon
+
+O painel esconde valores baixos: dois períodos seguidos podem mostrar 0 e o conjunto mostrar cliques. Para o PulsarFM, usar intervalos até 90 dias, com os dois IDs marcados. Não concluir «zero cliques» a partir de 30 dias.
+
+## Verificar stock
+
+`python tools/check_product_stock.py` lista, por guia, o que a API não dá como novo e em stock, e marca com `*` o que está nas Escolhas rápidas. É um alerta: confirmar na amazon.es antes de trocar. Só lê.
