@@ -1339,99 +1339,75 @@
       "illustration": "/img/gear/criancas.svg"
     },
     {
-      "id": "philips-shc5200",
-      "name": "Philips SHC5200",
+      "id": "aiwa-whf-880",
+      "name": "Aiwa WHF-880",
       "category": "para-tv",
-      "profile": "Escuchar la TV sin Bluetooth",
-      "description": "Una familia de auriculares inalámbricos para TV con variantes distintas. La ficha SHC5200M2 ofrece transmisión digital y hasta 30 horas; el SHC5200/10 anterior tiene otra tecnología. Confirma el sufijo exacto del anuncio antes de comparar.",
+      "profile": "Uso diario sin complicaciones",
+      "description": "El sistema más sencillo de la lista: una base de radiofrecuencia que va a la salida analógica de la TV y donde los auriculares se apoyan para cargar. Aiwa indica 10 horas por carga. No tiene Bluetooth, app ni realce de voz. Confirma antes que tu televisor tenga salida RCA o jack.",
       "pros": [
-        "Sistema dedicado a TV",
-        "Escucha inalámbrica"
+        "Cargan en la base",
+        "Radiofrecuencia, sin emparejar con la TV"
       ],
       "cons": [
-        "Las variantes no comparten especificaciones",
-        "Comprueba entradas y sistema de carga"
+        "Solo salida analógica",
+        "Sin realce de voz"
       ],
-      "sourceUrl": "https://www.philips.es/c-p/SHC5200M2_12/auriculares-para-televisores-serie-5000",
-      "sourceKind": "manufacturer",
-      "specsCheckedAt": "2026-10-12",
-      "listingReference": "https://www.amazon.es/dp/B0FPDD4P55/",
-      "listingCheckedAt": "2026-10-06",
-      "sourceUrls": [
-        "https://www.philips.es/c-p/SHC5200M2_12/auriculares-para-televisores-serie-5000",
-        "https://www.philips.es/c-p/SHC5200_10/auricular-hi-fi-inalambrico"
-      ],
+      "sourceUrl": "https://www.amazon.es/dp/B08TX6QJ7V/",
+      "sourceKind": "catalog",
+      "specsCheckedAt": "2026-12-13",
+      "listingReference": "https://www.amazon.es/dp/B08TX6QJ7V/",
+      "listingCheckedAt": "2026-12-13",
       "illustration": "/img/gear/televisao.svg"
     },
     {
-      "id": "energy-sistem-soundreel",
-      "name": "Energy Sistem SoundReel",
+      "id": "avantree-ht5009-plus",
+      "name": "Avantree HT5009 Plus",
       "category": "para-tv",
-      "profile": "TV y móvil con un solo par",
-      "description": "Un sistema con base para escuchar la televisión y conexión Bluetooth para el móvil. Revisa las salidas del televisor, la entrada de la base y el modo utilizado: las prestaciones del enlace de TV y del Bluetooth pueden ser distintas.",
+      "profile": "Entender mejor los diálogos",
+      "description": "El modo Clear Voice da protagonismo a las voces. Según Avantree, la batería llega a 60 horas y los auriculares cargan al apoyarlos en la base. Se conecta por óptica o jack de 3,5 mm y no sirve para televisores que solo tienen HDMI ARC. La marca avisa de que no está pensado para quien necesita volúmenes muy altos.",
       "pros": [
-        "Base para TV",
-        "Bluetooth para el móvil"
+        "Realce de voz",
+        "Cargan en la base",
+        "Óptica y jack"
       ],
       "cons": [
-        "Comprueba conexiones y versión",
-        "Necesita recarga"
+        "No funciona con TV solo HDMI",
+        "No es para volúmenes muy altos"
       ],
-      "sourceUrl": "https://www.energysistem.com/en/products/soundreel-tv",
+      "sourceUrl": "https://avantree.com/es/products/ht5009p-wireless-tv-headphones",
       "sourceKind": "manufacturer",
-      "specsCheckedAt": "2026-10-12",
-      "listingReference": "https://www.amazon.es/dp/B0FJY7XNQJ/",
-      "listingCheckedAt": "2026-10-06",
+      "specsCheckedAt": "2026-12-13",
+      "listingReference": "https://www.amazon.es/dp/B0D495BJ6H/",
+      "listingCheckedAt": "2026-12-13",
       "illustration": "/img/gear/televisao.svg"
     },
     {
-      "id": "sennheiser-rs-120-w",
-      "name": "Sennheiser RS 120-W",
+      "id": "energy-sistem-soundtwin-tv",
+      "name": "Energy Sistem SoundTwin TV Combo",
       "category": "para-tv",
-      "profile": "Un sistema de TV de uso diario",
-      "description": "Auriculares on-ear con transmisor que también sirve de base de carga. Comprueba la conexión analógica con tu TV y la colocación de la base. El formato sobre la oreja ofrece menos aislamiento que uno cerrado envolvente.",
+      "profile": "Dos personas ante la misma TV",
+      "description": "Dos auriculares y una base doble en la misma caja. Según Energy Sistem, cada persona regula su volumen, e incluso el de cada oído. La base se conecta por óptica, con cable incluido, o por entrada auxiliar, y la marca indica hasta 18 horas por carga.",
       "pros": [
-        "Base de carga",
-        "Uso dedicado a TV"
+        "Dos pares incluidos",
+        "Volumen por oído",
+        "Cable óptico incluido"
       ],
       "cons": [
-        "Formato on-ear",
-        "Confirma salidas analógicas del televisor"
+        "Menos autonomía que los Avantree",
+        "Sin HDMI"
       ],
-      "sourceUrl": "https://cdn.sennheiser-hearing.com/product-documents/product-downloads/rs-120-w/instruction_manual/Instruction_manual_RS_120_W.pdf",
-      "sourceKind": "manufacturer",
-      "specsCheckedAt": "2026-10-12",
-      "listingReference": "https://www.amazon.es/dp/B0B7P9R373/",
-      "listingCheckedAt": "2026-10-06",
-      "illustration": "/img/gear/televisao.svg"
-    },
-    {
-      "id": "avantree-ensemble",
-      "name": "Avantree Ensemble",
-      "category": "para-tv",
-      "profile": "Escuchar diálogos con una base",
-      "description": "Conjunto con transmisor y base de carga. Avantree documenta conexión óptica o AUX de 3,5 mm para esta base y selección PCM en la salida digital. Comprueba la versión del kit; no tiene entrada HDMI directa.",
-      "pros": [
-        "Base de carga",
-        "Óptica y AUX",
-        "Modo de voz en la versión documentada"
-      ],
-      "cons": [
-        "Sin HDMI directo",
-        "La TV puede exigir salida PCM"
-      ],
-      "sourceUrl": "https://avantree.com/pages/ensemble-interactive-user-guide",
-      "sourceKind": "manufacturer",
-      "specsCheckedAt": "2026-10-12",
-      "listingReference": "https://www.amazon.es/dp/B08629PFFQ/",
-      "listingCheckedAt": "2026-10-06",
+      "sourceUrl": "https://www.amazon.es/dp/B0HBC42LC3/",
+      "sourceKind": "catalog",
+      "specsCheckedAt": "2026-12-13",
+      "listingReference": "https://www.amazon.es/dp/B0HBC42LC3/",
+      "listingCheckedAt": "2026-12-13",
       "illustration": "/img/gear/televisao.svg"
     },
     {
       "id": "sennheiser-rs-175",
       "name": "Sennheiser RS 175",
       "category": "para-tv",
-      "profile": "Escucha en casa con cascos cerrados",
+      "profile": "Salones grandes y películas",
       "description": "Sistema de TV con auriculares cerrados y base transmisora de carga. Sennheiser documenta entradas óptica y analógica y posibilidad de añadir un segundo par compatible. El alcance anunciado depende del entorno.",
       "pros": [
         "Base de carga",
@@ -1453,7 +1429,7 @@
       "id": "sennheiser-rs-5200",
       "name": "Sennheiser RS 5200",
       "category": "para-tv",
-      "profile": "Ajustar la escucha de los diálogos",
+      "profile": "Volumen distinto en cada oído",
       "description": "Un sistema de TV con receptor bajo la barbilla y funciones para resaltar el habla y ajustar el balance. No sustituye una evaluación auditiva ni garantiza comprender cualquier diálogo. Comprueba comodidad, conexiones y compatibilidad personal.",
       "pros": [
         "Ajustes de voz y balance",
@@ -1468,6 +1444,27 @@
       "specsCheckedAt": "2026-10-12",
       "listingReference": "https://www.amazon.es/dp/B099X2SKR6/",
       "listingCheckedAt": "2026-10-06",
+      "illustration": "/img/gear/televisao.svg"
+    },
+    {
+      "id": "sennheiser-rs-255",
+      "name": "Sennheiser RS 255",
+      "category": "para-tv",
+      "profile": "TV solo con HDMI ARC",
+      "description": "El más completo de la lista. Según Sennheiser, el transmisor se conecta por óptica, cable analógico o HDMI ARC. Tiene realce de voz, perfiles de audición y hasta 50 horas de batería, y emite por Auracast a varios auriculares compatibles. Carga por USB-C, sin base donde apoyarlo, y algunos ajustes solo están en la app.",
+      "pros": [
+        "HDMI ARC, óptica o analógica",
+        "Perfiles de audición"
+      ],
+      "cons": [
+        "Cable HDMI aparte",
+        "Carga por cable, no en una base"
+      ],
+      "sourceUrl": "https://cdn.sennheiser-hearing.com/product-documents/product-downloads/rs-255/faq_links/RS255_FAQ_A01_EN-1.pdf",
+      "sourceKind": "manufacturer",
+      "specsCheckedAt": "2026-12-13",
+      "listingReference": "https://www.amazon.es/dp/B0GHJNT877/",
+      "listingCheckedAt": "2026-12-13",
       "illustration": "/img/gear/televisao.svg"
     },
     {
@@ -2944,151 +2941,174 @@
       "navLabel": "Para la TV",
       "navIcon": "📡",
       "illustration": "/img/gear/televisao.svg",
-      "title": "Auriculares para televisión: escucha a tu volumen",
-      "summary": "Seis sistemas para TV: transmisor, base de carga, conexiones, comodidad y ajustes para los diálogos.",
-      "intro": "Los auriculares de TV permiten elegir tu volumen, pero primero tienen que conectarse al televisor. La compra empieza mirando sus salidas, después el tipo de transmisor y finalmente el formato que te resulta cómodo. Para escuchar a la vez por la TV y por los auriculares, también hay que comprobar esa función en el televisor.",
+      "title": "Auriculares para ver la televisión: cuál elegir según tu TV",
+      "summary": "Sin cables y sin retraso: cuáles elegir para entender los diálogos, ver en pareja o conectar a una TV solo con HDMI.",
+      "intro": "Para entender mejor los diálogos, empieza por los Avantree HT5009 Plus. Para dos personas, los Energy Sistem SoundTwin TV traen dos pares y una base. Si tu TV solo tiene HDMI ARC, los Sennheiser RS 255 son los únicos de esta lista que se conectan a ella. Y si solo quieres ver la película a medianoche sin despertar a nadie, bastan los Aiwa WHF-880.",
       "sections": [
         {
-          "heading": "Primero, las salidas del televisor",
+          "heading": "¿Qué salida de sonido tiene tu TV?",
           "paragraphs": [
-            "Identifica salida óptica, salida de auriculares o Bluetooth de audio. Un sistema con base no tiene por qué aceptar HDMI. Avantree Ensemble, por ejemplo, documenta óptica y AUX para su base.",
-            "Por óptica puede ser necesario seleccionar PCM estéreo. Un formato Dolby no compatible puede dejar el sistema sin sonido."
+            "Es lo primero que hay que mirar, antes que la marca y el precio. En tiempos del teletexto había una toma de auriculares en el frontal. Hoy toca asomarse por detrás, y la respuesta decide media compra."
           ],
           "checklist": [
-            "Tipo de salida real del televisor.",
-            "Entradas de la base y formato PCM si lo necesita.",
-            "Reproducción simultánea con altavoces de la TV.",
-            "Sistema de carga y comodidad de los controles."
+            "Salida óptica (OPTICAL o DIGITAL AUDIO OUT): sirve para todos los de la lista, menos los Aiwa.",
+            "Jack de 3,5 mm o RCA: sirve para todos. En algunas TV, conectar el jack silencia los altavoces.",
+            "Solo HDMI ARC o eARC: Sennheiser RS 255, con un cable HDMI aparte.",
+            "Solo Bluetooth: unos auriculares normales funcionan, pero comprueba que la voz coincida con los labios.",
+            "¿Tienes una barra de sonido? Mira si ocupa la única salida libre."
           ]
         },
         {
-          "heading": "Para escuchar mejor los diálogos",
+          "heading": "Auriculares para mayores o para quien oye peor",
           "paragraphs": [
-            "Algunos sistemas permiten resaltar voces o ajustar el balance. Son controles de escucha, no tratamientos para la pérdida de audición.",
-            "RS 5200 utiliza un formato bajo la barbilla y ajustes específicos; otros modelos llevan diadema. Compara ambos formatos y consulta ayuda profesional si hay una dificultad auditiva persistente."
+            "Subir el volumen lo sube todo, también la música y las explosiones. Lo que ayuda a seguir una conversación es el realce de voz. Lo tienen los Avantree HT5009 Plus y los Sennheiser RS 5200 y RS 255.",
+            "Si un oído oye peor que el otro, busca volumen por oído: está en los Energy Sistem SoundTwin TV, en los RS 5200 y, desde la app, en los RS 255. Ninguno sustituye un audífono ni una revisión auditiva."
+          ],
+          "checklist": [
+            "Una base donde apoyarlos es más sencilla que acertar con un cable cada noche.",
+            "Los RS 255 cargan por USB-C: bien para quien se maneja con la tecnología.",
+            "Si la persona usa audífonos, pregunta antes al audiólogo qué es compatible."
           ]
         },
         {
-          "heading": "Comodidad en sesiones largas",
+          "heading": "Cómo conectarlos y evitar el retraso",
           "paragraphs": [
-            "On-ear apoya sobre la oreja; over-ear la rodea. Una base de carga simplifica guardarlos, pero necesita sitio y corriente.",
-            "Philips utiliza nombres SHC5200 para variantes diferentes. Confirma el sufijo: la ficha de SHC5200M2 no describe automáticamente el modelo SHC5200/10 anterior.",
-            "El alcance máximo anunciado es una cifra del fabricante. Paredes e interferencias pueden reducirlo; no lo conviertas en una promesa para tu casa."
+            "Conecta la base a la TV, elige la salida de sonido en el menú y empieza con el volumen bajo. Si usas el cable óptico y no oyes nada, cambia la salida digital de la TV a PCM o estéreo: muchas de estas bases no aceptan Dolby.",
+            "El retraso entre imagen y sonido aparece sobre todo cuando la TV envía el sonido por Bluetooth normal. Una base propia usa radiofrecuencia o un Bluetooth de baja latencia para reducirlo."
           ]
         }
       ],
       "faq": [
         {
-          "q": "¿Sirven unos auriculares Bluetooth normales para la TV?",
-          "a": "Si la TV admite salida de audio Bluetooth, pueden funcionar. Comprueba la sincronización con diálogos; un sistema con transmisor puede ofrecer una ruta diferente."
+          "q": "¿Cuáles son los mejores auriculares para ver la televisión?",
+          "a": "Depende de lo que falle hoy. Para entender los diálogos, los Avantree HT5009 Plus. Para dos personas, los Energy Sistem SoundTwin TV Combo. Para una TV solo con HDMI ARC, los Sennheiser RS 255. Elegimos por características y conexiones indicadas por los fabricantes, sin pruebas de laboratorio."
+        },
+        {
+          "q": "¿Qué auriculares para TV son mejores para personas mayores?",
+          "a": "Los que realzan las voces y se cargan sin pensarlo. Los Avantree HT5009 Plus tienen modo Clear Voice y una base donde se apoyan. Si los dos oídos no oyen igual, mira los Sennheiser RS 5200, con volumen distinto en cada uno."
         },
         {
           "q": "¿Qué hacer si la TV solo tiene HDMI?",
-          "a": "Elige un sistema compatible o una solución de extracción de audio adecuada. No compres una base que solo admite óptica o AUX esperando conectarla directamente a HDMI."
+          "a": "Si el puerto indica ARC o eARC, los Sennheiser RS 255 se conectan con un cable HDMI, que no viene en la caja. Los demás de esta lista necesitan salida óptica o analógica. Un HDMI sin ARC recibe sonido, pero no lo envía."
+        },
+        {
+          "q": "¿Sirven unos auriculares Bluetooth normales para la TV?",
+          "a": "Sí, si la TV admite salida de audio Bluetooth. Puede haber un pequeño retraso que se nota en los labios. Si la TV no tiene Bluetooth, un transmisor conectado a la salida óptica o al jack lo resuelve."
+        },
+        {
+          "q": "¿Pueden dos personas escuchar la misma TV con auriculares?",
+          "a": "Sí. Los Energy Sistem SoundTwin TV Combo ya traen dos pares. La base de los Sennheiser RS 175 admite dos, pero el segundo se compra aparte. Los RS 255 emiten por Auracast a varios auriculares compatibles."
         },
         {
           "q": "¿Pueden sonar la TV y los auriculares al mismo tiempo?",
-          "a": "Depende del televisor y de la salida utilizada. Comprueba el manual y el ajuste de salida simultánea; no lo garantiza cualquier auricular."
+          "a": "Depende del televisor. Con la salida óptica, muchos mantienen los altavoces encendidos; con el jack de auriculares es habitual que se silencien. Busca en el menú una opción de salida simultánea."
         },
         {
-          "q": "¿Estos sistemas sustituyen un audífono?",
-          "a": "No. Pueden ofrecer ajustes de voz o balance, pero no sustituyen una evaluación ni un tratamiento auditivo."
+          "q": "He conectado el cable óptico y no oigo nada. ¿Qué hago?",
+          "a": "Cambia la salida de sonido digital de la TV de «Automático» o «Dolby» a PCM, que también puede aparecer como «estéreo». Después comprueba que la base tenga corriente y la entrada óptica seleccionada."
         }
       ],
       "closing": "Mira primero los conectores detrás de la TV. Después decide cómo quieres ponértelos y dónde se van a cargar.",
-      "seoTitle": "Auriculares para televisión: escucha a tu volumen",
-      "metaDescription": "Seis sistemas para TV: transmisor, base de carga, conexiones, comodidad y ajustes para los diálogos.",
+      "seoTitle": "Mejores auriculares para ver la TV sin cables (2026)",
+      "metaDescription": "Auriculares inalámbricos para ver la televisión: cuáles elegir para mayores, para dos o para una TV solo con HDMI. Sennheiser, Avantree, Aiwa y más.",
       "productIds": [
-        "philips-shc5200",
-        "energy-sistem-soundreel",
-        "sennheiser-rs-120-w",
-        "avantree-ensemble",
+        "aiwa-whf-880",
+        "avantree-ht5009-plus",
+        "energy-sistem-soundtwin-tv",
         "sennheiser-rs-175",
-        "sennheiser-rs-5200"
+        "sennheiser-rs-5200",
+        "sennheiser-rs-255"
       ],
       "quickPicks": [
         {
-          "productId": "philips-shc5200",
-          "label": "Entrada",
-          "note": "Escuchar la TV sin Bluetooth"
+          "productId": "avantree-ht5009-plus",
+          "label": "Diálogos",
+          "note": "Realce de voz y carga en la base"
         },
         {
-          "productId": "sennheiser-rs-120-w",
-          "label": "Uso diario",
-          "note": "Un sistema de TV de uso diario"
-        },
-        {
-          "productId": "sennheiser-rs-5200",
-          "label": "Ajustes de voz",
-          "note": "Ajustar la escucha de los diálogos"
-        },
-        {
-          "productId": "sennheiser-rs-175",
+          "productId": "energy-sistem-soundtwin-tv",
           "label": "Para dos",
-          "note": "Escucha en casa con cascos cerrados"
+          "note": "Dos pares y una base en la misma caja"
+        },
+        {
+          "productId": "sennheiser-rs-255",
+          "label": "TV solo con HDMI",
+          "note": "HDMI ARC, óptica o cable analógico"
+        },
+        {
+          "productId": "aiwa-whf-880",
+          "label": "Sencillo",
+          "note": "Radiofrecuencia, sin app ni Bluetooth"
         }
       ],
       "badges": {
-        "philips-shc5200": "Escuchar la TV sin Bluetooth",
-        "energy-sistem-soundreel": "TV y móvil con un solo par",
-        "sennheiser-rs-120-w": "Un sistema de TV de uso diario",
-        "avantree-ensemble": "Escuchar diálogos con una base",
-        "sennheiser-rs-175": "Escucha en casa con cascos cerrados",
-        "sennheiser-rs-5200": "Ajustar la escucha de los diálogos"
+        "aiwa-whf-880": "Uso diario sin complicaciones",
+        "avantree-ht5009-plus": "Entender mejor los diálogos",
+        "energy-sistem-soundtwin-tv": "Dos personas ante la misma TV",
+        "sennheiser-rs-175": "Salones grandes y películas",
+        "sennheiser-rs-5200": "Volumen distinto en cada oído",
+        "sennheiser-rs-255": "TV solo con HDMI ARC"
       },
       "comparison": {
         "heading": "Comparación rápida",
-        "caption": "Uso, ventajas y límites de los 6 productos de esta selección",
+        "caption": "Conexión, uso, ventajas y límites de los 6 productos de esta selección",
         "columns": [
           "Modelo",
           "Para quién",
+          "Conexión a la TV",
           "A favor",
           "Qué comprobar"
         ],
         "rowProducts": [
-          "philips-shc5200",
-          "energy-sistem-soundreel",
-          "sennheiser-rs-120-w",
-          "avantree-ensemble",
+          "aiwa-whf-880",
+          "avantree-ht5009-plus",
+          "energy-sistem-soundtwin-tv",
           "sennheiser-rs-175",
-          "sennheiser-rs-5200"
+          "sennheiser-rs-5200",
+          "sennheiser-rs-255"
         ],
         "rows": [
           [
-            "Philips SHC5200",
-            "Escuchar la TV sin Bluetooth",
-            "Sistema dedicado a TV",
-            "Las variantes no comparten especificaciones"
+            "Aiwa WHF-880",
+            "Uso diario sin complicaciones",
+            "RCA o jack de 3,5 mm",
+            "Cargan en la base",
+            "Salida analógica en la TV"
           ],
           [
-            "Energy Sistem SoundReel",
-            "TV y móvil con un solo par",
-            "Base para TV",
-            "Comprueba conexiones y versión"
+            "Avantree HT5009 Plus",
+            "Entender mejor los diálogos",
+            "Óptica o jack de 3,5 mm",
+            "Realce de voz",
+            "No funciona con TV solo HDMI"
           ],
           [
-            "Sennheiser RS 120-W",
-            "Un sistema de TV de uso diario",
-            "Base de carga",
-            "Formato on-ear"
-          ],
-          [
-            "Avantree Ensemble",
-            "Escuchar diálogos con una base",
-            "Base de carga",
-            "Sin HDMI directo"
+            "Energy Sistem SoundTwin TV Combo",
+            "Dos personas ante la misma TV",
+            "Óptica o auxiliar",
+            "Dos pares incluidos",
+            "Sin HDMI"
           ],
           [
             "Sennheiser RS 175",
-            "Escucha en casa con cascos cerrados",
+            "Salones grandes y películas",
+            "Óptica o analógica",
             "Base de carga",
             "Segundo par aparte"
           ],
           [
             "Sennheiser RS 5200",
-            "Ajustar la escucha de los diálogos",
+            "Volumen distinto en cada oído",
+            "Óptica o analógica",
             "Ajustes de voz y balance",
-            "No es un tratamiento auditivo"
+            "Comodidad dentro del oído"
+          ],
+          [
+            "Sennheiser RS 255",
+            "TV solo con HDMI ARC",
+            "HDMI ARC, óptica o analógica",
+            "Perfiles de audición",
+            "Cable HDMI aparte"
           ]
         ],
         "note": "Características documentadas, no mediciones de la redacción. Confirma la variante, las conexiones y el conjunto completo antes de comprar."
@@ -3098,7 +3118,7 @@
         "auriculares-diadema"
       ],
       "publishedAt": "2026-10-12",
-      "updatedAt": "2026-10-12"
+      "updatedAt": "2026-12-13"
     },
     {
       "slug": "tocadiscos-para-empezar",

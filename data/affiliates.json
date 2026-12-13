@@ -1474,99 +1474,80 @@
       }
     },
     {
-      "id": "philips-shc5200",
+      "id": "aiwa-whf-880",
       "status": "published",
       "linkType": "affiliate",
       "merchant": "amazon-es",
-      "asin": "B0FPDD4P55",
-      "name": "Philips SHC5200",
+      "asin": "B08TX6QJ7V",
+      "name": "Aiwa WHF-880",
       "category": "Para a TV",
-      "description": "A entrada mais acessível nos auscultadores sem fios para TV. Segundo a Philips, ligação digital a 2,4 GHz com alcance de 30 metros, que aguenta paredes pelo meio, até 30 horas de bateria e carga rápida por USB-C. Over-ear, com arco ajustável para sessões longas.",
-      "bestFor": "Orçamento curto",
-      "pros": [
-        "Bateria longa (fabricante)",
-        "Alcance de 30 m (fabricante)"
-      ],
-      "cons": [
-        "Carregam por cabo, não numa base"
-      ],
-      "price": null,
-      "source": {
-        "type": "manual",
-        "checkedAt": "2026-10-06",
-        "referenceUrl": "https://www.amazon.es/dp/B0FPDD4P55/"
-      }
-    },
-    {
-      "id": "energy-sistem-soundreel",
-      "status": "published",
-      "linkType": "affiliate",
-      "merchant": "amazon-es",
-      "asin": "B0FJY7XNQJ",
-      "name": "Energy Sistem SoundReel",
-      "category": "Para a TV",
-      "description": "Da marca espanhola Energy Sistem: base de radiofrequência a 2,4 GHz pensada para manter a imagem e o som sincronizados, e Bluetooth para usar os mesmos auscultadores com o telemóvel. A marca indica até 18 horas de autonomia.",
-      "bestFor": "Televisão e telemóvel com os mesmos auscultadores",
-      "pros": [
-        "RF e Bluetooth",
-        "Baixa latência na TV"
-      ],
-      "cons": [
-        "Autonomia abaixo do Philips"
-      ],
-      "price": null,
-      "source": {
-        "type": "manual",
-        "checkedAt": "2026-10-06",
-        "referenceUrl": "https://www.amazon.es/dp/B0FJY7XNQJ/"
-      }
-    },
-    {
-      "id": "sennheiser-rs-120-w",
-      "status": "published",
-      "linkType": "affiliate",
-      "merchant": "amazon-es",
-      "asin": "B0B7P9R373",
-      "name": "Sennheiser RS 120-W",
-      "category": "Para a TV",
-      "description": "O clássico da Sennheiser para televisão: auscultadores on-ear sem fios que pousam numa base transmissora, onde também carregam. Segundo a marca, a base deve ficar a pelo menos 50 cm de outros aparelhos sem fios, para evitar interferências.",
+      "description": "O sistema mais simples desta lista: uma base de radiofrequência que liga à saída analógica da TV e onde os auscultadores pousam para carregar. A Aiwa indica 10 horas por carga, o que dá para uns quantos filmes. Não tem Bluetooth, app nem realce de voz. Confirma primeiro se o televisor tem saída RCA ou jack.",
       "bestFor": "Uso diário simples",
       "pros": [
         "Carregam na base",
-        "Marca de referência"
+        "Radiofrequência, sem emparelhar com a TV"
       ],
       "cons": [
-        "On-ear: menos isolamento"
+        "Liga só por saída analógica",
+        "Sem realce de voz"
       ],
       "price": null,
       "source": {
         "type": "manual",
-        "checkedAt": "2026-10-06",
-        "referenceUrl": "https://www.amazon.es/dp/B0B7P9R373/"
+        "checkedAt": "2026-12-13",
+        "referenceUrl": "https://www.amazon.es/dp/B08TX6QJ7V/"
       }
     },
     {
-      "id": "avantree-ensemble",
+      "id": "avantree-ht5009-plus",
       "status": "published",
       "linkType": "affiliate",
       "merchant": "amazon-es",
-      "asin": "B08629PFFQ",
-      "name": "Avantree Ensemble",
+      "asin": "B0D495BJ6H",
+      "name": "Avantree HT5009 Plus",
       "category": "Para a TV",
-      "description": "Pensados para pessoas mais velhas e para quem perde os diálogos: a função Clear Voice realça as vozes e cada um ouve ao seu volume. Atenção: segundo a Avantree, o televisor tem de ter saída ótica ou de jack de 3,5 mm; com uma TV que só tem HDMI não funcionam.",
-      "bestFor": "Pessoas mais velhas",
+      "description": "Para quem perde metade das falas: o modo Clear Voice puxa as vozes para a frente. Segundo a Avantree, a bateria chega às 60 horas e os auscultadores carregam ao pousar na base. Liga por ótica ou jack de 3,5 mm, e não serve para televisores que só têm HDMI ARC. A própria marca avisa que não foi feito para quem precisa de volumes muito altos.",
+      "bestFor": "Perceber melhor os diálogos",
       "pros": [
         "Realce de voz (Clear Voice)",
-        "Vendidos pela loja oficial da Avantree"
+        "Carregam na base",
+        "Até 60 h (fabricante)"
       ],
       "cons": [
-        "Não funcionam com TV só com HDMI"
+        "Não funciona com TV só com HDMI",
+        "Não é para volumes muito altos"
       ],
       "price": null,
       "source": {
         "type": "manual",
-        "checkedAt": "2026-10-06",
-        "referenceUrl": "https://www.amazon.es/dp/B08629PFFQ/"
+        "checkedAt": "2026-12-13",
+        "referenceUrl": "https://www.amazon.es/dp/B0D495BJ6H/"
+      }
+    },
+    {
+      "id": "energy-sistem-soundtwin-tv",
+      "status": "published",
+      "linkType": "affiliate",
+      "merchant": "amazon-es",
+      "asin": "B0HBC42LC3",
+      "name": "Energy Sistem SoundTwin TV Combo",
+      "category": "Para a TV",
+      "description": "Dois auscultadores e uma base dupla na mesma caixa. Segundo a Energy Sistem, cada um regula o seu volume, e até o de cada ouvido. A base liga por ótica (cabo incluído) ou entrada auxiliar, e a marca indica até 18 horas por carga. É a solução direta para casais que discutem o volume e não o filme.",
+      "bestFor": "Duas pessoas a ver a mesma TV",
+      "pros": [
+        "Dois pares incluídos",
+        "Volume por ouvido",
+        "Cabo ótico incluído"
+      ],
+      "cons": [
+        "Autonomia mais curta do que a dos Avantree",
+        "Sem HDMI"
+      ],
+      "price": null,
+      "source": {
+        "type": "manual",
+        "checkedAt": "2026-12-13",
+        "referenceUrl": "https://www.amazon.es/dp/B0HBC42LC3/"
       }
     },
     {
@@ -1577,8 +1558,8 @@
       "asin": "B07XTW93RV",
       "name": "Sennheiser RS 175",
       "category": "Para a TV",
-      "description": "Over-ear fechados com transmissão digital. A Sennheiser indica até 100 metros de alcance em linha de vista e uma base que serve de carregador e que transmite para dois pares ao mesmo tempo. Para casais e salas grandes.",
-      "bestFor": "Casais e salas grandes",
+      "description": "Over-ear fechados com transmissão digital. A Sennheiser indica até 100 metros de alcance em linha de vista, entrada ótica e analógica, e uma base que também carrega os auscultadores. A mesma base transmite para dois pares ao mesmo tempo, mas o segundo compra-se à parte. Pela ótica só aceita som em estéreo (PCM): se não ouvires nada, é aí que tens de mexer.",
+      "bestFor": "Salas grandes e filmes",
       "pros": [
         "Dois pares em simultâneo (fabricante)",
         "Base carregadora",
@@ -1602,7 +1583,7 @@
       "asin": "B099X2SKR6",
       "name": "Sennheiser RS 5200",
       "category": "Para a TV",
-      "description": "Para quem já ouve pior: a função Speech Clarity reduz o ruído de fundo da televisão para os diálogos se ouvirem melhor, há três perfis de som e o volume pode ser diferente em cada ouvido. Desligam sozinhos e, segundo a Sennheiser, a bateria dura 12 horas.",
+      "description": "Um formato diferente: as hastes ficam por baixo do queixo e não há arco em cima da cabeça. A função Speech Clarity realça os diálogos e o volume pode ser diferente em cada ouvido. Segundo a Sennheiser, a bateria dura 12 horas e a base serve de carregador. Como as pontas entram no ouvido, confirma se são confortáveis para quem os vai usar.",
       "bestFor": "Quem ouve pior",
       "pros": [
         "Clareza de voz",
@@ -1610,13 +1591,40 @@
         "Desligar automático"
       ],
       "cons": [
-        "Preço mais alto"
+        "Pontas dentro do ouvido, nem toda a gente gosta"
       ],
       "price": null,
       "source": {
         "type": "manual",
         "checkedAt": "2026-10-06",
         "referenceUrl": "https://www.amazon.es/dp/B099X2SKR6/"
+      }
+    },
+    {
+      "id": "sennheiser-rs-255",
+      "status": "published",
+      "linkType": "affiliate",
+      "merchant": "amazon-es",
+      "asin": "B0GHJNT877",
+      "name": "Sennheiser RS 255",
+      "category": "Para a TV",
+      "description": "O mais completo da lista, e o que resolve as TVs sem saída ótica: segundo a Sennheiser, o transmissor liga por ótica, cabo analógico ou HDMI ARC. Tem realce de voz, perfis de audição e até 50 horas de bateria, e transmite por Auracast para vários auscultadores compatíveis. Carrega por USB-C, sem base onde pousar, e alguns ajustes só aparecem na app.",
+      "bestFor": "TV só com HDMI ARC e quem quer mais ajustes",
+      "pros": [
+        "HDMI ARC, ótica ou analógica",
+        "Perfis de audição",
+        "Até 50 h (fabricante)"
+      ],
+      "cons": [
+        "Cabo HDMI à parte",
+        "Carrega por cabo, não numa base",
+        "Alguns ajustes só na app"
+      ],
+      "price": null,
+      "source": {
+        "type": "manual",
+        "checkedAt": "2026-12-13",
+        "referenceUrl": "https://www.amazon.es/dp/B0GHJNT877/"
       }
     },
     {

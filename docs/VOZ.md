@@ -75,7 +75,7 @@ Servem para calibrar o tipo de humor. **Não reutilizar literalmente.**
   Explorer não era."
 
 Já publicados (para não repetir a mesma piada noutro sítio). Atualizado a
-06/10/2026; ao escrever um guia novo, acrescentar aqui as piadas que usou.
+13/12/2026; ao escrever um guia novo, acrescentar aqui as piadas que usou.
 
 - **Auscultadores:** Bass Boost das aparelhagens dos anos 90, pilhas de
   reserva no bolso do casaco, set de trance às onze da noite, colega que
@@ -88,6 +88,10 @@ Já publicados (para não repetir a mesma piada noutro sítio). Atualizado a
   são nomes bonitos na caixa", equilibrar fichas SCART (a referência retro
   deste guia), helicópteros no teto (Atmos em dois canais), graves que visitam
   o vizinho.
+- **Auscultadores para TV:** ficha de auscultadores à frente do televisor no
+  tempo do teletexto (a referência retro deste guia), casais que discutem o
+  volume e não o filme, a porta que bate antes de o ator lhe tocar (atraso),
+  "cada um ouve ao seu volume e a casa dorme".
 - **Gira-discos:** "é um sistema, não um botão", braço que volta a casa
   (PS-LX3BT), "quando o disco descansa" (Lenco), puristas que não perdoam o
   Bluetooth.

@@ -19,7 +19,8 @@
     "Liga-se a": "Se conecta a",
     "Função": "Función",
     "Para que serve": "Para qué sirve",
-    "Largura da barra": "Ancho de la barra"
+    "Largura da barra": "Ancho de la barra",
+    "Carga": "Carga"
   },
   "values": {
     "On-ear": "Supraaural",
@@ -138,6 +139,17 @@
     "60 cm": "60 cm",
     "85 cm": "85 cm",
     "90 cm": "90 cm",
-    "118 cm": "118 cm"
+    "118 cm": "118 cm",
+    "RCA ou jack 3,5 mm": "RCA o jack de 3,5 mm",
+    "Ótica ou auxiliar": "Óptica o auxiliar",
+    "Ótica ou analógica": "Óptica o analógica",
+    "HDMI ARC, ótica ou analógica": "HDMI ARC, óptica o analógica",
+    "Na base": "En la base",
+    "Na base dupla": "En la base doble",
+    "Por cabo USB-C": "Por cable USB-C",
+    "Radiofrequência": "Radiofrecuencia",
+    "Dois pares incluídos": "Dos pares incluidos",
+    "Até 100 m em linha de vista": "Hasta 100 m en línea de visión",
+    "Perfis de audição": "Perfiles de audición"
   }
 }

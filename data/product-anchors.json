@@ -301,12 +301,16 @@
     },
     "sennheiser-rs-175": {
       "Ligação": [
-        0.6,
-        0.8
+        0.5,
+        0.9
+      ],
+      "Carga": [
+        0.45,
+        0.35
       ],
       "Destaque": [
-        0.4,
-        0.45
+        0.72,
+        0.55
       ]
     },
     "audio-technica-at-lp60x": {
@@ -699,6 +703,62 @@
       "Ligações": [
         0.85,
         0.4
+      ]
+    },
+    "aiwa-whf-880": {
+      "Ligação": [
+        0.72,
+        0.82
+      ],
+      "Carga": [
+        0.35,
+        0.78
+      ],
+      "Destaque": [
+        0.5,
+        0.08
+      ]
+    },
+    "avantree-ht5009-plus": {
+      "Ligação": [
+        0.28,
+        0.82
+      ],
+      "Carga": [
+        0.78,
+        0.75
+      ],
+      "Destaque": [
+        0.6,
+        0.5
+      ]
+    },
+    "energy-sistem-soundtwin-tv": {
+      "Ligação": [
+        0.5,
+        0.8
+      ],
+      "Carga": [
+        0.52,
+        0.4
+      ],
+      "Destaque": [
+        0.75,
+        0.45
+      ]
+    },
+    "sennheiser-rs-255": {
+      "Ligação": [
+        0.5,
+        0.91
+      ],
+      "Carga": [
+        0.63,
+        0.62
+      ],
+      "Destaque": [
+        0.4,
+        0.55
       ]
     }
   }
