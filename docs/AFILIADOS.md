@@ -4,7 +4,7 @@
 
 A secção `/recomendacoes/` é monetizada pelo Programa de Afiliados da Amazon.es, com o tracking ID **`pulsarfm-21`**. É o ID legado do mercado PT e nunca deve ser substituído. O mercado ES usa **pulsarfmes-21**, confirmado pelo dono em 12/10/2026. A configuração central está em `data/affiliate-markets.json`; `tools/market_config.py` valida o mercado e os IDs. Não aplicar um ID aos links do outro mercado.
 
-O catálogo PT atual tem 73 produtos em 13 guias, todos com `linkType: "affiliate"` e `merchant: "amazon-es"`. Cada guia cobre várias gamas de preço (económico, médio, premium). Cada ASIN foi confirmado na Amazon.es a 06/10/2026: o produto existe, está em stock e tem botão de compra, sem ser apenas em segunda mão. Os modelos que existiam antes e não estavam disponíveis na Amazon.es foram substituídos:
+O catálogo PT atual tem 74 produtos em 13 guias, todos com `linkType: "affiliate"` e `merchant: "amazon-es"`. Cada guia cobre várias gamas de preço (económico, médio, premium). Cada ASIN foi confirmado na Amazon.es a 06/10/2026: o produto existe, está em stock e tem botão de compra, sem ser apenas em segunda mão. Os modelos que existiam antes e não estavam disponíveis na Amazon.es foram substituídos:
 
 | Antes | Agora | Motivo |
 | --- | --- | --- |
@@ -265,7 +265,7 @@ Fluxo manual GA4: registar as dimensões de âmbito Evento (market, language, ar
 
 ## Estrutura espanhola alinhada com PT (12/10/2026)
 
-A edição ES tem 13 guias principais na mesma ordem dos 13 guias PT, 73 produtos localizados e dois guias complementares. O menu liga diretamente aos guias. As 13 categorias incluem as sete rotas originais preservadas. Alterações à seleção portuguesa exigem adaptar o guia ES correspondente; o gerador valida ordem, produtos, ilustração, ícone, escolhas rápidas e cobertura da comparação. Ver docs/CONVERSAO-ESTRUTURA-ES.md.
+A edição ES tem 13 guias principais na mesma ordem dos 13 guias PT, 74 produtos localizados e dois guias complementares. O menu liga diretamente aos guias. As 13 categorias incluem as sete rotas originais preservadas. Alterações à seleção portuguesa exigem adaptar o guia ES correspondente; o gerador valida ordem, produtos, ilustração, ícone, escolhas rápidas e cobertura da comparação. Ver docs/CONVERSAO-ESTRUTURA-ES.md.
 
 ## Verificação pela Creators API (04/12/2026)
 
@@ -274,6 +274,8 @@ Desde 04/12/2026 há acesso à Amazon Creators API (credencial v3.2, Europa). As
 «ItemNotAccessible» não quer dizer que o produto acabou: na verificação de 04/12/2026, os 9 ASIN com essa resposta estavam todos em stock na amazon.es. Confirmar sempre no site antes de trocar. Quando a listagem desaparece, procurar primeiro o mesmo modelo noutra cor ou noutro vendedor, o que mantém o texto.
 
 Trocas de 04/12/2026: Bose TV Speaker → Bose TV Speaker (2nd Gen); AirPods 4 → AirPods 5; Soundcore Liberty 4 NC → Liberty 5; JBL Spinner BT → Pro-Ject E1.2 BT; Scarlett Solo (só em segunda mão) → Scarlett Solo Studio; nova listagem do mesmo modelo para Sony HT-S40R, Sony WH-CH520, JBL Flip 7 e BOYA BY-M1. O Sony PS-LX3BT ficou, com envio em 1 a 2 meses: rever na próxima verificação.
+
+Trocas de 13/12/2026, só no guia de soundbars: saíram Samsung HW-B46CF e Sonos Beam (Gen 2) (esgotadas), Sony HT-S40R (só com data futura) e Samsung HW-B400F (a API não a mostra; pode continuar à venda). Entraram TCL S45HE, Hisense HS2100, LG DS60TR, Sony BRAVIA Theatre Bar 5 e Sonos Arc Ultra, todas novas, em stock e vendidas pela Amazon nesse dia, segundo a API. As larguras vêm dos anúncios das marcas. Ao trocar uma barra, rever a secção «Que soundbar para o tamanho da tua TV?», que cita modelos e centímetros.
 
 ## Fotografias dos produtos (04/12/2026)
 
@@ -293,7 +295,7 @@ Os cartões dos guias PT e ES mostram a fotografia real do produto num «palco»
 
 **Alvos das linhas** (`data/product-anchors.json`): por produto e por coluna, `[x, y]` em frações da fotografia (0,0 = canto superior esquerdo). Escolhidos a olho sobre cada fotografia. Para marcar um produto novo, abrir a fotografia, imaginar uma grelha de 10×10 e escolher a peça que a etiqueta descreve (ligações: onde ficam as entradas ou o cabo; subwoofer: o subwoofer; formato: a concha ou o auricular). Preferir pontos do lado de onde a linha vem, para não atravessar o produto. Se a Amazon mudar a fotografia principal, rever os pontos. Um teste falha se uma etiqueta ficar sem alvo.
 
-**Produtos sem fotografia:** a 04/12/2026, 64 de 73 tinham fotografia. Os 9 com «ItemNotAccessible» na API (Samsung HW-B400F, Sony WF-C710N, Samsung Galaxy Buds3, Sony WF-1000XM5, Philips SHC5200, Energy Sistem SoundReel, Sennheiser RS 120-W, Avantree Ensemble, Sennheiser RS 5200) ficam com a ilustração. Decisão do dono (04/12/2026): não trocar o ASIN só para ter fotografia. As únicas listagens do mesmo modelo acessíveis pela API eram de vendedores terceiros, com pouco stock ou anúncio vazio, e um link pior não compensa uma foto. Se passarem a ser acessíveis, aparecem sozinhos na atualização seguinte, mas precisam de alvos.
+**Produtos sem fotografia:** a 04/12/2026, 64 de 73 tinham fotografia. Os 9 com «ItemNotAccessible» na API (Samsung HW-B400F, Sony WF-C710N, Samsung Galaxy Buds3, Sony WF-1000XM5, Philips SHC5200, Energy Sistem SoundReel, Sennheiser RS 120-W, Avantree Ensemble, Sennheiser RS 5200) ficam com a ilustração. Decisão do dono (04/12/2026): não trocar o ASIN só para ter fotografia. As únicas listagens do mesmo modelo acessíveis pela API eram de vendedores terceiros, com pouco stock ou anúncio vazio, e um link pior não compensa uma foto. A 13/12/2026 são 8 de 74: a HW-B400F saiu do catálogo. Se passarem a ser acessíveis, aparecem sozinhos na atualização seguinte, mas precisam de alvos.
 
 ## GoatCounter (contagem sem cookies, 13/12/2026)
 

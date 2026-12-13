@@ -295,53 +295,55 @@
       }
     },
     {
-      "id": "samsung-hw-b400f",
+      "id": "tcl-s45he",
       "status": "published",
       "linkType": "affiliate",
       "merchant": "amazon-es",
-      "asin": "B0F1D7Y1YG",
-      "name": "Samsung HW-B400F",
+      "asin": "B0D2LMV6B3",
+      "name": "TCL S45HE",
       "category": "Soundbars",
-      "description": "Barra 2.0 com woofers integrados, para sair das colunas do televisor sem dar espaço a um subwoofer. Segundo a Samsung, tem HDMI ARC, entrada ótica, Bluetooth e modo noturno. É a entrada de gama desta lista: chega bem para diálogos e notícias; para cinema com explosões, sobe um degrau.",
-      "bestFor": "TV pequena, quarto, primeira soundbar",
+      "description": "Barra 2.0 sem subwoofer, com 81 cm de largura e cerca de 6 cm de altura. Segundo a TCL, liga por HDMI eARC, recebe música por Bluetooth 5.2 e tem modos para notícias, filmes e desporto. Aceita Dolby Atmos, mas com dois canais o efeito é simulado: compra-a pelos diálogos e pelo tamanho, não pelos helicópteros no teto.",
+      "bestFor": "Séries e notícias, quarto, primeira soundbar",
       "pros": [
         "Compacta",
-        "HDMI ARC e ótico",
-        "Modo noturno"
+        "HDMI eARC",
+        "Modos de som predefinidos"
       ],
       "cons": [
-        "Graves limitados sem subwoofer separado"
+        "Sem subwoofer",
+        "Atmos simulado em dois canais"
       ],
       "price": null,
       "source": {
         "type": "manual",
-        "checkedAt": "2026-10-06",
-        "referenceUrl": "https://www.amazon.es/dp/B0F1D7Y1YG/"
+        "checkedAt": "2026-12-13",
+        "referenceUrl": "https://www.amazon.es/dp/B0D2LMV6B3/"
       }
     },
     {
-      "id": "samsung-hw-b46cf",
+      "id": "hisense-hs2100",
       "status": "published",
       "linkType": "affiliate",
       "merchant": "amazon-es",
-      "asin": "B0F635Z5TS",
-      "name": "Samsung HW-B46CF",
+      "asin": "B0CCRDYSNS",
+      "name": "Hisense HS2100",
       "category": "Soundbars",
-      "description": "Sistema 2.1 com subwoofer sem fios: mais graves sem um cabo a atravessar a sala, embora o subwoofer precise de uma tomada. A Samsung indica HDMI ARC, entrada ótica, Bluetooth e ajuste automático do som ao que estás a ver. É o degrau seguinte para quem vê filmes e quer sentir os graves.",
-      "bestFor": "Mais graves sem cabos",
+      "description": "Uma barra de 80 cm com subwoofer sem fios incluído. Segundo a Hisense, é um sistema 2.1 com HDMI ARC, entrada ótica, Bluetooth 5.3 e USB. Para quem quer graves a sério sem subir de gama, é o equilíbrio desta lista. O subwoofer comunica sem fios, mas precisa de uma tomada.",
+      "bestFor": "Filmes e música com graves, sem subir de gama",
       "pros": [
-        "Subwoofer sem fios",
+        "Subwoofer incluído",
         "HDMI ARC e ótico",
-        "Ajuste automático do som"
+        "Barra estreita"
       ],
       "cons": [
-        "O subwoofer ocupa espaço e precisa de tomada"
+        "Sem altifalante central",
+        "Algumas funções só com televisores Hisense"
       ],
       "price": null,
       "source": {
         "type": "manual",
-        "checkedAt": "2026-10-06",
-        "referenceUrl": "https://www.amazon.es/dp/B0F635Z5TS/"
+        "checkedAt": "2026-12-13",
+        "referenceUrl": "https://www.amazon.es/dp/B0CCRDYSNS/"
       }
     },
     {
@@ -371,56 +373,81 @@
       }
     },
     {
-      "id": "sony-ht-s40r",
+      "id": "lg-ds60tr",
       "status": "published",
       "linkType": "affiliate",
       "merchant": "amazon-es",
-      "asin": "B0BGGXFBCH",
-      "name": "Sony HT-S40R",
+      "asin": "B0FB9NLXXZ",
+      "name": "LG DS60TR",
       "category": "Soundbars",
-      "description": "Som surround sem passar cabos até ao sofá: as colunas traseiras ligam sem fios a um pequeno amplificador, que precisa de uma tomada perto delas. Inclui barra, subwoofer com fios e cabo HDMI. HDMI ARC, ótico, Bluetooth e USB, com modo noturno e modo de voz. Esta listagem vem em pacote com um cabo ótico Amazon Basics de 1 m.",
-      "bestFor": "Surround 5.1 real",
+      "description": "Sistema 5.1 completo: três canais à frente, subwoofer sem fios e duas colunas traseiras. Liga ao televisor por HDMI ARC ou ótico. Antes de comprar, olha para o sofá: segundo o guia de instalação da LG, as traseiras ligam por cabo a uma unidade própria, que também vai à tomada. Com a sala certa, é aqui que o som passa a vir mesmo de trás.",
+      "bestFor": "Som surround com colunas traseiras",
       "pros": [
-        "Traseiras sem fios",
-        "Modo noturno e de voz"
+        "Colunas traseiras incluídas",
+        "Subwoofer sem fios"
       ],
       "cons": [
-        "Amplificador das traseiras precisa de tomada",
-        "Ocupa mais espaço"
+        "Traseiras com cabo e tomada",
+        "Sem Dolby Atmos"
       ],
       "price": null,
       "source": {
         "type": "manual",
-        "checkedAt": "2026-12-04",
-        "referenceUrl": "https://www.amazon.es/dp/B0BGGXFBCH/"
+        "checkedAt": "2026-12-13",
+        "referenceUrl": "https://www.amazon.es/dp/B0FB9NLXXZ/"
       }
     },
     {
-      "id": "sonos-beam-gen-2",
+      "id": "sony-bravia-theatre-bar-5",
       "status": "published",
       "linkType": "affiliate",
       "merchant": "amazon-es",
-      "asin": "B09B13XFGY",
-      "name": "Sonos Beam (Gen 2)",
+      "asin": "B0GT1L936M",
+      "name": "Sony BRAVIA Theatre Bar 5",
       "category": "Soundbars",
-      "description": "A barra para quem quer Dolby Atmos sem montar um sistema inteiro. Liga por HDMI eARC, toca rádio e streaming por Wi-Fi com a TV desligada e pode crescer mais tarde com subwoofer e colunas traseiras Sonos. Não tem Bluetooth: tudo passa pela app e pela rede de casa. Para tirar partido do Atmos, confirma que o televisor tem eARC.",
-      "bestFor": "Dolby Atmos e streaming numa só barra",
+      "description": "Modelo de 2026, com 3.1 canais e subwoofer sem fios. Segundo a Sony, aceita Dolby Atmos e DTS:X, tem um altifalante central dedicado às vozes e liga por HDMI eARC ou ótico. O som em altura é criado por processamento, sem colunas viradas para o teto. Boa candidata para quem vê filmes e também quer perceber o que se diz neles.",
+      "bestFor": "Filmes e séries numa sala média",
       "pros": [
-        "Dolby Atmos",
-        "HDMI eARC",
-        "Streaming por Wi-Fi",
-        "Expansível com outros Sonos"
+        "Altifalante central",
+        "Subwoofer incluído",
+        "Dolby Atmos e DTS:X"
       ],
       "cons": [
-        "Sem Bluetooth",
-        "Sem entrada ótica direta",
+        "Som em altura simulado",
+        "Cabo HDMI pode não vir incluído"
+      ],
+      "price": null,
+      "source": {
+        "type": "manual",
+        "checkedAt": "2026-12-13",
+        "referenceUrl": "https://www.amazon.es/dp/B0GT1L936M/"
+      }
+    },
+    {
+      "id": "sonos-arc-ultra",
+      "status": "published",
+      "linkType": "affiliate",
+      "merchant": "amazon-es",
+      "asin": "B0DJ9H1K74",
+      "name": "Sonos Arc Ultra",
+      "category": "Soundbars",
+      "description": "A escolha de topo, com Dolby Atmos 9.1.4 numa só barra. Segundo a Sonos, toca música por Wi-Fi, Bluetooth e AirPlay 2, e tem reforço de voz para os diálogos. Mede primeiro: são 118 cm, quase a largura de uma TV de 55 polegadas. O subwoofer e as traseiras compram-se à parte, por isso dá para crescer com calma.",
+      "bestFor": "Dolby Atmos e música em salas grandes",
+      "pros": [
+        "Dolby Atmos 9.1.4",
+        "Wi-Fi, Bluetooth e AirPlay 2",
+        "Sistema ampliável"
+      ],
+      "cons": [
+        "Larga para TVs pequenas",
+        "Subwoofer à parte",
         "Depende da app Sonos"
       ],
       "price": null,
       "source": {
         "type": "manual",
-        "checkedAt": "2026-10-06",
-        "referenceUrl": "https://www.amazon.es/dp/B09B13XFGY/"
+        "checkedAt": "2026-12-13",
+        "referenceUrl": "https://www.amazon.es/dp/B0DJ9H1K74/"
       }
     },
     {

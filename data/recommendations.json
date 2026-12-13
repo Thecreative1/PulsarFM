@@ -1202,161 +1202,214 @@
       "navIcon": "📺",
       "illustration": "/img/gear/soundbars.svg",
       "title": "Soundbars: dá espaço ao som, sem complicar a sala",
-      "seoTitle": "Melhores soundbars 2026: barra de som para a TV, até Dolby Atmos",
-      "summary": "Diálogos, concertos e cinema. Um guia para verificar ligações e espaço antes da compra.",
-      "metaDescription": "Samsung, Bose, Sony e Sonos Beam: soundbars da económica ao Dolby Atmos e o que verificar no televisor (HDMI ARC, eARC, ótico) antes de comprar.",
-      "intro": "Antes de escolher uma soundbar, espreita as ligações atrás do televisor e mede o móvel. A opção certa para a tua sala começa pela compatibilidade e pelo espaço, não pela lista de modos de som.",
-      "updatedAt": "2026-12-04",
+      "seoTitle": "Melhores soundbars 2026: qual a melhor barra de som para TV?",
+      "summary": "Qual escolher para o tamanho da TV, para filmes ou para perceber os diálogos, com medidas e ligações.",
+      "metaDescription": "Qual a melhor soundbar para a tua TV? Seis barras de som, da TCL e Hisense à Sony e Sonos, com larguras, HDMI ARC ou ótico, subwoofer e Dolby Atmos.",
+      "intro": "A melhor soundbar para a maioria das salas é uma barra 2.1 com subwoofer e HDMI ARC. Nesta lista, é a Hisense HS2100. Se não queres subwoofer, chega a TCL S45HE, para perceber diálogos há a Bose, e para filmes a Sony BRAVIA Theatre Bar 5. Abaixo tens as medidas e as ligações, que é onde quase todas as más compras começam.",
+      "updatedAt": "2026-12-13",
       "publishedAt": "2026-09-29",
       "sections": [
         {
-          "heading": "Começa pelo televisor",
+          "heading": "Que soundbar para o tamanho da tua TV?",
           "paragraphs": [
-            "Confirma no manual as portas e os formatos de áudio suportados pelo televisor e pela soundbar. Ter HDMI dos dois lados não chega: verifica se ambos suportam ARC ou eARC, conforme a ligação que queres fazer.",
-            "Mede a altura da barra, para não tapar a imagem nem o recetor do comando. Se houver subwoofer, reserva-lhe espaço e uma tomada."
+            "A barra não deve ser mais larga do que o televisor. Também não precisa de ter a mesma largura: um pouco mais estreita funciona bem e cabe entre os pés da TV. Compara com a largura aproximada do ecrã e depois mede a tua, porque a moldura e os pés mudam de modelo para modelo."
           ],
           "checklist": [
-            "Verifica se o cabo necessário vem na caixa.",
-            "Confirma que consegues controlar o volume com o comando de sempre.",
-            "Se pensas em colunas traseiras, conta com os cabos e as tomadas que vão pedir."
+            "32 polegadas (cerca de 71 cm): a Bose TV Speaker, com 60 cm, é a única desta lista mais estreita do que o ecrã.",
+            "43 polegadas (cerca de 95 cm): TCL S45HE, Hisense HS2100 e LG DS60TR ficam entre 80 e 85 cm.",
+            "50 a 55 polegadas (cerca de 111 a 122 cm): cabe qualquer uma até à Sony, com 90 cm. A Sonos Arc Ultra, com 118 cm, só a partir das 55.",
+            "65 polegadas ou mais (a partir de 144 cm): todas cabem. Numa sala grande, o subwoofer faz mais falta.",
+            "Mede também a altura entre o móvel e o ecrã. Estas barras têm entre 6 e 8 cm e podem tapar o recetor do comando."
           ]
         },
         {
-          "heading": "Ouve o que costumas ver",
+          "heading": "HDMI ARC, eARC ou cabo ótico?",
           "paragraphs": [
-            "Experimenta diálogos e música, ao volume a que costumas ouvir em casa. Um modo noturno ou um reforço de voz fazem mais pela tua rotina do que uma dúzia de efeitos com nomes de sala de cinema.",
-            "Se também vais pôr a rádio a tocar a partir do telemóvel, confirma a ligação sem fios de que precisas. Nem todas as versões do mesmo produto têm as mesmas funções de streaming."
+            "Procura uma porta HDMI com «ARC» ou «eARC» escrito ao lado, atrás do televisor. Se existir, usa essa: um só cabo leva o som e, em regra, o comando da TV passa a controlar o volume. Quem cresceu a equilibrar fichas SCART vai achar isto um luxo.",
+            "Se a TV é mais antiga e só tem saída ótica, também dá. O ótico transporta estéreo e Dolby Digital 5.1, mas não Dolby Atmos, e normalmente obriga a usar o comando da barra para o volume. Nesse caso, escolhe uma barra com entrada ótica: Hisense, Bose, LG ou Sony."
           ],
           "productLinks": [
             {
-              "productId": "bose-tv-speaker-2",
-              "label": "Ver a Bose TV Speaker (2nd Gen) na Amazon"
+              "productId": "hisense-hs2100",
+              "label": "Ver a Hisense HS2100 na Amazon"
             }
+          ]
+        },
+        {
+          "heading": "Qual tem a melhor relação qualidade-preço?",
+          "paragraphs": [
+            "Depende do que te falta hoje. Se são os graves, uma barra 2.1 com subwoofer incluído muda mais do que uma barra sozinha cheia de siglas. Se são as vozes, paga por um altifalante central ou por um modo de diálogo, e deixa o subwoofer para depois.",
+            "O dinheiro costuma ir-se em funções que o televisor não aproveita. Antes de pagar por Dolby Atmos, confirma que a TV, o plano de streaming e a ligação o deixam passar."
+          ],
+          "checklist": [
+            "Notícias, séries e quarto: 2.0 compacta, como a TCL S45HE.",
+            "Filmes e música na sala: 2.1 com subwoofer, como a Hisense HS2100.",
+            "Vozes pouco claras: Bose TV Speaker, ou a Sony com altifalante central.",
+            "Som atrás do sofá: 5.1 com colunas traseiras, como a LG DS60TR."
           ]
         }
       ],
       "productIds": [
-        "samsung-hw-b400f",
-        "samsung-hw-b46cf",
+        "tcl-s45he",
+        "hisense-hs2100",
         "bose-tv-speaker-2",
-        "sony-ht-s40r",
-        "sonos-beam-gen-2"
+        "lg-ds60tr",
+        "sony-bravia-theatre-bar-5",
+        "sonos-arc-ultra"
       ],
       "closing": "Faz a lista de ligações e medidas antes de olhar para promoções. A soundbar tem de caber no móvel e na tua rotina; o resto são nomes bonitos na caixa.",
       "badges": {
-        "samsung-hw-b400f": "Económica · Compacta",
-        "samsung-hw-b46cf": "Gama média · Graves sem fios",
-        "bose-tv-speaker-2": "Diálogos",
-        "sony-ht-s40r": "Surround 5.1",
-        "sonos-beam-gen-2": "Premium · Dolby Atmos"
+        "tcl-s45he": "Simples · Sem subwoofer",
+        "hisense-hs2100": "Qualidade-preço · Subwoofer",
+        "bose-tv-speaker-2": "Diálogos · Muito compacta",
+        "lg-ds60tr": "Surround 5.1",
+        "sony-bravia-theatre-bar-5": "Filmes · Modelo de 2026",
+        "sonos-arc-ultra": "Premium · Dolby Atmos 9.1.4"
       },
       "comparison": {
         "heading": "Comparação rápida",
-        "caption": "Comparação das cinco soundbars recomendadas: canais, subwoofer, ligações e utilização ideal",
+        "caption": "Comparação das seis soundbars recomendadas: canais, subwoofer, ligações, largura e utilização ideal",
         "columns": [
           "Modelo",
           "Configuração",
           "Subwoofer",
           "Ligações",
+          "Largura da barra",
           "Ideal para"
         ],
         "rows": [
           [
-            "Samsung HW-B400F",
+            "TCL S45HE",
             "2.0",
-            "Não (woofers na barra)",
-            "HDMI ARC, ótico, Bluetooth",
-            "TV pequena ou quarto"
+            "Não",
+            "HDMI eARC, Bluetooth, USB",
+            "81 cm",
+            "Séries, notícias, quarto"
           ],
           [
-            "Samsung HW-B46CF",
+            "Hisense HS2100",
             "2.1",
             "Sem fios",
-            "HDMI ARC, ótico, Bluetooth",
-            "Mais graves sem cabos"
+            "HDMI ARC, ótico, Bluetooth, USB",
+            "80 cm",
+            "Filmes e música na sala"
           ],
           [
             "Bose TV Speaker (2nd Gen)",
             "Barra única",
             "Não",
             "HDMI ARC, ótico, Bluetooth",
+            "60 cm",
             "Diálogos claros"
           ],
           [
-            "Sony HT-S40R",
+            "LG DS60TR",
             "5.1",
-            "Com fios; traseiras sem fios",
-            "HDMI ARC, ótico, Bluetooth, USB",
+            "Sem fios; traseiras com cabo",
+            "HDMI ARC, ótico, Bluetooth",
+            "85 cm",
             "Som surround"
           ],
           [
-            "Sonos Beam (Gen 2)",
-            "Dolby Atmos",
+            "Sony BRAVIA Theatre Bar 5",
+            "3.1, Dolby Atmos",
+            "Sem fios",
+            "HDMI eARC, ótico, Bluetooth",
+            "90 cm",
+            "Filmes e séries"
+          ],
+          [
+            "Sonos Arc Ultra",
+            "9.1.4, Dolby Atmos",
             "Opcional, Sonos",
-            "HDMI eARC, Wi-Fi",
+            "HDMI eARC, Wi-Fi, Bluetooth",
+            "118 cm",
             "Atmos e streaming"
           ]
         ],
-        "note": "Características indicadas pelos fabricantes. Confirma as portas do teu televisor antes de comprar.",
+        "note": "Características indicadas pelos fabricantes e larguras arredondadas. «Sem fios» refere-se ao som: subwoofer e colunas traseiras precisam de tomada. Confirma as portas do teu televisor antes de comprar.",
         "rowProducts": [
-          "samsung-hw-b400f",
-          "samsung-hw-b46cf",
+          "tcl-s45he",
+          "hisense-hs2100",
           "bose-tv-speaker-2",
-          "sony-ht-s40r",
-          "sonos-beam-gen-2"
+          "lg-ds60tr",
+          "sony-bravia-theatre-bar-5",
+          "sonos-arc-ultra"
         ]
       },
       "faq": [
         {
-          "q": "Qual é a diferença entre HDMI ARC e eARC?",
-          "a": "As duas deixam o televisor enviar o som para a soundbar pelo mesmo cabo HDMI. O eARC tem mais largura de banda, para formatos sem compressão como o Dolby Atmos de alta resolução. Para Dolby Digital, o ARC chega. Nesta lista, a Sonos Beam é a que tira partido do eARC.",
+          "q": "Qual é a melhor soundbar em 2026?",
+          "a": "Para a maioria das salas, uma 2.1 com subwoofer incluído, como a Hisense HS2100. Para filmes com Dolby Atmos e vozes claras, a Sony BRAVIA Theatre Bar 5. Para uma sala grande em que a música conta tanto como os filmes, a Sonos Arc Ultra. Escolhemos por características e ligações indicadas pelos fabricantes, sem testes de laboratório.",
           "productIds": [
-            "sonos-beam-gen-2"
+            "hisense-hs2100",
+            "sony-bravia-theatre-bar-5",
+            "sonos-arc-ultra"
           ]
         },
         {
+          "q": "Qual é a diferença entre HDMI ARC e eARC?",
+          "a": "As duas deixam o televisor enviar o som para a soundbar pelo mesmo cabo HDMI. O eARC tem mais largura de banda, para formatos sem compressão como o Dolby TrueHD. O Atmos do streaming vem quase sempre comprimido e pode passar por ARC, se a TV e a barra o suportarem."
+        },
+        {
           "q": "Posso ligar a soundbar por cabo ótico?",
-          "a": "Na maioria das soundbars desta lista, sim. A Sonos Beam é a exceção: liga por HDMI eARC e, para ótico, precisa de um adaptador. Por ótico, normalmente perdes o controlo do volume pelo comando do televisor, que por HDMI ARC costuma funcionar sem configurações extra."
+          "a": "Sim, se a barra tiver entrada ótica: a Hisense HS2100, a Bose TV Speaker, a LG DS60TR e a Sony BRAVIA Theatre Bar 5 têm. A Sonos Arc Ultra precisa de um adaptador vendido à parte. Na TCL S45HE, conta com o HDMI. Por ótico não passa Dolby Atmos.",
+          "productIds": [
+            "hisense-hs2100",
+            "bose-tv-speaker-2",
+            "lg-ds60tr",
+            "sony-bravia-theatre-bar-5"
+          ]
         },
         {
           "q": "Preciso de subwoofer?",
-          "a": "Para diálogos e notícias, não. Para filmes de ação e música eletrónica, faz diferença. A Samsung HW-B46CF traz um sem fios; a Samsung HW-B400F fica-se pelos woofers integrados na barra, o que poupa espaço e uma tomada.",
+          "a": "Para notícias e séries, não. Para filmes de ação e música eletrónica, faz diferença. A Hisense, a LG e a Sony desta lista já trazem um sem fios, que mesmo assim precisa de tomada. Num prédio com paredes finas, baixa-lhe o nível à noite: os graves são os primeiros a visitar o vizinho.",
           "productIds": [
-            "samsung-hw-b46cf",
-            "samsung-hw-b400f"
+            "hisense-hs2100",
+            "lg-ds60tr",
+            "sony-bravia-theatre-bar-5"
           ]
         },
         {
           "q": "Uma soundbar ajuda a perceber os diálogos?",
-          "a": "Sim, é das melhorias mais notórias em relação às colunas do televisor. A Bose TV Speaker (2nd Gen) foi pensada para isso, com um modo de diálogo, e a Sony HT-S40R tem modo de voz. Experimenta ao volume a que costumas ver televisão, não ao volume da loja.",
+          "a": "Costuma ajudar, porque as colunas de um televisor fino são pequenas e muitas vezes apontam para baixo ou para trás. A Bose TV Speaker (2nd Gen) tem um modo de diálogo que separa as vozes, e a Sony BRAVIA Theatre Bar 5 tem um altifalante central só para elas. Experimenta ao volume a que costumas ver televisão.",
           "productIds": [
             "bose-tv-speaker-2",
-            "sony-ht-s40r"
+            "sony-bravia-theatre-bar-5"
           ]
         },
         {
           "q": "Vale a pena uma soundbar com Dolby Atmos?",
-          "a": "Vale, se vês muitos filmes e séries com Atmos em streaming e o televisor tem eARC. O efeito de altura depende da sala: tetos altos ou irregulares diluem-no. Para notícias, futebol e rádio, uma barra mais simples faz o mesmo trabalho.",
+          "a": "Vale, se vês muitos filmes e séries com Atmos e a TV o deixa passar. Nem todas fazem o mesmo: na TCL e na Sony desta lista o som em altura é simulado, enquanto a Sonos Arc Ultra é um sistema 9.1.4. Para notícias, futebol e rádio, uma barra mais simples faz o mesmo trabalho.",
           "productIds": [
-            "sonos-beam-gen-2"
+            "sonos-arc-ultra"
           ]
+        },
+        {
+          "q": "A soundbar funciona com qualquer TV?",
+          "a": "Com quase todas, desde que haja uma porta HDMI ARC, eARC ou uma saída ótica. A marca não tem de ser a mesma. O que muda são os extras: a Hisense, a LG, a Sony e a TCL guardam algumas funções para televisores da casa, mas o som básico não depende disso."
         }
       ],
       "quickPicks": [
         {
-          "label": "Económica",
-          "productId": "samsung-hw-b400f",
-          "note": "Diálogos mais claros numa TV pequena."
+          "label": "Qualidade-preço",
+          "productId": "hisense-hs2100",
+          "note": "Barra de 80 cm com subwoofer sem fios."
         },
         {
-          "label": "Gama média",
-          "productId": "samsung-hw-b46cf",
-          "note": "Graves com subwoofer sem fios."
+          "label": "Sem subwoofer",
+          "productId": "tcl-s45he",
+          "note": "Uma só barra de 81 cm, com HDMI eARC."
         },
         {
-          "label": "Premium",
-          "productId": "sonos-beam-gen-2",
-          "note": "Dolby Atmos e streaming numa só barra."
+          "label": "Diálogos",
+          "productId": "bose-tv-speaker-2",
+          "note": "Só 60 cm e modo para as vozes."
+        },
+        {
+          "label": "Filmes",
+          "productId": "sony-bravia-theatre-bar-5",
+          "note": "Canal central, subwoofer e Atmos."
         }
       ],
       "related": [

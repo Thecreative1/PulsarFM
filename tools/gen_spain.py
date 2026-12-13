@@ -16,7 +16,7 @@ from site_i18n import alternates, language_switch
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "/es/recomendaciones/"
 # Bump when the radio pages or shared navigation change; every build rewrites the sitemap dates.
-SITEMAP_LASTMOD = "2026-12-04"
+SITEMAP_LASTMOD = "2026-12-13"
 # Product photos and their spec callouts (see tools/product_stage.py).
 STAGE = product_stage.load()
 SPECS = product_stage.spec_rows(read_json(ROOT / "data/recommendations.json")["articles"])[1]

@@ -91,7 +91,7 @@ class SpainTests(unittest.TestCase):
         pt = gen.read_json(ROOT / 'data/recommendations.json')['articles']
         primary = [a for a in editorial['articles'] if not a.get('secondary')]
         self.assertEqual(len(primary), 13)
-        self.assertEqual(len(editorial['products']), 73)
+        self.assertEqual(len(editorial['products']), 74)
         expected_paths = [gen.BASE + a['slug'] + '/' for a in primary]
         for original, localized in zip(pt, primary):
             with self.subTest(guide=localized['slug']):

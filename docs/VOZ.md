@@ -85,7 +85,9 @@ Já publicados (para não repetir a mesma piada noutro sítio). Atualizado a
   tão simples como mudar de estação", graves que façam tremer a mesa (Go 5),
   amplificador de guitarra em miniatura (Emberton III), culto dos watts.
 - **Soundbars:** efeitos com nomes de sala de cinema, volume da loja, "o resto
-  são nomes bonitos na caixa".
+  são nomes bonitos na caixa", equilibrar fichas SCART (a referência retro
+  deste guia), helicópteros no teto (Atmos em dois canais), graves que visitam
+  o vizinho.
 - **Gira-discos:** "é um sistema, não um botão", braço que volta a casa
   (PS-LX3BT), "quando o disco descansa" (Lenco), puristas que não perdoam o
   Bluetooth.
