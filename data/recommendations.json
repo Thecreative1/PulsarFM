@@ -989,22 +989,40 @@
       "illustration": "/img/gear/colunas-pc.svg",
       "title": "Melhores colunas para PC: som a sério na secretária",
       "seoTitle": "Melhores colunas para PC 2026: com subwoofer, Bluetooth e gaming",
-      "summary": "Do portátil ao PC de jogos: colunas para a secretária, com e sem subwoofer, do económico ao premium, e como as ligar sem complicações.",
-      "metaDescription": "Creative Pebble, Logitech Z407, Edifier R1280DB, Edifier M60 e Audioengine A2+: as melhores colunas para PC de 2026, com e sem subwoofer.",
-      "intro": "As colunas que vêm no portátil servem para os avisos do sistema e pouco mais. Para ouvir rádio, música ou jogos à secretária, um par de colunas dedicadas muda o dia, e não precisa de ser caro. Antes de comparar, vê como as vais ligar e quanto espaço tens à volta do ecrã.",
-      "updatedAt": "2026-10-06",
+      "summary": "Colunas para o portátil e para o PC: as que cabem na secretária, as que trazem subwoofer e como ligar por USB, jack ou Bluetooth.",
+      "metaDescription": "As melhores colunas para PC: pequenas, com subwoofer, para gaming e para pôr debaixo do monitor. USB, jack ou Bluetooth, Logitech, Creative e Edifier.",
+      "intro": "Para uma secretária pequena, começa pelas Creative Pebble V3: som e energia num só cabo USB-C. Com subwoofer, vê as Creative Pebble X Plus ou, para jogos e com espaço no chão, as Logitech G560. Sem lugar dos lados do ecrã, a barra Creative Stage Air V2 cabe debaixo dele. E se as colunas também vão servir a TV, as Edifier R1280DB. As do portátil ficam para os avisos do sistema.",
+      "updatedAt": "2026-12-13",
       "publishedAt": "2026-10-06",
       "sections": [
         {
-          "heading": "Como se ligam ao computador",
+          "heading": "Que colunas cabem na tua secretária?",
           "paragraphs": [
-            "Há três caminhos. Pelo jack de 3,5 mm, o mais universal, que usa a placa de som do computador. Por USB, em que as colunas recebem o som em digital e muitas vezes também a alimentação, num só cabo. Por Bluetooth, sem cabos de áudio, mas com um pequeno atraso que se nota em jogos e vídeos.",
-            "Confirma também a alimentação: as colunas pequenas vivem da porta USB do computador; as maiores precisam de uma tomada."
+            "Mede antes de escolher. Um par precisa de lugar dos dois lados do ecrã, e com as colunas afastadas percebe-se melhor o estéreo. Vira-as para ti e tira a chávena da frente."
           ],
           "checklist": [
-            "Conta as portas livres no computador: USB-A, USB-C ou jack.",
-            "Mede o espaço de cada lado do ecrã.",
-            "Se também queres ligar o telemóvel ou a TV, procura Bluetooth ou entrada ótica."
+            "Cerca de 12 cm livres de cada lado: Creative Pebble V3, Edifier M60 ou Audioengine A2+.",
+            "Nada livre dos lados: a barra Creative Stage Air V2, com 41 cm de largura e 7,5 de altura. Confirma a altura do pé do monitor.",
+            "15 cm de cada lado e 23 de altura: Edifier R1280DB.",
+            "Espaço no chão: Logitech G560, com um subwoofer de cerca de 40 cm de altura."
+          ],
+          "productLinks": [
+            {
+              "productId": "creative-stage-air-v2",
+              "label": "Ver a Creative Stage Air V2 na Amazon"
+            }
+          ]
+        },
+        {
+          "heading": "Como ligar as colunas ao PC: USB, jack ou Bluetooth",
+          "paragraphs": [
+            "Por USB, o som vai em digital e, nas mais pequenas, a energia segue no mesmo cabo. O jack de 3,5 mm funciona com quase tudo e usa a placa de som do computador. Por Bluetooth poupas um cabo, mas o som pode chegar um pouco atrasado.",
+            "Atenção a uma armadilha: um cabo USB nem sempre leva som. Nas Creative Pebble Plus só dá energia, e o som entra pelo jack. Se o teu portátil já não tem jack, escolhe colunas com som por USB."
+          ],
+          "checklist": [
+            "Vê que portas tens livres: USB-A, USB-C ou jack.",
+            "Conta as tomadas: as Logitech, as Edifier e as Audioengine precisam de uma.",
+            "Queres ligar também a TV? Procura uma entrada ótica."
           ],
           "productLinks": [
             {
@@ -1014,22 +1032,29 @@
           ]
         },
         {
-          "heading": "Com ou sem subwoofer?",
+          "heading": "Colunas para PC com subwoofer: vale a pena?",
           "paragraphs": [
-            "Um subwoofer dá os graves que as colunas pequenas não conseguem, e isso nota-se em filmes, jogos e música eletrónica. Em troca, ocupa espaço debaixo da secretária e, num prédio de paredes finas, também chega aos vizinhos.",
-            "Para rádio, podcasts e música a volume moderado, um par de colunas bem feitas dá perfeitamente conta do recado."
+            "Um subwoofer dá os graves que as colunas pequenas não conseguem, e isso nota-se em filmes, jogos e música eletrónica. Em troca, ocupa espaço e, num prédio de paredes finas, também chega aos vizinhos.",
+            "Há três tamanhos nesta lista. As Creative Pebble Plus são as mais simples. As Pebble X Plus acrescentam som por USB-C e Bluetooth. As Logitech G560 são as grandes, em potência e em centímetros. Para rádio e podcasts, um par sem subwoofer chega."
           ],
           "productLinks": [
             {
-              "productId": "logitech-z407",
-              "label": "Ver as Logitech Z407 na Amazon"
+              "productId": "creative-pebble-x-plus",
+              "label": "Ver as Creative Pebble X Plus na Amazon"
             }
           ]
         },
         {
-          "heading": "Para jogar",
+          "heading": "Colunas para gaming",
           "paragraphs": [
-            "Nos jogos, o atraso conta: liga por cabo ou USB, não por Bluetooth. A iluminação RGB não melhora o som, mas há quem não monte um setup sem ela, e as Creative Pebble X juntam as duas coisas."
+            "Nos jogos, o atraso conta: liga por USB ou por jack e deixa o Bluetooth para a música. A iluminação RGB não melhora o som nem a pontaria, mas há quem não monte uma secretária sem ela. Se for o teu caso, as Pebble X Plus e as G560 trazem luz e subwoofer.",
+            "Se jogas à noite ou com mais gente em casa, uns auscultadores continuam a ser a solução mais diplomática."
+          ],
+          "productLinks": [
+            {
+              "productId": "logitech-g560",
+              "label": "Ver as Logitech G560 na Amazon"
+            }
           ]
         },
         {
@@ -1049,52 +1074,55 @@
       "productIds": [
         "logitech-z150",
         "creative-pebble-v3",
+        "creative-stage-air-v2",
         "creative-pebble-plus",
-        "creative-pebble-x",
-        "logitech-z407",
+        "creative-pebble-x-plus",
+        "logitech-g560",
         "edifier-r1280db",
         "edifier-m60",
         "audioengine-a2-plus"
       ],
       "quickPicks": [
         {
-          "label": "Económico",
-          "productId": "logitech-z150",
-          "note": "Um par simples para tirar o som do portátil."
+          "label": "Secretária pequena",
+          "productId": "creative-pebble-v3",
+          "note": "Som e energia num só cabo USB-C."
+        },
+        {
+          "label": "Debaixo do monitor",
+          "productId": "creative-stage-air-v2",
+          "note": "Uma barra de 41 cm, com USB e Bluetooth."
         },
         {
           "label": "Com subwoofer",
-          "productId": "logitech-z407",
-          "note": "Graves a sério e comando sem fios."
+          "productId": "creative-pebble-x-plus",
+          "note": "Graves num cubo de 16 cm, e USB-C."
         },
         {
-          "label": "Estante",
+          "label": "PC e TV",
           "productId": "edifier-r1280db",
-          "note": "Som de aparelhagem, para o PC e para a TV."
-        },
-        {
-          "label": "Premium",
-          "productId": "audioengine-a2-plus",
-          "note": "Pequenas, com Bluetooth aptX e acabamento cuidado."
+          "note": "Som de aparelhagem, com entrada ótica."
         }
       ],
       "badges": {
-        "logitech-z150": "Económico",
-        "creative-pebble-v3": "Económico · USB-C",
+        "logitech-z150": "Simples · Jack",
+        "creative-pebble-v3": "Secretária pequena · USB-C",
+        "creative-stage-air-v2": "Barra · Debaixo do monitor",
         "creative-pebble-plus": "Económico · Subwoofer",
-        "creative-pebble-x": "Gaming · RGB",
-        "logitech-z407": "Gama média · Subwoofer",
-        "edifier-r1280db": "Gama média · Estante",
+        "creative-pebble-x-plus": "Subwoofer · RGB",
+        "logitech-g560": "Gaming · Subwoofer grande",
+        "edifier-r1280db": "Estante · PC e TV",
         "edifier-m60": "Premium compacto",
         "audioengine-a2-plus": "Premium"
       },
       "comparison": {
         "heading": "Comparação rápida",
-        "caption": "As oito colunas para PC recomendadas: configuração, ligações e utilização ideal",
+        "caption": "As nove colunas para PC recomendadas: configuração, ligações, alimentação e utilização ideal",
         "columns": [
           "Modelo",
           "Configuração",
           "Ligações",
+          "Alimentação",
           "Ideal para"
         ],
         "rows": [
@@ -1102,98 +1130,135 @@
             "Logitech Z150",
             "2.0",
             "Jack 3,5 mm, saída de auscultadores",
-            "Portátil, orçamento mínimo"
+            "Tomada",
+            "Portátil, uso básico"
           ],
           [
             "Creative Pebble V3",
             "2.0",
-            "USB-C, Bluetooth",
+            "USB-C, jack 3,5 mm, Bluetooth",
+            "USB",
             "Secretárias pequenas"
+          ],
+          [
+            "Creative Stage Air V2",
+            "Barra",
+            "USB, jack 3,5 mm, Bluetooth",
+            "USB ou bateria",
+            "Debaixo do monitor"
           ],
           [
             "Creative Pebble Plus 2.1",
             "2.1",
-            "Alimentação USB, jack 3,5 mm",
+            "Jack 3,5 mm",
+            "USB",
             "Graves com orçamento curto"
           ],
           [
-            "Creative Pebble X",
-            "2.0",
-            "USB-C, Bluetooth",
-            "Gaming com RGB"
+            "Creative Pebble X Plus",
+            "2.1",
+            "USB-C, jack 3,5 mm, Bluetooth",
+            "USB-C",
+            "Subwoofer compacto e USB-C"
           ],
           [
-            "Logitech Z407",
+            "Logitech G560",
             "2.1",
             "USB, jack 3,5 mm, Bluetooth",
-            "Filmes e jogos com graves"
+            "Tomada",
+            "Jogos e filmes"
           ],
           [
             "Edifier R1280DB",
             "2.0 de estante",
             "RCA, ótica, coaxial, Bluetooth",
+            "Tomada",
             "PC e TV"
           ],
           [
             "Edifier M60",
             "2.0 compacta",
-            "Bluetooth LDAC, USB-C",
-            "Secretária pequena, som a sério"
+            "USB-C, jack 3,5 mm, Bluetooth LDAC",
+            "Tomada",
+            "Pouco espaço, mais som"
           ],
           [
             "Audioengine A2+ Wireless",
             "2.0 compacta",
             "Bluetooth aptX, USB, analógicas",
+            "Tomada",
             "Secretária premium"
           ]
         ],
         "rowProducts": [
           "logitech-z150",
           "creative-pebble-v3",
+          "creative-stage-air-v2",
           "creative-pebble-plus",
-          "creative-pebble-x",
-          "logitech-z407",
+          "creative-pebble-x-plus",
+          "logitech-g560",
           "edifier-r1280db",
           "edifier-m60",
           "audioengine-a2-plus"
         ],
-        "note": "Características indicadas pelos fabricantes. Confirma as portas do teu computador antes de comprar."
+        "note": "2.0 é um par de colunas; 2.1 é um par com subwoofer. Características indicadas pelos fabricantes. Confirma as portas do teu computador antes de comprar."
       },
       "faq": [
         {
-          "q": "Quais são as melhores colunas para PC qualidade-preço?",
-          "a": "Na gama mais baixa, as Creative Pebble V3 ligam por USB-C e Bluetooth e cabem em qualquer secretária. Um degrau acima, as Edifier R1280DB são colunas de estante com som de aparelhagem, que também servem para a TV.",
+          "q": "Quais são as melhores colunas para PC?",
+          "a": "Depende do espaço e do uso. Para uma secretária pequena, as Creative Pebble V3. Com subwoofer, as Creative Pebble X Plus. Para o PC e a TV, as Edifier R1280DB. Escolhemos por características, ligações e formato indicados pelos fabricantes, sem testes de laboratório.",
           "productIds": [
             "creative-pebble-v3",
+            "creative-pebble-x-plus",
             "edifier-r1280db"
           ]
         },
         {
+          "q": "Quais são as melhores colunas para PC qualidade-preço?",
+          "a": "Nesta lista, as Creative Pebble V3 juntam mais funções num formato simples: som por USB-C, Bluetooth e jack, sem precisar de tomada. Se só queres ouvir vídeos e chamadas num portátil com jack, as Logitech Z150 chegam.",
+          "productIds": [
+            "creative-pebble-v3",
+            "logitech-z150"
+          ]
+        },
+        {
           "q": "Vale a pena ter colunas para PC com subwoofer?",
-          "a": "Para filmes, jogos e música com graves, sim: a diferença nota-se. As Creative Pebble Plus são a forma mais barata de experimentar; as Logitech Z407 juntam-lhe Bluetooth e um comando sem fios. Para rádio e podcasts, um par sem subwoofer chega.",
+          "a": "Para filmes, jogos e música com graves, sim. As Creative Pebble Plus são as mais simples, as Pebble X Plus acrescentam USB-C e Bluetooth, e as Logitech G560 são para quem tem espaço no chão. Para rádio e podcasts, dispensa-se.",
           "productIds": [
             "creative-pebble-plus",
-            "logitech-z407"
+            "creative-pebble-x-plus",
+            "logitech-g560"
+          ]
+        },
+        {
+          "q": "Que colunas escolher para gaming?",
+          "a": "Liga por USB ou jack para evitar atraso e escolhe pelo espaço. As Logitech G560 têm o subwoofer maior da lista e luz que reage ao jogo. As Creative Pebble X Plus também têm luz e subwoofer, e ocupam muito menos.",
+          "productIds": [
+            "logitech-g560",
+            "creative-pebble-x-plus"
+          ]
+        },
+        {
+          "q": "Há colunas para pôr debaixo do monitor?",
+          "a": "Sim, em formato de barra. A Creative Stage Air V2 tem 41 cm de largura e 7,5 de altura, e liga por USB, jack ou Bluetooth. Mede o espaço entre a mesa e o ecrã, e vê se o pé do monitor deixa a barra entrar.",
+          "productIds": [
+            "creative-stage-air-v2"
           ]
         },
         {
           "q": "Posso ligar colunas Bluetooth ao PC?",
-          "a": "Podes, e para música funciona bem. Em jogos e vídeos, o atraso do Bluetooth pode notar-se; aí, liga por cabo ou USB. Várias colunas desta lista têm as duas opções."
+          "a": "Podes, se o computador tiver Bluetooth. No Windows, emparelha-as nas definições de Bluetooth e dispositivos. Para música funciona bem; em jogos e vídeos o atraso pode notar-se, e aí compensa o cabo. Se o PC não tiver Bluetooth, um adaptador USB resolve."
         },
         {
-          "q": "Que colunas escolher para gaming?",
-          "a": "Liga por USB ou por cabo para evitar atraso, e escolhe pelo espaço da secretária. As Creative Pebble X têm iluminação RGB; as Logitech Z407 trazem subwoofer para as explosões.",
-          "productIds": [
-            "creative-pebble-x",
-            "logitech-z407"
-          ]
+          "q": "Liguei as colunas ao PC e não há som. O que faço?",
+          "a": "Vê primeiro se o computador está a enviar o som para elas: no Windows, carrega no ícone do volume e escolhe a saída certa. Depois confirma o volume das próprias colunas e se o cabo está na saída de som, e não na do microfone. Se o cabo USB só der energia, falta ligar o jack."
         }
       ],
       "related": [
         "colunas-bluetooth",
         "home-studio"
       ],
-      "closing": "Primeiro a ligação e o espaço na secretária; depois decide se os graves justificam um subwoofer. O resto é ouvir a tua rádio com o som que ela merece."
+      "closing": "Primeiro o espaço e a ligação; depois decide se os graves justificam um subwoofer. O resto é ouvir a tua rádio com o som que ela merece."
     },
     {
       "slug": "soundbars",

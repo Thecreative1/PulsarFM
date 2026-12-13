@@ -20,7 +20,8 @@
     "Função": "Función",
     "Para que serve": "Para qué sirve",
     "Largura da barra": "Ancho de la barra",
-    "Carga": "Carga"
+    "Carga": "Carga",
+    "Alimentação": "Alimentación"
   },
   "values": {
     "On-ear": "Supraaural",
@@ -150,6 +151,13 @@
     "Radiofrequência": "Radiofrecuencia",
     "Dois pares incluídos": "Dos pares incluidos",
     "Até 100 m em linha de vista": "Hasta 100 m en línea de visión",
-    "Perfis de audição": "Perfiles de audición"
+    "Perfis de audição": "Perfiles de audición",
+    "USB-C, jack 3,5 mm, Bluetooth": "USB-C, jack de 3,5 mm, Bluetooth",
+    "USB-C, jack 3,5 mm, Bluetooth LDAC": "USB-C, jack de 3,5 mm, Bluetooth LDAC",
+    "Barra": "Barra",
+    "Tomada": "Enchufe",
+    "USB": "USB",
+    "USB-C": "USB-C",
+    "USB ou bateria": "USB o batería"
   }
 }

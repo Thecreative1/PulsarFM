@@ -238,7 +238,7 @@
       "sourceUrl": "https://us.edifier.com/products/r1280db",
       "specsCheckedAt": "2026-10-12",
       "listingReference": "https://www.amazon.es/dp/B01NCTNZRC/",
-      "listingCheckedAt": "2026-10-06",
+      "listingCheckedAt": "2026-12-13",
       "illustration": "/img/gear/colunas-pc.svg"
     },
     {
@@ -1061,7 +1061,7 @@
       "name": "Logitech Z150",
       "category": "altavoces-pc",
       "profile": "Radio y vídeos con presupuesto corto",
-      "description": "Un par de altavoces estéreo con entrada de 3,5 mm y salida frontal para auriculares. Es una conexión analógica sencilla para un ordenador que conserve jack. No incorpora subwoofer.",
+      "description": "Un par de altavoces estéreo con entrada de 3,5 mm y salida frontal para auriculares. Es una conexión analógica sencilla para un ordenador que conserve jack, y necesita enchufe. El enlace lleva a la versión blanca. No incorpora subwoofer.",
       "pros": [
         "Conexión sencilla por jack",
         "Salida frontal de auriculares"
@@ -1073,8 +1073,8 @@
       "sourceUrl": "https://www.logitech.com/en-us/shop/p/z150-compact-stereo-speakers",
       "sourceKind": "manufacturer",
       "specsCheckedAt": "2026-10-12",
-      "listingReference": "https://www.amazon.es/dp/B00EUUXFFS/",
-      "listingCheckedAt": "2026-10-06",
+      "listingReference": "https://www.amazon.es/dp/B00EUUXBEI/",
+      "listingCheckedAt": "2026-12-13",
       "illustration": "/img/gear/colunas-pc.svg"
     },
     {
@@ -1096,7 +1096,29 @@
       "sourceKind": "manufacturer",
       "specsCheckedAt": "2026-10-12",
       "listingReference": "https://www.amazon.es/dp/B08F5BQZL8/",
-      "listingCheckedAt": "2026-10-06",
+      "listingCheckedAt": "2026-12-13",
+      "illustration": "/img/gear/colunas-pc.svg"
+    },
+    {
+      "id": "creative-stage-air-v2",
+      "name": "Creative Stage Air V2",
+      "category": "altavoces-pc",
+      "profile": "Debajo del monitor",
+      "description": "Una barra en lugar de dos altavoces: 41 cm de ancho y 7,5 de alto. El cable USB lleva sonido y energía, y hay Bluetooth y entrada de 3,5 mm. Creative indica 10 W RMS y batería para hasta 6 horas. El estéreo es más estrecho que el de un par separado.",
+      "pros": [
+        "Cabe debajo del monitor",
+        "Audio por USB",
+        "Batería incorporada"
+      ],
+      "cons": [
+        "Estéreo más estrecho que un par",
+        "Sin subwoofer"
+      ],
+      "sourceUrl": "https://us.creative.com/p/speakers/creative-stage-air-v2",
+      "sourceKind": "manufacturer",
+      "specsCheckedAt": "2026-12-13",
+      "listingReference": "https://www.amazon.es/dp/B0B28MG2SL/",
+      "listingCheckedAt": "2026-12-13",
       "illustration": "/img/gear/colunas-pc.svg"
     },
     {
@@ -1117,50 +1139,49 @@
       "sourceKind": "manufacturer",
       "specsCheckedAt": "2026-10-12",
       "listingReference": "https://www.amazon.es/dp/B07NYS5TTT/",
-      "listingCheckedAt": "2026-10-06",
+      "listingCheckedAt": "2026-12-13",
       "illustration": "/img/gear/colunas-pc.svg"
     },
     {
-      "id": "creative-pebble-x",
-      "name": "Creative Pebble X",
+      "id": "creative-pebble-x-plus",
+      "name": "Creative Pebble X Plus",
       "category": "altavoces-pc",
-      "profile": "Escritorio con USB y luces",
-      "description": "Altavoces de escritorio con RGB, Bluetooth y audio USB-C. Creative distingue la potencia disponible según la alimentación; para el nivel máximo hace falta una fuente USB PD adecuada.",
+      "profile": "Subwoofer compacto y USB-C",
+      "description": "Dos altavoces redondos con luz RGB y un subwoofer en forma de cubo de 16 cm. Se conecta por un solo cable USB-C y admite Bluetooth y jack de 3,5 mm. Creative indica 15 W RMS desde el puerto USB y hasta 30 W con un cargador USB PD de 30 W o más, no incluido.",
       "pros": [
-        "USB-C y Bluetooth",
-        "Iluminación configurable"
+        "Subwoofer compacto",
+        "USB-C, Bluetooth y jack",
+        "Tomas para auriculares y micrófono"
       ],
       "cons": [
-        "Comprueba la fuente USB PD",
-        "No confundir con Pebble X Plus con subwoofer"
+        "Cargador para la potencia máxima aparte"
       ],
-      "sourceUrl": "https://us.creative.com/p/speakers/creative-pebble-x",
+      "sourceUrl": "https://us.creative.com/p/speakers/creative-pebble-x-plus",
       "sourceKind": "manufacturer",
-      "specsCheckedAt": "2026-10-12",
-      "listingReference": "https://www.amazon.es/dp/B0CTCMVB2R/",
-      "listingCheckedAt": "2026-10-06",
+      "specsCheckedAt": "2026-12-13",
+      "listingReference": "https://www.amazon.es/dp/B0CT8WJJHD/",
+      "listingCheckedAt": "2026-12-13",
       "illustration": "/img/gear/colunas-pc.svg"
     },
     {
-      "id": "logitech-z407",
-      "name": "Logitech Z407",
+      "id": "logitech-g560",
+      "name": "Logitech G560",
       "category": "altavoces-pc",
-      "profile": "Películas y juegos con subwoofer",
-      "description": "Un sistema 2.1 con control inalámbrico de volumen y reproducción. Logitech documenta entradas USB, Bluetooth y 3,5 mm. El subwoofer se coloca fuera de la mesa y sigue necesitando cableado y alimentación.",
+      "profile": "Juegos y películas con graves fuertes",
+      "description": "El sistema grande de la lista: dos altavoces con luz que reacciona al juego y un subwoofer de suelo. Logitech indica 120 W RMS, 240 W de pico, y conexiones USB, jack de 3,5 mm y Bluetooth. Para aprovechar todas las funciones hace falta el programa de la marca. El subwoofer mide unos 40 cm de alto.",
       "pros": [
-        "Subwoofer incluido",
-        "Control inalámbrico",
-        "Varias entradas"
+        "Subwoofer grande",
+        "USB, jack y Bluetooth"
       ],
       "cons": [
-        "Espacio para el subwoofer",
-        "El control inalámbrico no elimina los cables de audio"
+        "Ocupa espacio en el suelo",
+        "Funciones extra según el programa"
       ],
-      "sourceUrl": "https://www.logitech.com/assets/65953/2/z407-bluetooth-computer-speakers-with-subwoofer.pdf",
+      "sourceUrl": "https://s21.q4cdn.com/947125427/files/doc_news/2018/News-Release-Logitech-G513-Keyboard-and-G560-PC-Gaming-Speaker-FINAL.pdf",
       "sourceKind": "manufacturer",
-      "specsCheckedAt": "2026-10-12",
-      "listingReference": "https://www.amazon.es/dp/B07W6JDL3Z/",
-      "listingCheckedAt": "2026-10-06",
+      "specsCheckedAt": "2026-12-13",
+      "listingReference": "https://www.amazon.es/dp/B079VVQS1R/",
+      "listingCheckedAt": "2026-12-13",
       "illustration": "/img/gear/colunas-pc.svg"
     },
     {
@@ -1182,7 +1203,7 @@
       "sourceKind": "manufacturer",
       "specsCheckedAt": "2026-10-12",
       "listingReference": "https://www.amazon.es/dp/B0D95QG8W4/",
-      "listingCheckedAt": "2026-10-06",
+      "listingCheckedAt": "2026-12-13",
       "illustration": "/img/gear/colunas-pc.svg"
     },
     {
@@ -1203,7 +1224,7 @@
       "sourceKind": "manufacturer",
       "specsCheckedAt": "2026-10-12",
       "listingReference": "https://www.amazon.es/dp/B07MYW4Q8S/",
-      "listingCheckedAt": "2026-10-06",
+      "listingCheckedAt": "2026-12-13",
       "illustration": "/img/gear/colunas-pc.svg"
     },
     {
@@ -2565,123 +2586,148 @@
       "navLabel": "Altavoces para PC",
       "navIcon": "🖥️",
       "illustration": "/img/gear/colunas-pc.svg",
-      "title": "Altavoces para PC: del portátil a un escritorio con música",
-      "summary": "Ocho conjuntos para ordenador: jack, audio USB, Bluetooth, subwoofer y altavoces de estantería.",
-      "intro": "No necesitas montar un cine en casa para mejorar el sonido de tu ordenador. La compra depende de las salidas del PC, del hueco en la mesa y de si puedes colocar un subwoofer. Esta selección recorre conexiones sencillas, conjuntos 2.1 y pares activos de escritorio.",
+      "title": "Altavoces para PC: cuál elegir para tu escritorio",
+      "summary": "Altavoces para portátil y PC: los que caben en la mesa, los que traen subwoofer y cómo conectarlos por USB, jack o Bluetooth.",
+      "intro": "Para un escritorio pequeño, empieza por los Creative Pebble V3: sonido y energía en un solo cable USB-C. Con subwoofer, mira los Creative Pebble X Plus o, para jugar y con sitio en el suelo, los Logitech G560. Sin hueco a los lados de la pantalla, la barra Creative Stage Air V2 cabe debajo. Y si también van a servir para la TV, los Edifier R1280DB.",
       "sections": [
         {
-          "heading": "Cómo se conectan al ordenador",
+          "heading": "¿Qué altavoces caben en tu escritorio?",
           "paragraphs": [
-            "El jack de 3,5 mm lleva audio analógico. El USB puede llevar audio, alimentación o ambas cosas: comprueba la ficha, no solo el conector.",
-            "Pebble V3 acepta audio por USB; Pebble Plus utiliza USB para energía y 3,5 mm para sonido. Bluetooth evita un cable de señal, pero puede introducir retardo."
+            "Mide antes de elegir. Un par necesita sitio a ambos lados de la pantalla, y con los altavoces separados se aprecia mejor el estéreo. Oriéntalos hacia ti y no los tapes."
           ],
           "checklist": [
-            "Salidas del ordenador y entradas del altavoz.",
-            "USB de audio frente a USB solo de alimentación.",
-            "Espacio para separar el canal izquierdo y el derecho.",
-            "Tomas de corriente y recorrido de los cables."
+            "Unos 12 cm libres a cada lado: Creative Pebble V3, Edifier M60 o Audioengine A2+.",
+            "Nada libre a los lados: la barra Creative Stage Air V2, de 41 cm de ancho y 7,5 de alto.",
+            "15 cm a cada lado y 23 de alto: Edifier R1280DB.",
+            "Sitio en el suelo: Logitech G560, con un subwoofer de unos 40 cm de alto."
           ]
         },
         {
-          "heading": "¿Con subwoofer o sin él?",
+          "heading": "Cómo conectar los altavoces al PC: USB, jack o Bluetooth",
           "paragraphs": [
-            "Un conjunto 2.1 añade un subwoofer para graves. También añade espacio, corriente y cables. Colócalo sin bloquear el paso y evita transmitir vibraciones al suelo.",
-            "Pebble Plus y Z407 incluyen subwoofer; un par 2.0 puede ser suficiente para radio, llamadas y vídeos a volumen moderado."
+            "Por USB, el sonido viaja en digital y, en los más pequeños, la energía va por el mismo cable. El jack de 3,5 mm funciona con casi todo y usa la tarjeta de sonido del ordenador. Bluetooth ahorra un cable, pero el sonido puede llegar con algo de retraso.",
+            "Un cable USB no siempre lleva sonido: en los Creative Pebble Plus solo da energía, y el audio entra por el jack. Si tu portátil ya no tiene jack, elige altavoces con audio USB."
+          ],
+          "checklist": [
+            "Mira qué puertos tienes libres: USB-A, USB-C o jack.",
+            "Cuenta los enchufes: los Logitech, los Edifier y los Audioengine necesitan uno.",
+            "¿También quieres conectar la TV? Busca una entrada óptica."
           ]
         },
         {
-          "heading": "Para jugar",
+          "heading": "Altavoces para PC con subwoofer: ¿compensan?",
           "paragraphs": [
-            "Si la sincronización importa, prioriza una conexión por cable o audio USB compatible. El RGB de Pebble X cambia la iluminación, no mide precisión del sonido.",
-            "Comprueba la alimentación necesaria: la potencia disponible por USB varía con el puerto o la fuente PD."
+            "Un subwoofer aporta los graves que los altavoces pequeños no alcanzan, y se nota en películas, juegos y música electrónica. A cambio, ocupa espacio y, con paredes finas, también llega a los vecinos.",
+            "Los Creative Pebble Plus son los más sencillos. Los Pebble X Plus añaden audio USB-C y Bluetooth. Los Logitech G560 piden sitio en el suelo. Para radio y podcasts basta un par sin subwoofer."
           ]
         },
         {
-          "heading": "Altavoces de estantería y escritorio",
+          "heading": "Altavoces para gaming",
           "paragraphs": [
-            "R1280DB, M60 y A2+ Wireless ofrecen conexiones distintas y necesitan huecos distintos. Activo significa que el sistema incorpora amplificación, no que cada caja sea completamente inalámbrica.",
-            "Existen generaciones con nombres parecidos. Confirma la versión y orienta los altavoces hacia la posición de escucha antes de subir el volumen."
+            "En los juegos el retraso cuenta: conecta por USB o jack y deja Bluetooth para la música. La iluminación RGB no mejora el sonido ni la puntería; si aun así la quieres, los Pebble X Plus y los G560 traen luz y subwoofer."
+          ]
+        },
+        {
+          "heading": "Altavoces de estantería: el salto de calidad",
+          "paragraphs": [
+            "Un par activo, como los Edifier R1280DB, trae el amplificador incorporado. Sirve para el PC y, por la entrada óptica o RCA, también para la TV o un tocadiscos con previo phono. Al PC se conectan con un cable de jack a RCA o por Bluetooth, porque no tienen audio USB."
           ]
         }
       ],
       "faq": [
         {
-          "q": "¿Qué altavoces elegir para un portátil con jack?",
-          "a": "Z150 ofrece una conexión analógica sencilla. Si quieres audio USB o Bluetooth, compara otros modelos y sus requisitos de alimentación."
+          "q": "¿Cuáles son los mejores altavoces para PC?",
+          "a": "Depende del espacio y del uso. Para un escritorio pequeño, los Creative Pebble V3. Con subwoofer, los Creative Pebble X Plus. Para el PC y la TV, los Edifier R1280DB. Elegimos por características, conexiones y formato indicados por los fabricantes, sin pruebas de laboratorio."
         },
         {
-          "q": "¿USB-C significa que lleva audio?",
-          "a": "No siempre. Algunos puertos o cables solo alimentan. Pebble V3 lleva audio USB; Pebble Plus necesita además la conexión analógica de 3,5 mm."
+          "q": "¿Qué altavoces para PC tienen mejor relación calidad-precio?",
+          "a": "En esta lista, los Creative Pebble V3 reúnen más funciones en un formato sencillo: audio USB-C, Bluetooth y jack, sin enchufe. Si solo quieres oír vídeos y llamadas en un portátil con jack, bastan los Logitech Z150."
         },
         {
           "q": "¿Compensa un subwoofer para el PC?",
-          "a": "Si buscas más extensión de graves y tienes espacio para él. Para llamadas o radio a bajo volumen puede bastar un buen montaje 2.0."
+          "a": "Para películas, juegos y música con graves, sí. Los Creative Pebble Plus son los más sencillos, los Pebble X Plus añaden USB-C y Bluetooth, y los Logitech G560 son para quien tiene sitio en el suelo."
         },
         {
-          "q": "¿Puedo usar altavoces de estantería con el ordenador?",
-          "a": "Sí, si las conexiones son compatibles. Los activos integran amplificación; los pasivos necesitan un amplificador externo. Comprueba espacio y distancia de escucha."
+          "q": "¿Qué altavoces elegir para gaming?",
+          "a": "Conéctalos por USB o jack para evitar retraso y elige según el espacio. Los Logitech G560 tienen el subwoofer más grande de la lista. Los Creative Pebble X Plus ocupan mucho menos."
+        },
+        {
+          "q": "¿Hay altavoces para poner debajo del monitor?",
+          "a": "Sí, en formato barra. La Creative Stage Air V2 mide 41 cm de ancho y 7,5 de alto, y se conecta por USB, jack o Bluetooth. Mide el hueco entre la mesa y la pantalla, y mira si la peana la deja entrar."
+        },
+        {
+          "q": "¿Puedo conectar altavoces Bluetooth al PC?",
+          "a": "Sí, si el ordenador tiene Bluetooth. En Windows, vincúlalos en la configuración de Bluetooth y dispositivos. Para música funciona bien; en juegos y vídeos puede notarse el retraso. Si el PC no tiene Bluetooth, un adaptador USB lo resuelve."
+        },
+        {
+          "q": "He conectado los altavoces al PC y no hay sonido. ¿Qué hago?",
+          "a": "Mira primero si el ordenador les envía el sonido: en Windows, pulsa el icono del volumen y elige la salida correcta. Después comprueba el volumen de los altavoces y que el cable esté en la salida de sonido, no en la del micrófono. Si el cable USB solo da energía, falta conectar el jack."
         }
       ],
-      "closing": "Primero resuelve la conexión y mide la mesa. Después elige cuánto espacio quieres darles a los graves.",
-      "seoTitle": "Altavoces para PC: del portátil a un escritorio con música",
-      "metaDescription": "Ocho conjuntos para ordenador: jack, audio USB, Bluetooth, subwoofer y altavoces de estantería.",
+      "closing": "Primero el espacio y la conexión; después decide si los graves justifican un subwoofer.",
+      "seoTitle": "Mejores altavoces para PC 2026: con subwoofer, Bluetooth y gaming",
+      "metaDescription": "Los mejores altavoces para PC: pequeños, con subwoofer, para gaming y para poner debajo del monitor. USB, jack o Bluetooth, Logitech, Creative y Edifier.",
       "productIds": [
         "logitech-z150",
         "creative-pebble-v3",
+        "creative-stage-air-v2",
         "creative-pebble-plus",
-        "creative-pebble-x",
-        "logitech-z407",
+        "creative-pebble-x-plus",
+        "logitech-g560",
         "edifier-r1280db",
         "edifier-m60",
         "audioengine-a2-plus"
       ],
       "quickPicks": [
         {
-          "productId": "logitech-z150",
-          "label": "Entrada",
-          "note": "Radio y vídeos con presupuesto corto"
+          "productId": "creative-pebble-v3",
+          "label": "Escritorio pequeño",
+          "note": "Sonido y energía en un solo cable USB-C"
         },
         {
-          "productId": "logitech-z407",
+          "productId": "creative-stage-air-v2",
+          "label": "Debajo del monitor",
+          "note": "Una barra de 41 cm, con USB y Bluetooth"
+        },
+        {
+          "productId": "creative-pebble-x-plus",
           "label": "Con subwoofer",
-          "note": "Películas y juegos con subwoofer"
+          "note": "Graves en un cubo de 16 cm, y USB-C"
         },
         {
           "productId": "edifier-r1280db",
-          "label": "De estantería",
-          "note": "Estéreo fijo sin amplificador externo"
-        },
-        {
-          "productId": "audioengine-a2-plus",
-          "label": "Más funciones",
-          "note": "Un escritorio con conexiones variadas"
+          "label": "PC y TV",
+          "note": "Altavoces activos con entrada óptica"
         }
       ],
       "badges": {
-        "logitech-z150": "Radio y vídeos con presupuesto corto",
-        "creative-pebble-v3": "Un escritorio pequeño",
-        "creative-pebble-plus": "Un sistema 2.1 compacto",
-        "creative-pebble-x": "Escritorio con USB y luces",
-        "logitech-z407": "Películas y juegos con subwoofer",
-        "edifier-r1280db": "Estéreo fijo sin amplificador externo",
-        "edifier-m60": "Altavoces compactos para el escritorio",
-        "audioengine-a2-plus": "Un escritorio con conexiones variadas"
+        "logitech-z150": "Sencillo, con jack",
+        "creative-pebble-v3": "Escritorio pequeño",
+        "creative-stage-air-v2": "Debajo del monitor",
+        "creative-pebble-plus": "Subwoofer con presupuesto corto",
+        "creative-pebble-x-plus": "Subwoofer compacto y USB-C",
+        "logitech-g560": "Juegos y películas",
+        "edifier-r1280db": "PC y TV",
+        "edifier-m60": "Poco espacio, más sonido",
+        "audioengine-a2-plus": "Escritorio premium"
       },
       "comparison": {
         "heading": "Comparación rápida",
-        "caption": "Uso, ventajas y límites de los 8 productos de esta selección",
+        "caption": "Conexiones, alimentación y límites de los 9 productos de esta selección",
         "columns": [
           "Modelo",
           "Para quién",
-          "A favor",
+          "Conexiones",
+          "Alimentación",
           "Qué comprobar"
         ],
         "rowProducts": [
           "logitech-z150",
           "creative-pebble-v3",
+          "creative-stage-air-v2",
           "creative-pebble-plus",
-          "creative-pebble-x",
-          "logitech-z407",
+          "creative-pebble-x-plus",
+          "logitech-g560",
           "edifier-r1280db",
           "edifier-m60",
           "audioengine-a2-plus"
@@ -2689,61 +2735,76 @@
         "rows": [
           [
             "Logitech Z150",
-            "Radio y vídeos con presupuesto corto",
-            "Conexión sencilla por jack",
+            "Sencillo, con jack",
+            "Jack de 3,5 mm",
+            "Enchufe",
             "Sin USB de audio ni Bluetooth"
           ],
           [
             "Creative Pebble V3",
-            "Un escritorio pequeño",
-            "Audio y alimentación por USB",
-            "Necesita alimentación adecuada"
+            "Escritorio pequeño",
+            "USB-C, jack, Bluetooth",
+            "USB",
+            "Puerto USB de 10 W para más volumen"
+          ],
+          [
+            "Creative Stage Air V2",
+            "Debajo del monitor",
+            "USB, jack, Bluetooth",
+            "USB o batería",
+            "Altura bajo el monitor"
           ],
           [
             "Creative Pebble Plus 2.1",
-            "Un sistema 2.1 compacto",
-            "Subwoofer incluido",
+            "Subwoofer con presupuesto corto",
+            "Jack de 3,5 mm",
+            "USB",
             "El USB solo alimenta"
           ],
           [
-            "Creative Pebble X",
-            "Escritorio con USB y luces",
-            "USB-C y Bluetooth",
-            "Comprueba la fuente USB PD"
+            "Creative Pebble X Plus",
+            "Subwoofer compacto y USB-C",
+            "USB-C, jack, Bluetooth",
+            "USB-C",
+            "Cargador USB PD aparte"
           ],
           [
-            "Logitech Z407",
-            "Películas y juegos con subwoofer",
-            "Subwoofer incluido",
-            "Espacio para el subwoofer"
+            "Logitech G560",
+            "Juegos y películas",
+            "USB, jack, Bluetooth",
+            "Enchufe",
+            "Espacio en el suelo"
           ],
           [
             "Edifier R1280DB",
-            "Estéreo fijo sin amplificador externo",
-            "Amplificación integrada",
-            "Necesita toma de corriente y espacio para dos cajas"
+            "PC y TV",
+            "RCA, óptica, coaxial, Bluetooth",
+            "Enchufe",
+            "Sin audio USB"
           ],
           [
             "Edifier M60",
-            "Altavoces compactos para el escritorio",
-            "Formato compacto",
+            "Poco espacio, más sonido",
+            "USB-C, jack, Bluetooth LDAC",
+            "Enchufe",
             "Sin subwoofer incluido"
           ],
           [
             "Audioengine A2+ Wireless",
-            "Un escritorio con conexiones variadas",
-            "Formato compacto",
-            "Comprueba la generación"
+            "Escritorio premium",
+            "Bluetooth aptX, USB, analógicas",
+            "Enchufe",
+            "La generación del modelo"
           ]
         ],
-        "note": "Características documentadas, no mediciones de la redacción. Confirma la variante, las conexiones y el conjunto completo antes de comprar."
+        "note": "2.0 es un par de altavoces; 2.1 es un par con subwoofer. Características documentadas, no mediciones de la redacción. Confirma la variante y las conexiones antes de comprar."
       },
       "related": [
         "altavoces-bluetooth-casa",
         "home-studio-economico"
       ],
       "publishedAt": "2026-10-12",
-      "updatedAt": "2026-10-12"
+      "updatedAt": "2026-12-13"
     },
     {
       "slug": "barras-de-sonido",

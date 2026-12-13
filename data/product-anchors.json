@@ -207,82 +207,86 @@
     },
     "logitech-z150": {
       "Configuração": [
-        0.2,
-        0.45
+        0.22,
+        0.4
       ],
       "Ligações": [
-        0.7,
-        0.65
+        0.77,
+        0.55
+      ],
+      "Alimentação": [
+        0.8,
+        0.7
       ]
     },
     "creative-pebble-v3": {
       "Configuração": [
-        0.25,
-        0.35
+        0.35,
+        0.3
       ],
       "Ligações": [
         0.6,
-        0.4
+        0.48
+      ],
+      "Alimentação": [
+        0.68,
+        0.72
       ]
     },
     "creative-pebble-plus": {
       "Configuração": [
-        0.5,
-        0.3
+        0.52,
+        0.35
       ],
       "Ligações": [
-        0.75,
-        0.55
+        0.86,
+        0.68
+      ],
+      "Alimentação": [
+        0.15,
+        0.7
       ]
     },
-    "creative-pebble-x": {
+    "edifier-r1280db": {
+      "Configuração": [
+        0.65,
+        0.55
+      ],
+      "Ligações": [
+        0.3,
+        0.5
+      ],
+      "Alimentação": [
+        0.6,
+        0.75
+      ]
+    },
+    "edifier-m60": {
       "Configuração": [
         0.25,
         0.55
       ],
       "Ligações": [
         0.65,
-        0.5
-      ]
-    },
-    "logitech-z407": {
-      "Configuração": [
-        0.65,
-        0.3
+        0.45
       ],
-      "Ligações": [
-        0.75,
-        0.75
-      ]
-    },
-    "edifier-r1280db": {
-      "Configuração": [
+      "Alimentação": [
         0.6,
-        0.45
-      ],
-      "Ligações": [
-        0.3,
-        0.45
-      ]
-    },
-    "edifier-m60": {
-      "Configuração": [
-        0.3,
-        0.5
-      ],
-      "Ligações": [
-        0.65,
-        0.55
+        0.72
       ]
     },
     "audioengine-a2-plus": {
       "Configuração": [
-        0.35,
-        0.4
+        0.5,
+        0.5
       ],
       "Ligações": [
-        0.7,
-        0.45
+        0.75,
+        0.55
+      ],
+      "Alimentação": [
+        0.25,
+        0.6
       ]
     },
     "bose-tv-speaker-2": {
@@ -759,6 +763,48 @@
       "Destaque": [
         0.4,
         0.55
+      ]
+    },
+    "creative-stage-air-v2": {
+      "Configuração": [
+        0.4,
+        0.5
+      ],
+      "Ligações": [
+        0.9,
+        0.6
+      ],
+      "Alimentação": [
+        0.76,
+        0.6
+      ]
+    },
+    "creative-pebble-x-plus": {
+      "Configuração": [
+        0.8,
+        0.45
+      ],
+      "Ligações": [
+        0.45,
+        0.6
+      ],
+      "Alimentação": [
+        0.3,
+        0.6
+      ]
+    },
+    "logitech-g560": {
+      "Configuração": [
+        0.75,
+        0.5
+      ],
+      "Ligações": [
+        0.35,
+        0.7
+      ],
+      "Alimentação": [
+        0.62,
+        0.35
       ]
     }
   }
