@@ -199,6 +199,22 @@ Ao remover ou mudar um slug, remover também o HTML antigo ou preparar o redirec
 
 As ilustrações são geradas, nunca editadas à mão: acrescentar uma cena em `tools/gen_gear_art.py` e correr `python tools/gen_gear_art.py <nome>`, que escreve `img/gear/<nome>.svg` (precisa de `numpy` e `opencv-python`). As regras completas estão em `docs/DESIGN.md` ("Creating a new illustration"); em resumo: um objeto genérico, nunca a cópia de um produto real, com a paleta azul do gerador e uma ou duas zonas a pulsar. Ver o SVG sozinho no browser antes de o usar, em grande e a 150 px: se o objeto não se reconhece à primeira (uma coluna que parece uma cara, fichas que parecem uma tesoura), redesenhar.
 
+## Reforçar um guia existente (passo a passo)
+
+Método usado a 13/12/2026 nos guias de soundbars, auscultadores para TV e colunas para PC.
+
+1. **Pesquisas reais.** No Search Console, filtrar pela página (PT e ES), 3 meses, e apontar cliques, impressões e posição. São o ponto de partida para comparar 4 a 6 semanas depois. Distinguir no texto da proposta o que vem de pesquisas e o que é escolha editorial.
+2. **Stock.** `python tools/check_product_stock.py`. Para procurar candidatos, usar a operação `searchItems` da Creators API (mesmo endereço de `getItems`, com `keywords`). O `getItems` aceita no máximo 10 ASIN por pedido; com 11 ou mais responde 400. Esperar cerca de 2 segundos entre pedidos, senão responde 429.
+3. **Escolher.** Se um produto está esgotado ou só em segunda mão, procurar primeiro outro anúncio do mesmo modelo. Preferir vendido pela Amazon ou pela loja oficial da marca. Cada produto deve responder a uma necessidade diferente (espaço, ligação, dois ouvintes), não repetir outro.
+4. **Factos.** Confirmar na página, no manual ou na ficha do fabricante. Vários sites bloqueiam leitura automática (403 ou 429): nesse caso usar a ficha da Amazon e dizê-lo ao dono. Erros fáceis de cometer: um cabo USB que só dá energia, watts de pico em vez de RMS, cabos e carregadores que não vêm na caixa, HDMI sem ARC.
+5. **Escrever PT e ES ao mesmo tempo.** Mesmos produtos e ordem, mesmas escolhas rápidas, mesmo número de secções e de FAQs; `listingCheckedAt` ES igual a `checkedAt` PT; `metaDescription` até 160 caracteres. A introdução responde logo à pergunta. Ver antes em `docs/VOZ.md` as piadas já usadas, e acrescentar as novas no fim.
+6. **Tabela e fotografias.** As três primeiras colunas técnicas viram etiquetas na fotografia e precisam de alvos em `data/product-anchors.json`. Textos novos das células precisam de tradução em `data/product-specs.es.json`. Se o número total de produtos mudar, atualizar `tests/test_spain.py`, este documento e o `CLAUDE.md`.
+7. **Pré-visualizar sem tocar nos ficheiros reais.** Extrair `git archive HEAD` para uma pasta temporária, aplicar lá as mudanças com um script, correr `refresh_product_images.py`, `build_site.py` e os testes, e copiar as duas páginas para `proto/`. Ver em desktop e telemóvel.
+8. **Aplicar só depois do sim do dono**, com o mesmo script, e confirmar que as páginas geradas são iguais às da pré-visualização. Apagar `proto/`. Atualizar a documentação.
+9. **Publicar só depois de um segundo sim.** O deploy do GitHub Pages demorou entre 2 e 7 minutos. Confirmar que a página no ar é igual à do projeto e só então correr `python tools/indexnow.py`: a 13/12/2026 correu cedo demais e teve de ser repetido.
+
+Não voltar a mexer no guia até à medição, salvo se um produto esgotar.
+
 ## Analytics
 
 Com consentimento de análise (chave `pulsarfm-consent`, a mesma da homepage), cada clique num link de afiliado envia ao GA4 existente (`G-YRD1BYXB78`) o evento `affiliate_click`:

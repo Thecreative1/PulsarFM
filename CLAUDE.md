@@ -29,7 +29,8 @@ here was hit at least once — do not reintroduce them.
    `#ffd93b` as a deliberate warm accent — the only non-palette color.
 5. **The owner commits and pushes himself** (terse messages like "2", "3").
    Leave changes in the working tree unless he asks you to commit.
-6. **Deploy = push to `main`.** GitHub Pages builds in ~1–2 min, but the CDN
+6. **Deploy = push to `main`.** GitHub Pages builds in ~1–2 min (up to 7 on
+   2026-12-13; run `tools/indexnow.py` only once the live page shows the change), but the CDN
    caches pages for 10 min AND browsers cache aggressively. When the owner
    says "still broken" right after a deploy, suspect cache first — tell him to
    hard-refresh (Ctrl+Shift+R) before debugging anything. But first check
@@ -318,6 +319,8 @@ they keep the wireframe. The owner decided not to swap an ASIN to a third-party 
 `bestFor`/`pros`/`cons` are data-only. Spanish editorial copy is in `data/recommendations.es.json`; published ASINs come from the existing catalog and manufacturer sources must accompany the localized facts. The Spanish generator adds visible pros/cons and comparison tables; no static Amazon prices. Guides have `seoTitle`/`metaDescription`
 (title tag only; H1 stays `title`), `quickPicks`, `related` and
 `comparison.rowProducts` — see `docs/AFILIADOS.md`.
+**Reinforcing a guide** ("reforça o guia de X"): follow "Reforçar um guia existente" in `docs/AFILIADOS.md`: searches,
+stock and maker facts, local preview PT + ES, then one OK to apply and a separate OK to publish.
 **New guide:** follow "Criar um guia novo" in `docs/AFILIADOS.md` (start from
 `templates/article.json`; new category art is a new scene in `tools/gen_gear_art.py`,
 rules in `docs/DESIGN.md` "Creating a new illustration"). The generator refuses a
